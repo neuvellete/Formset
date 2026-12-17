@@ -1,0 +1,104 @@
+#mealBuilder,.mbSummary,#mealPortion,#mbCustom{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mbHead{margin:-8px 0 4px}
+.mbHead .link{color:var(--sub)}
+.mbHead>span{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--green);font-weight:700}
+.mbLayout,.mbPlan,.mbBrowse{display:grid;gap:14px;align-items:start;min-width:0}
+.mbLayout{margin-top:20px;gap:22px}
+.mbPlan{gap:12px}
+.mbSummary,.mbPlate{background:linear-gradient(118deg,#2a3522,#1a2018);border-radius:19px;border:1px solid #394630;padding:15px 17px}
+.mbSummary .over{gap:7px;display:flex;align-items:center}
+.mbSummary .over svg{width:17px}
+.mbSummary>strong{display:block;font:italic 800 39px/1.05 Barlow,Manrope,sans-serif;color:var(--green);margin:4px 0 13px}
+.mbSummary small{display:block;margin-top:10px}
+.mbSummary [data-clear-menu]{font-size:13px;color:#cad3c3;padding:9px 2px;margin:-8px 0}
+.mbNumbers{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff20;padding-top:10px;gap:7px;font-size:12px;color:#c1c6be}
+.mbNumbers b{display:block;color:var(--fg);font-size:14px}
+.mbTabs,.mbFilters,.mbQuick{display:grid;gap:6px}
+.mbTabs{grid-template-columns:repeat(4,1fr)}
+.mbTabs button,.mbFilters button,.mbQuick button,.mbBrowse [data-affordable]{background:var(--panel);border:1px solid #383d37;border-radius:12px;min-height:41px;font-size:13px;padding:6px 3px}
+.mbTabs button{flex-direction:column;gap:2px;padding:9px 0}
+.mbTabs small{font-size:11px;font-weight:600}
+.mbTabs button[aria-pressed=true],.mbFilters button[aria-pressed=true],.mbQuick button[aria-pressed=true],.mbBrowse [aria-pressed=true]{background:#25311f;color:var(--green);border-color:#99c84a}
+.mbTabs [aria-pressed=true] small{color:#d7edbe}
+.mbPlate{background:var(--panel);border-color:var(--line);padding-bottom:6px}
+.mbPlate>.between>b{font-size:14px;color:var(--green)}
+.mbPlate .mbNumbers{border-top:none;padding:8px 0 12px}
+.mbItem{display:flex;gap:8px;align-items:center;border-top:1px solid #343734}
+.mbItem button:first-child{flex:1;text-align:left;justify-content:space-between;padding:10px 0;line-height:1.4}
+.mbItem small,.mbPick small{display:block;margin-top:3px;font-size:12px}
+.mbItem svg{width:17px;color:var(--sub)}
+.mbItem button:last-child{width:42px;height:42px}
+.mbItem button:last-child svg{color:#f4afa6}
+#mbSelected:empty{display:none}
+.mbBrowse{gap:12px}
+.mbBrowse h2{font-size:21px}
+.mbBrowse [data-affordable]{padding:5px 12px;gap:6px;border-radius:21px}
+.mbBrowse [data-affordable] svg{width:15px;height:15px;background:#0f100e;border-radius:5px;border:1px solid #646960;stroke-width:0}
+.mbBrowse [data-affordable][aria-pressed=true] svg{background:var(--green);color:#171e13;stroke-width:3}
+.mbBrowse .search{min-width:0;padding:0 13px}
+.mbBrowse .search input{font-size:16px}
+.mbFilters,.mbQuick{grid-template-columns:repeat(3,1fr)}
+.mbGuide{margin:-7px 0 -10px}
+.mbGuide .link,.mbEmpty button{font-size:13px;color:var(--green)}
+#mbResults{display:grid;gap:9px}
+.mbPick{justify-content:space-between;text-align:left;line-height:1.36;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.mbPick small:last-child{color:#d8dcd6}
+.mbPick>span:last-child{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:100%;background:#2a3722;color:var(--green)}
+.mbPick:hover{border-color:#829b63}
+.mbEmpty{text-align:center;padding-block:10px}
+#mealPortion,#mbCustom{display:grid;gap:16px;margin-top:12px}
+.mbServing p{color:var(--fg)}
+.mbAmounts{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.mbAmounts label,#mbCustom label{display:grid;gap:4px;font-size:13px;font-weight:750;min-width:0}
+.mbAmounts input,.mbAmounts select,#mbVitamin,#mbCustom input:not([type=checkbox]),#mbCustom select{font-size:16px;padding:9px;background:#101110;min-width:0;width:100%;border:1px solid #444943;border-radius:11px;min-height:46px}
+#mealPortion .hint{margin:0}
+#mealPortion .mbSummary strong{font-size:31px;margin-top:0}
+#mealPortion .action,#mbCustom .action{padding-inline:8px}
+.mbSearchRow{display:flex;gap:8px;align-items:stretch}
+.mbBrowse [data-custom-food]{border-radius:13px;background:#22271e;border:1px solid #516846;color:var(--green);padding:8px 11px;font-size:13px;gap:4px}
+.mbBrowse [data-custom-food] svg{width:17px}
+.mbSources{padding-top:10px}
+.mbSources summary{cursor:pointer;color:var(--green);font-weight:700;font-size:13px;padding-block:5px}
+.mbSources p{display:flex;gap:6px;margin-block:5px;font-size:12px;color:#cdd0cc}
+.mbSources b{flex:0 0 30px;color:var(--fg)}
+.mbDialog h2{overflow-wrap:anywhere}
+@media(max-width:580px){
+ .mbLayout{margin-top:13px;gap:16px}
+ .mbBrowse{gap:9px}
+ .mbBrowse .search{padding-inline:10px;gap:7px}
+ .mbBrowse [data-custom-food]{font-size:12px;padding-inline:8px}
+ .mbSummary>strong{font-size:33px;margin:0 0 9px}
+ .mbGuide{margin:-5px 0 -6px}
+}
+#mbCustom .mbCheck{display:flex;align-items:center;gap:8px}
+#mbCustom input[type=checkbox]{width:21px;height:21px;accent-color:var(--green)}
+#mbCustom p{font-size:14px}
+#mbCustom .mbAmounts{grid-template-columns:1fr 1fr}
+#mealPortion [data-forget]{font-size:14px;color:#ffb5a3;min-height:36px}
+@media(min-width:801px){
+ .mbLayout{grid-template-columns:1fr minmax(350px,42%);gap:4%;margin-top:25px}
+ .mbPlan{grid-column:2;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin}
+ .mbBrowse{grid-column:1;grid-row:1}
+ .mbLayout .mbSummary>strong{font-size:48px}
+}
+@media(min-width:1090px){
+ .mbFilters{grid-template-columns:repeat(6,1fr)}
+ .mbLayout .mbSummary,.mbPlate{padding:21px}
+ .mbLayout .mbNumbers b{font-size:17px}
+ .mbTabs button{font-size:14px}
+ .mbPick{padding:16px 20px}
+ .mbPick small{font-size:13px}
+}
+@media(max-width:380px){
+ .mbTabs button{font-size:11px}
+ .mbTabs small{font-size:10px}
+ .mbSummary,.mbPlate{padding:11px 12px}
+ .mbNumbers{font-size:11px;gap:4px}
+ .mbNumbers b{font-size:12px}
+ .mbQuick button,.mbGuide .link,.mbGuide small{font-size:12px}
+ .mbBrowse h2{font-size:18px}
+ .mbBrowse [data-affordable]{padding:5px 9px}
+ .mbPick{padding:11px}
+ .mbPick>span:last-child{width:30px;height:30px}
+ .mbPick small{font-size:11px}
+}

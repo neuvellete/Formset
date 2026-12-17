@@ -1,4 +1,4 @@
-# Formset 1.2.0
+# Formset 1.2.1
 
 ![Formset training guide](release/graphics/feature-graphic.png)
 
@@ -10,12 +10,27 @@ A local workout planner with 548 animated exercise guides, 624 standalone routin
 | --- | --- | --- |
 | ![Routines filtered to beginner band workouts](docs/screens/routines.jpg) | ![Food coach with example daily values](docs/screens/food.jpg) | ![Example session summary](docs/screens/summary.jpg) |
 
-## New in 1.2.0
+## New in 1.2.1
 
-- **Food** now asks what you eat. Choose Veg, Non-veg, Mixed or Vegan. Veg excludes eggs, fish and meat. Choose Edit to change the menus and coach responses later.
+Open **My plan** for shortcuts to the tools on your phone or PC. Each device keeps its own profile, food settings and progress.
+
+- **Calisthenics** has six levels. Start with wall exercises, check the GIFs and try the next level when you feel comfortable. A complete session records your level progress. A pull-up bar is optional.
+- **Meal builder** lets you pick foods and portions for breakfast, lunch, dinner and a snack. Choose **Budget** for 141 common lower-cost options from 200 built-in foods. Search for dal, rice, chapati or other local names. The nutrient filters help you find protein, carbs, fats, fiber and vitamin sources. Use **Custom food** to enter your package label.
+- **Body fat** uses your profile age and height. Ages 13–19 can now use a waist measurement. Adults 20 and older use the traditional Navy tape equations. Results can be off by several percentage points. Closing the calculator clears your measurements.
+- **Ideal weight** compares four historical formulas for adults at least 152.4 cm tall. The adult BMI reference range appears from age 20. For younger teens the **Height & growth** screen explains how growth affects weight. No calculator sets a weight goal.
+- **Daily calories** opens Food. If you see general guidance, pick your meal preference, tap **Set up calories**, choose a reference and usual activity, then **Save preferences**. Daily nutrition estimates are optional for eligible adults. Everyone can view totals for the foods they select in the meal builder.
+
+| My plan | Calisthenics | Budget foods |
+| --- | --- | --- |
+| ![Quick access from My plan](docs/screens/plan.jpg) | ![Level 1 bodyweight session](docs/screens/calis.jpg) | ![Budget and nutrient filters](docs/screens/budget.jpg) |
+
+[Level guide](docs/calis.md) · [Meal builder](docs/builder.md) · [Food database and sources](docs/pantry.md) · [Height formulas](docs/height.md)
+
+## Exercise guides and preferences
+
+- **Food** asks what you eat. Choose Veg, Non-veg, Mixed or Vegan. Veg excludes eggs, fish and meat. Choose Edit to change the menus and coach responses later.
 - **Profile → Edit details** offers Male, Female and Skip. This optional setting varies exercise selection. Everyone can access all exercises. Experience, age, goal and available time guide training difficulty.
-- **Library** adds animations to all 448 previously text-only exercises. Every exercise now has a looping GIF, written guidance, pause and frame controls. Choose Detailed steps to find longer instructions. Try **Practice one set** to see the animation while training.
-- **Progress → Estimate body fat** lets adults use a tape measure and their profile height for a rough estimate. The calculator runs offline and clears the tape values and result when closed.
+- **Library** includes 548 exercises. Each has a looping GIF, written guidance, pause and frame controls. Choose Detailed steps to find longer instructions. Try **Practice one set** to see the animation while training.
 
 | Meal preference | Body fat calculator | Animated exercise |
 | --- | --- | --- |
@@ -24,7 +39,7 @@ A local workout planner with 548 animated exercise guides, 624 standalone routin
 ## Workouts and nutrition
 
 - Find 624 routines for bodyweight, dumbbells, machines, bands, kettlebells, barbells and a full gym. Search by exercise, equipment or muscle.
-- **Food → Set up daily estimates** offers daily energy, protein, carbs, fat, fiber, 13 vitamins and 5 minerals for eligible adults. Choose a nutrition reference independently of gender. The app includes general meal suggestions for all ages and a small offline AI that answers short food questions.
+- **Food → Set up calories** offers daily energy, protein, carbs, fat, fiber, 13 vitamins and 5 minerals for eligible adults. Choose a nutrition reference independently of gender. The app includes general meal suggestions for all ages and a small offline AI that answers short food questions.
 - **Workout summary** shows estimated active calories for adults with a profile. Start the timer to record active seconds. If you mark a set complete without timing it, Formset uses the planned time or three seconds per repetition. The estimate excludes rest. In **Profile**, tap **Workout calorie estimates** to turn this off.
 - Both food and exercise numbers are approximate. Daily energy estimates include usual workouts. Avoid adding workout calories again. Seek professional advice for personal dietary or medical needs.
 
@@ -46,6 +61,7 @@ A local workout planner with 548 animated exercise guides, 624 standalone routin
 - src contains the pose code for all 548 illustrated movements, vector poses, GIF encoder, player and asset generation code. After editing, run `npm ci --prefix fonts --ignore-scripts` and `node src/merge.cjs` in this directory to refresh motion.js and icons.js. Icon and font source packages are pinned by fonts/package-lock.json. All required assets are already included.
 - Optional tests in check use Node.js 22+, Playwright, Chromium at /usr/bin/chromium and Sharp. Install the test dependencies locally with `npm install --no-save playwright sharp`, then run `node check/decode.cjs`, `node engine/test.cjs` and `node check/app.cjs`. After building the APK run `node android/smoke.cjs`. These simulate the UI and do not require personal data.
 - The expanded library and food tests include `node check/sessions.cjs`, `node check/reference.cjs`, `node check/coach.cjs`, `node check/energy.cjs` and `node check/nutrition.cjs`. Use `node check/body.cjs`, `node check/diet.cjs`, `node check/upgrade.cjs`, `node check/intervals.cjs`, `node check/timer.cjs` and `node check/privacy.cjs` to verify the interface and local data handling.
+- Use `node check/mobile.cjs`, `node check/pantry.cjs`, `node check/builder.cjs`, `node check/height.cjs` and `node check/calis.cjs` for the shortcuts, pantry data, custom meals, height comparison and level progression.
 - See app/NOTICES.txt for included fonts, photos, exercise metadata and icon licenses.
 
 

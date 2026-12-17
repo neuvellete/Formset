@@ -26,14 +26,14 @@ const activities={low:'Inactive · ordinary daily tasks',light:'Low active · so
 const coachPrompts=['After a workout','How much protein?','Sources of fiber','Vitamin B12','Budget meals']
 let menuSeed=0,conversation=[]
 function clearCoach(){conversation=[]}
-function editFood(){
+function editFood(setup=false){
  const p=state.profile,adult=p.age>=18
  const select=(key,title,labels)=>'<label>'+title+'<select name="'+key+'">'+selectOptions(labels,p[key])+'</select></label>'
- openDialog('Food preferences','<form id="foodOptions">'+select('diet','Meal preference',diets)+
- (adult?'<label class="consent"><input type="checkbox" name="adult" '+(p.nutritionMode==='adult'?'checked':'')+'>Show my daily estimates</label>'+
- '<p class="hint">For generally healthy adults. Keep estimates off during pregnancy, while nursing or if you need a medical diet. Ask a registered dietitian about your individual needs.</p>'+
+ openDialog(setup?'Daily calories':'Food preferences','<form id="foodOptions">'+select('diet','Meal preference',diets)+
+ (adult?'<label class="consent"><input type="checkbox" name="adult" '+(setup||p.nutritionMode==='adult'?'checked':'')+'>Show my daily estimates</label>'+
+ '<p class="hint">For healthy adults. Keep this off during pregnancy, while nursing or if you need a medical diet.</p>'+
  '<div id="formula">'+select('reference','Nutrition reference',{'':'Choose a reference',...references})+
- '<p class="hint">These tables use sex-specific averages. This choice is separate from gender. Choose both to compare the estimates.</p>'+
+ '<p class="hint">This choice is separate from gender. Choose both tables to see a range.</p>'+
  select('activity','Usual activity including workouts',{'':'Choose your activity',...activities})+'</div>':
  '<p class="hint">Growing teens get meal ideas without daily number targets.</p>')+
  '<button type="submit" class="action">Save preferences'+icon('check')+'</button></form>')
@@ -59,8 +59,16 @@ const fmt=n=>n.toLocaleString('en-US')
 const rangeText=([low,high])=>fmt(low)+(high!==low?'–'+fmt(high):'')
 function targetsView(t){
  const p=state.profile
- if(!t.enabled)return '<section class="daily general">'+mark('salad','Daily guidance')+'<h2>Build a balanced plate</h2><p>'+esc(t.explanation)+'</p><p class="hint">'+esc(t.reason)+'</p>'+
- (p.age>=18?cta('foodEdit',p.nutritionMode==='adult'?'Check preferences':'Set up daily estimates','sliders-horizontal'):'')+'</section>'
+ if(!t.enabled){
+  const adult=p.age>=18,requested=p.nutritionMode==='adult'
+  const heading=!adult?'Meal ideas for teens':requested?'Daily estimates unavailable':'Set up daily calories'
+  const message=adult&&!requested?'See calories, protein, carbs, fat, fiber and vitamins. Food settings are saved separately on each device.':t.reason
+  return '<section class="daily general">'+mark(adult?'flame':'salad',adult?'Daily nutrition':'Daily guidance')+
+   '<h2>'+heading+'</h2><p>'+esc(message)+'</p>'+
+   (adult?cta(requested?'foodEdit':'setupCalories',requested?'Check food settings':'Set up calories','sliders-horizontal')+
+    (requested?'<button class="link reviewProfile" data-a="nav:profile">Review profile'+icon('arrow-right')+'</button>':''):'')+
+   '<div class="plateTip"><h3>Build a balanced plate</h3><p>'+esc(t.explanation)+'</p></div></section>'
+ }
  return '<section class="daily">'+mark('flame','Estimated daily energy')+'<strong>'+rangeText(t.calories)+' <span>kcal</span></strong><div class="macros">'+
  [['protein','Protein',p.diet==='vegan'||p.diet==='vegetarian'?'leaf':'egg-fried'],['carbs','Carbs','wheat'],['fat','Fat','circle-dot'],['fiber','Fiber','leaf']].map(([key,title,i])=>'<div>'+icon(i)+'<span>'+title+'</span><b>'+rangeText(t[key])+' g</b></div>').join('')+
  '</div><p class="hint">'+esc(t.explanation)+'</p></section>'+
@@ -92,19 +100,26 @@ function askCoach(question){
  $('#askForm').reset();$('#clearChat').hidden=false
  box.scrollIntoView({block:'nearest'})
 }
+function hasDiet(){
+ const p=state.profile
+ return !!p&&Object.prototype.hasOwnProperty.call(diets,p.diet)&&(p.diet!=='all'||p.dietConfirmed)
+}
 function food(){
  const p=state.profile
  // Older installations used 'all' even if the user never picked a diet.
- if(!Object.prototype.hasOwnProperty.call(diets,p.diet)||p.diet==='all'&&!p.dietConfirmed)return chooseDiet()
+ if(!hasDiet())return chooseDiet()
  const diet=p.diet,t=nutritionTargets(p)
  shell('<div class="between foodHead"><h1>Food coach<span>.</span></h1><button class="link" type="button" data-a="foodEdit" aria-label="Edit food preferences">'+icon('sliders-horizontal')+'Edit</button></div>'+
- '<p class="under">'+diets[diet]+' meals · '+(t.enabled?'Daily estimates':'General guidance')+'</p>'+
+ '<p class="under">'+diets[diet]+' meals · '+(t.enabled?'Daily estimates':p.age>=18?'General guidance':'Meal ideas')+'</p>'+
+ '<div class="foodShortcuts"><button data-a="nav:builder">'+icon('cooking-pot')+'Meal builder</button>'+
+ '<button data-a="bodyFat">'+icon('ruler')+'Body fat</button></div>'+
  '<div class="foodGrid"><div>'+targetsView(t)+
+ '</div>'+mealsView(t,diet)+
  '<section class="coach"><div class="between"><h2>'+icon('sparkles')+'Ask the coach</h2><button class="link" data-a="chatClear" id="clearChat" '+(!conversation.length?'hidden':'')+'>Clear</button></div>'+
  '<p class="hint">Offline AI matches short food questions to built-in guidance. It can misinterpret questions. For medical advice, ask a clinician.</p>'+
  '<div class="prompts">'+coachPrompts.map((x,i)=>'<button data-a="prompt:'+i+'">'+esc(x)+'</button>').join('')+'</div>'+
  '<div id="chatLog" role="log" aria-live="polite">'+chatHTML()+'</div>'+
  '<form id="askForm"><input name="question" aria-label="Ask a food question" placeholder="What should I eat before training?" maxlength="300" required autocomplete="off"><button type="submit" aria-label="Send question">'+icon('send')+'</button></form></section>'+
- '</div>'+mealsView(t,diet)+'</div>')
+ '</div>')
  const chat=$('#chatLog');chat.scrollTop=chat.scrollHeight
 }

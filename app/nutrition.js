@@ -92,12 +92,12 @@
 
   window.nutritionTargets = function nutritionTargets(p) {
     if (!p || !Number.isInteger(p.age)) return general('Complete your profile for food planning.');
-    if (p.age < 18) return general('Growing teens need individual guidance. Ask a health professional about your needs.');
+    if (p.age < 18) return general('Use Meal builder to see the nutrients in your food. Daily calorie targets are for ages 18 and up because your needs change as you grow.');
     if (p.nutritionMode !== 'adult') return general('General food ideas are on. Use this mode during pregnancy, while nursing or if you have special dietary needs.');
     if (!['female', 'male', 'range'].includes(p.reference) ||
         !['low', 'light', 'moderate', 'high'].includes(p.activity) ||
         !['lean', 'endurance', 'strength', 'muscle'].includes(p.goal)) {
-      return general('Choose a nutrition reference, usual activity and training goal in your profile.');
+      return general('Check your nutrition reference and activity in Food settings, and your training goal in Profile.');
     }
     const scope = 'Your measurements or estimated energy needs fall outside this planner’s range. Check your entries or talk to a registered dietitian.';
     if (p.age > 99 || !Number.isFinite(p.cm) || !Number.isFinite(p.kg) ||

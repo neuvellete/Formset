@@ -25,6 +25,7 @@ function library(){
  (isRoutine?'<select aria-label="Experience" id="experience">'+selectOptions({all:'All levels',...levelLabel},experience)+'</select><select id="lengthFilter" aria-label="Session length">'+selectOptions({all:'Any length',short:'Up to 15 min',middle:'16–25 min',long:'Over 25 min'},lengthFilter)+'</select>':
  '<select aria-label="Guide format" id="format">'+selectOptions({all:'All guides',steps:'Detailed steps',quick:'Quick cues'},format)+'</select>')+'</div>'
  shell('<div class="between"><h1>Library<span>.</span></h1><div class="segments"><button class="'+on(!isRoutine)+'" data-a="mode:moves">Exercises</button><button class="'+on(isRoutine)+'" data-a="mode:routines">Routines</button></div></div>'+banner()+
+ '<button class="calisLink" data-a="nav:calis">'+icon('biceps-flexed')+'Calisthenics · 6 levels'+icon('chevron-right')+'</button>'+
  '<div class="searchRow"><label class="search">'+icon('search')+'<input name="search" type="search" placeholder="Search '+(isRoutine?routines.length+' routines or exercises':catalog.length+' exercises')+'" aria-label="Search library"></label>'+
  (isRoutine?'':xbtn("loved","heart","Show favorites",savedOnly?"loved":""))+'</div><div class="chipRow">'+groups.map((t,i)=>'<button data-a="filter:'+i+'" class="chip'+on(filter===t)+'">'+t+'</button>').join('')+'</div>'+
  '<div class="between subhead"><b id="count" aria-live="polite"></b>'+filters+'</div><div id="cards"></div><div id="pager"></div>')

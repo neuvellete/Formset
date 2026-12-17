@@ -2,6 +2,16 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path')
 const {chromium}=require('playwright')
 const estimate=Function(fs.readFileSync('app/body.js','utf8')+';return tapeEstimate')()
+const youth=Function(fs.readFileSync('app/body.js','utf8')+';return teenTapeEstimate')()
+const measure={age:17,heightCm:170,waist:80,unit:'cm',formula:'male'}
+for(let age=13;age<=19;age++){
+ for(const formula of ['male','female']){
+  const expected=age<15?(formula==='male'?27:32):(formula==='male'?22:34)
+  assert.deepEqual(youth({...measure,age,formula}),{percent:expected})
+  assert.deepEqual(youth({...measure,age,formula,unit:'in',waist:80/2.54}),{percent:expected})
+ }
+}
+for(const bad of [{age:12},{age:20},{waist:0},{waist:NaN},{waist:60,heightCm:180},{unit:'ft'},{formula:'x'}])assert.ok(youth({...measure,...bad}).error)
 const sample={heightCm:175,neck:38,waist:86,hip:100,unit:'cm',formula:'male'}
 for(const [formula,percent] of [['male',18],['female',30]]){
  assert.deepEqual(estimate({...sample,formula}),{percent})
@@ -60,7 +70,13 @@ async function run(b,width){
  await click('close');await click('edit');await fill('age',17);await submit();await submit()
  for(const tab of ['profile','progress']){
   await click('nav:'+tab)
-  assert.equal(await p.locator('[data-a="bodyFat"]').count(),0)
+  await click('bodyFat')
+  assert.match(await p.locator('#tape').innerText(),/RFM · Ages 15–19/)
+  assert.equal(await p.locator('#field-hip:visible,#field-neck:visible').count(),0)
+  await fill('waist',80);await submit()
+  assert.match(await result.innerText(),/32%/)
+  await snap('teenTape')
+  await click('close')
  }
  assert.deepEqual(errors,[])
  await p.close()

@@ -268,4 +268,4 @@ For more information, please refer to <https://unlicense.org>
 
 
 Food composition data
-USDA FoodData Central, SR Legacy · https://fdc.nal.usda.gov/
+USDA FoodData Central, SR Legacy and USDA Food and Nutrient Database for Dietary Studies · https://fdc.nal.usda.gov/

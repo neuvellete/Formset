@@ -28,3 +28,56 @@
  .foodHead h1{font-size:34px}
  .dietChoices button{gap:9px;padding:12px}
 }
+
+/* Shortcuts remain near the top even on smaller phones. */
+.estimateTools{display:flex;gap:9px;margin:20px 0;max-width:920px}
+.estimateTools button,.foodShortcuts button,.calisLink{display:flex;gap:9px;min-height:51px;background:var(--panel);border:1px solid var(--line);padding:10px 15px;border-radius:15px;font-size:14px;line-height:1.2}
+.estimateTools button{flex:1}
+.estimateTools svg,.foodShortcuts svg,.calisLink svg{color:var(--green)}
+.estimateTools button:hover,.foodShortcuts button:hover,.calisLink:hover{background:#222921;border-color:#616957}
+.estimateTools+.days,.estimateTools+.stats{margin-top:20px}
+.foodShortcuts{display:flex;gap:9px;margin:15px 0 0}
+.foodShortcuts button{min-height:46px}
+.calisLink{margin:17px 0 0;min-height:44px;background:#1d241a;border-color:#36472b}
+.calisLink svg:last-child{margin-left:auto;width:16px}
+.profile~button.route+.route{margin-top:10px}
+.profile+.tapeRoute{margin-bottom:0}
+.foodGrid{row-gap:16px}
+.daily.general h2{margin:10px 0 5px}
+.daily.general .action{width:100%}
+.daily.general .reviewProfile{width:100%;margin-top:5px;color:var(--green)}
+.plateTip{margin-top:20px;padding-top:17px;border-top:1px solid #404b34}
+.plateTip p{margin-top:5px;font-size:13px}
+#foodOptions label,#foodOptions select{min-width:0;max-width:100%}
+#foodOptions .hint{line-height:1.45}
+@media(min-width:801px){
+ .foodGrid .meals{grid-column:2;grid-row:1/span 2}
+ .foodGrid .coach{grid-column:1}
+}
+@media(max-width:900px){
+ .estimateTools{max-width:100%;gap:6px;margin:16px 0}
+ .estimateTools button{flex-direction:column;min-width:0;font-size:12px;gap:6px;padding:11px 2px;justify-content:flex-start}
+ .estimateTools button span{line-height:1.2;text-wrap:balance}
+ .estimateTools+.days,.estimateTools+.stats{margin-top:16px}
+}
+@media(max-width:580px){
+ .estimateTools{gap:7px}
+ .estimateTools button{font-size:12px;gap:6px;padding:10px 2px;border-radius:13px}
+ .planTools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .planTools button{grid-column:span 2}
+ .planTools.youthTools button{grid-column:span 3}
+ .planTools button:nth-child(-n+2){grid-column:span 3;flex-direction:row;justify-content:center;min-height:45px;padding:9px 3px;background:#21291a;border-color:#3f5029;font-size:13px}
+ .planTools button:nth-child(2){background:#29251d;border-color:#4d4231}
+ .planTools button:nth-child(2) svg{color:#ffcf86}
+ .estimateTools svg{height:21px;width:21px}
+ .foodShortcuts button{flex:1;padding:10px 5px;gap:6px;font-size:13px}
+ .calisLink{width:100%}
+ #foodOptions label{margin-top:13px}
+ #foodOptions select{font-size:14px;padding:12px 8px;margin-top:5px;text-overflow:ellipsis}
+ #foodOptions .action{margin:17px 0 0}
+ .foodGrid{margin-top:17px}
+}
+@media(max-width:360px){
+ .estimateTools button{font-size:11px;letter-spacing:-.18px}
+ .daily.general .action{padding-inline:9px}
+}

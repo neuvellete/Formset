@@ -1,0 +1,26 @@
+#heightForm{display:grid;gap:14px;margin-top:12px;font-variant-numeric:tabular-nums}
+#heightForm p{font-size:13px;line-height:1.5}
+#heightForm .heightAge{display:flex;align-items:center;gap:7px}
+#heightForm .heightAge svg{width:16px;color:var(--green)}
+#heightForm .heightRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#heightForm label{display:grid;gap:5px;font-size:13px;font-weight:750;min-width:0}
+#heightForm input,#heightForm select{font-size:16px;min-width:0;width:100%;background:var(--bg);border:1px solid #41463e;border-radius:12px;min-height:46px;padding:0 10px}
+#heightForm .heightActions{display:flex;align-items:center;gap:15px}
+#heightForm .action{flex:1;min-height:48px;padding-inline:8px}
+#heightClear{padding-inline:9px;color:#dde2d7}
+#heightResults:empty{display:none}
+#heightResults{color:#ffd097;font-size:14px;display:grid;gap:11px}
+#heightResults table{width:100%;border-collapse:collapse;color:var(--fg);text-align:left}
+#heightResults th,#heightResults td{padding:8px 0;font-weight:700;border-bottom:1px solid #373a36}
+#heightResults small,#heightResults thead th{font-size:12px;font-weight:600;color:var(--sub)}
+#heightResults th small{margin-left:3px}
+#heightResults td,#heightResults th:last-child{text-align:right}
+#heightResults .heightRange{background:#27341f;color:var(--green);border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;font-weight:700;padding:12px}
+#heightResults .heightRange strong{font-size:17px;letter-spacing:-.02em}
+#heightForm .heightDisclaimer{font-size:12px;color:#bcc3b8}
+@media(max-width:380px){
+ #heightForm .heightRow{gap:8px}
+ #heightForm input,#heightForm select{padding-inline:6px}
+ #heightResults .heightRange{font-size:13px}
+ #heightResults .heightRange strong{font-size:16px}
+}
