@@ -26,4 +26,4 @@ Google Play and GitHub may process account, download or support information unde
 
 ## Privacy contact
 
-For private inquiries, use the developer email under App support on the Formset Google Play listing when available. General questions can go to the Formset maintainers at [github.com/thanzilbasheer786-ship-it/ironforge-trainer/issues](https://github.com/thanzilbasheer786-ship-it/ironforge-trainer/issues). GitHub issues are public.
+For private inquiries, use the developer email under App support on the Formset Google Play listing when available. General questions can go to the Formset maintainers at [github.com/thanzilbasheer786-ship-it/Formset/issues](https://github.com/thanzilbasheer786-ship-it/Formset/issues). GitHub issues are public.

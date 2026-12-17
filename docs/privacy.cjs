@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path')
 process.chdir(path.resolve(__dirname,'..'))
 const sections=Function(fs.readFileSync('app/privacy.js','utf8')+';return privacySections')()
-const host='github.com/thanzilbasheer786-ship-it/ironforge-trainer/issues'
+const host='github.com/thanzilbasheer786-ship-it/Formset/issues'
 const title='Formset privacy policy'
 const md='# '+title+'\n\n'+sections.map(([k,v])=>'## '+k+'\n\n'+v.replace(host,'['+host+'](https://'+host+')')).join('\n\n')+'\n'
 fs.writeFileSync('PRIVACY.md',md)
