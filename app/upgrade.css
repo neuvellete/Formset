@@ -12,10 +12,6 @@
 .day b{overflow-wrap:anywhere;line-height:1.32}
 .day{align-self:stretch}
 .route+.route{margin-top:12px}
-.referenceArt{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:15px;background:linear-gradient(135deg,#2f3925,#191d19);padding:18px;border-radius:16px 16px 0 0;color:var(--green);font-size:13px;min-height:130px}
-.referenceArt svg{width:34px;height:34px;stroke-width:1.6}
-.trainDemo .referenceArt{border-radius:18px;min-height:195px;padding:30px;font-size:17px}
-.trainDemo .referenceArt svg{width:72px;height:72px}
 .referenceMeta{color:var(--green);font-size:14px;font-weight:650}
 .instructions ol{padding:0 0 0 22px;color:#e6eae2;line-height:1.6}
 .instructions li{margin-bottom:9px;padding-left:5px}
@@ -90,12 +86,8 @@
  .gearOptions .pills{grid-template-columns:repeat(3,1fr)}
  .gearOptions button:last-child{grid-column:span 3}
  .gearOptions button{min-height:43px}
- .trainDemo .referenceArt{flex-direction:row;align-items:center;justify-content:start;min-height:70px;padding:15px;font-size:14px}
- .trainDemo .referenceArt svg{width:32px;height:32px}
  .day{min-width:150px}
  .days:has(.day:nth-child(4)) .day{min-width:145px}
- .referenceArt{padding:13px}
- .referenceArt span{font-size:12px}
 }
 @media(max-width:580px){
  .macros{grid-template-columns:1fr 1fr;gap:14px}
@@ -108,7 +100,6 @@
  nav button{font-size:10px;gap:4px;padding:3px 1px}
  .meals h2{font-size:20px}
  .energy{padding:18px}
- .referenceArt{min-height:110px}
 }
 @media(max-width:385px){
  .meals article>span{display:none}

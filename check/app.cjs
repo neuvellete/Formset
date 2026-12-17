@@ -36,7 +36,7 @@ for(let width of sizes){
  assert(await p.locator('.log').count()===1)
  await click('nav:library');await shot('library')
  assert.equal(await p.locator('.exercise').count(),60)
- assert.equal(await p.evaluate(()=>illustratedCount),100)
+ assert.equal(await p.evaluate(()=>illustratedCount),548)
  assert.equal(await p.evaluate(()=>catalog.length),await p.evaluate(()=>100+extraExercises.length))
  await click('more');assert.equal(await p.locator('.exercise').count(),120)
  await p.locator('[name=search]').fill('triceps')

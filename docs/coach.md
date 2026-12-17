@@ -1,6 +1,15 @@
 # Offline food coach
 
-Open **Food** in the bottom or top navigation. **Food preferences** lets you choose a mixed, vegetarian or vegan menu. The app starts with general meal ideas. Eligible adults can enable daily estimates using a separate reference and their usual activity including workouts. See [Daily estimates](nutrition.md) for the equations, sources and limits.
+Open **Food** and pick your preference to see meals and coach tips. To change it later, choose **Edit** beside **Food coach**. Your choice stays on this device. If you used a previous version, your vegetarian or vegan selection carries over. The old Mixed default prompts you to choose once.
+
+| Preference | What to expect |
+| --- | --- |
+| Veg | Dairy is allowed. Meals exclude eggs, meat and fish. |
+| Non-veg | Chicken or fish at lunch and dinner. Some breakfasts include eggs. |
+| Mixed | One vegetarian main and one chicken or fish main, alternating between lunch and dinner. |
+| Vegan | Plant foods only. Choose a reliable source of vitamin B12 such as B12-fortified foods. |
+
+Check packaged foods such as bread and pasta for ingredients that you avoid. The app starts with general meal ideas. Eligible adults can enable daily estimates using a separate reference and their usual activity including workouts. See [Daily estimates](nutrition.md) for the equations, sources and limits.
 
 ## Ask the coach
 

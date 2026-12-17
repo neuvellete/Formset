@@ -1,6 +1,8 @@
 # Exercise library
 
-Formset includes 100 animated illustrations and 448 written exercise guides. Each written guide has a starting position, movement steps, a form cue, muscles, exercise level and an equipment list. You can practise an individual movement from its guide. The separate routine library uses the illustrated movements.
+All 548 exercises include a looping GIF and written cues. The 100 quick guides also appear in multi-exercise routines. The 448 detailed guides include a starting position, movement steps, a form cue, muscles, level and equipment. You can practise an individual movement from its guide.
+
+GIFs are drawn locally from pose data when you open a guide or practise a movement. Use Pause and Next frame to inspect the motion. With reduced motion enabled, use Play to begin. Library thumbnails are still images to keep browsing responsive. The stylized illustrations simplify equipment, grip and depth. Read the technique cues before training.
 
 The equipment filter groups related items. Gym machines include cables. Barbell includes EZ bars and trap bars. Exercise ball includes stability and medicine balls. Check each guide for accessories, safe supports, anchors and spotters. A workout using body weight can still require a wall. Choose a movement appropriate for your ability and space. Get coaching for unfamiliar lifts. For outdoor or water activities, read the guide before you start and leave the device in a safe place.
 
@@ -19,6 +21,9 @@ The committed app/reference.js works offline. To regenerate it, supply a local c
 Run the following from the repository root.
 
     node src/reference.cjs /path/to/exercises.json
+    npm ci --prefix fonts --ignore-scripts
+    node src/merge.cjs
     node check/reference.cjs
+    node check/decode.cjs
 
 The generator checks the exact input digest because selections use ordered offsets. If upstream changes, review the selected identities, equipment and form cues before updating the expected digest. The tests use the packaged files alone and check the two libraries together for duplicate titles and IDs.

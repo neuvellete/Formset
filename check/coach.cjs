@@ -14,7 +14,7 @@ const targets = nutritionTargets(profile);
 const teen = nutritionTargets({...profile, age: 16});
 const general = nutritionTargets({...profile, nutritionMode: 'general'});
 assert.equal(targets.enabled, true);
-const diets = ['all', 'vegetarian', 'vegan'];
+const diets = ['all', 'nonveg', 'vegetarian', 'vegan'];
 const fields = ['kcal', 'protein', 'carbs', 'fat', 'fiber'];
 const total = (plan, key) => plan.reduce((n, meal) => n + meal[key], 0);
 const numbers = /\d+\s*(?:g\b|kcal|mg\b|µg\b)|≈/i;
@@ -26,10 +26,15 @@ const adultCases = [
   nutritionTargets({...profile, age: 45, reference: 'female', kg: 93, cm: 164, goal: 'muscle', activity: 'moderate'})
 ];
 function checkDiet(text, diet) {
-  if (diet !== 'all') assert.doesNotMatch(text, /\b(chicken|salmon|beef|fish|meat)\b/i);
+  if (diet === 'vegan' || diet === 'vegetarian') assert.doesNotMatch(text, /\b(chicken|salmon|beef|fish|meat|eggs?)\b/i);
   if (diet === 'vegan') {
     assert.doesNotMatch(text.replace(/soy milk|peanut butter/gi, ''), /\b(eggs?|yogurt|cheese|butter|milk)\b/i);
   }
+}
+function checkMains(plan, diet, seed) {
+  const hasMeat = meal => /\b(chicken|salmon)\b/.test(meal.foods);
+  const expected = diet === 'nonveg' ? [true, true] : diet === 'all' ? [seed % 2 === 0, seed % 2 === 1] : [false, false];
+  assert.deepEqual([hasMeat(plan[1]), hasMeat(plan[2])], expected);
 }
 let count = 0;
 for (const diet of diets) {
@@ -37,6 +42,7 @@ for (const diet of diets) {
   for (let seed = 0; seed < 6; seed++) {
     for (const t of adultCases) {
       const plan = menu(t, diet, seed);
+      checkMains(plan, diet, seed);
       count++;
       assert.equal(plan.length, 4);
       for (const [i, meal] of plan.entries()) {
@@ -53,7 +59,9 @@ for (const diet of diets) {
       assert.ok(total(plan, 'fiber') > 0);
     }
     for (const t of [general, teen, null, {}, {...targets, enabled: false}, {...targets, protein: []}]) {
-      for (const [i, meal] of menu(t, diet, seed).entries()) {
+      const plan = menu(t, diet, seed);
+      checkMains(plan, diet, seed);
+      for (const [i, meal] of plan.entries()) {
         checkDiet(meal.foods, diet);
         assert.doesNotMatch(meal.foods, /\d|kcal/);
         for (const k of fields) assert.equal(meal[k], null);
@@ -137,4 +145,19 @@ for (const q of ['vegan food plan', 'plant-based lunch', 'vegetarian menu', 'foo
 }
 checkDiet(ask('vegan menu', targets, 'all'), 'vegan');
 checkDiet(ask('food suggestions for vegans', targets, 'all'), 'vegan');
+for (const diet of diets) {
+  for (const q of ['After a workout', 'Protein ideas', 'Vitamin B12', 'Meal plan', 'Non-veg dinner', 'Mixed meal ideas']) {
+    const response = ask(q, targets, diet);
+    assert.doesNotMatch(response, /undefined/);
+    checkDiet(response, diet);
+    assert.doesNotMatch(ask(q, teen, diet), numbers);
+  }
+  for (const m of targets.micros) checkDiet(sandbox.window.foodCoach.sources(m, diet), diet);
+}
+assert.match(ask('Non-veg dinner', targets), /salmon/);
+assert.match(ask('Mixed dinner', targets, 'nonveg'), /tofu/);
+checkDiet(ask('Veg lunch', targets, 'nonveg'), 'vegetarian');
+checkDiet(ask('No non-veg for dinner', targets, 'nonveg'), 'vegetarian');
+assert.match(ask('Protein ideas', targets, 'vegetarian'), /Greek yogurt/);
+assert.match(ask('Vitamin B12', targets, 'vegetarian'), /yogurt/);
 console.log('Food coach passed', count, 'adult menus, general-mode checks, swaps, questions and all daily micronutrients.');

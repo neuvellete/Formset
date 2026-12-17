@@ -1,5 +1,26 @@
 // Food preferences stay in the local profile. Coach questions stay in memory only.
-const diets={all:'Mixed',vegetarian:'Vegetarian',vegan:'Vegan'}
+const diets={vegetarian:'Veg',nonveg:'Non-veg',all:'Mixed',vegan:'Vegan'}
+const dietChoices={
+ vegetarian:['salad','Includes dairy. No eggs, meat or fish.'],
+ nonveg:['fish','Chicken or fish at both lunch and dinner.'],
+ all:['cooking-pot','One veg and one non-veg main each day.'],
+ vegan:['leaf','Plant foods only, without dairy or eggs.']
+}
+function chooseDiet(){
+ shell('<section class="dietChooser">'+mark('utensils','Food coach')+
+ '<h1>What do you eat<span>?</span></h1><p>Pick a preference for your meals and coach tips. You can change it anytime.</p>'+
+ '<div class="dietChoices">'+Object.entries(dietChoices).map(([id,[symbol,hint]])=>
+ '<button type="button" data-diet="'+id+'"><span class="dietIcon">'+icon(symbol)+'</span>'+
+ '<span><b>'+diets[id]+'</b><small>'+hint+'</small></span>'+icon('chevron-right')+'</button>').join('')+
+ '</div><p class="dietLocal">'+icon('lock-keyhole')+'Saved on this device</p></section>')
+ $('.dietChoices').onclick=e=>{
+   const choice=e.target.closest('[data-diet]')
+   if(!choice)return
+   state.profile.diet=choice.dataset.diet
+   state.profile.dietConfirmed=true
+   clearCoach();menuSeed=0;save();render()
+ }
+}
 const references={range:'Both tables · show a range',female:'Female reference',male:'Male reference'}
 const activities={low:'Inactive · ordinary daily tasks',light:'Low active · some extra movement',moderate:'Active · regular exercise',high:'Very active · demanding daily activity'}
 const coachPrompts=['After a workout','How much protein?','Sources of fiber','Vitamin B12','Budget meals']
@@ -27,7 +48,7 @@ function editFood(){
 }
 function saveFoodOptions(form){
  const p=state.profile
- p.diet=form.elements.diet.value
+ p.diet=form.elements.diet.value;p.dietConfirmed=true
  p.nutritionMode=p.age>=18&&form.elements.adult.checked?'adult':'general'
  if(p.nutritionMode==='adult'){
    p.reference=form.elements.reference.value;p.activity=form.elements.activity.value
@@ -41,7 +62,7 @@ function targetsView(t){
  if(!t.enabled)return '<section class="daily general">'+mark('salad','Daily guidance')+'<h2>Build a balanced plate</h2><p>'+esc(t.explanation)+'</p><p class="hint">'+esc(t.reason)+'</p>'+
  (p.age>=18?cta('foodEdit',p.nutritionMode==='adult'?'Check preferences':'Set up daily estimates','sliders-horizontal'):'')+'</section>'
  return '<section class="daily">'+mark('flame','Estimated daily energy')+'<strong>'+rangeText(t.calories)+' <span>kcal</span></strong><div class="macros">'+
- [['protein','Protein','egg-fried'],['carbs','Carbs','wheat'],['fat','Fat','circle-dot'],['fiber','Fiber','leaf']].map(([key,title,i])=>'<div>'+icon(i)+'<span>'+title+'</span><b>'+rangeText(t[key])+' g</b></div>').join('')+
+ [['protein','Protein',p.diet==='vegan'||p.diet==='vegetarian'?'leaf':'egg-fried'],['carbs','Carbs','wheat'],['fat','Fat','circle-dot'],['fiber','Fiber','leaf']].map(([key,title,i])=>'<div>'+icon(i)+'<span>'+title+'</span><b>'+rangeText(t[key])+' g</b></div>').join('')+
  '</div><p class="hint">'+esc(t.explanation)+'</p></section>'+
  '<details class="micros"><summary>'+icon('apple')+'Vitamins & minerals'+icon('chevron-down')+'</summary>'+
  '<p class="hint">Daily reference amounts from the U.S. and Canadian Dietary Reference Intakes. These values describe usual intake over time.</p>'+
@@ -72,8 +93,11 @@ function askCoach(question){
  box.scrollIntoView({block:'nearest'})
 }
 function food(){
- const p=state.profile,diet=p.diet||'all',t=nutritionTargets(p)
- shell('<div class="between"><h1>Food coach<span>.</span></h1>'+xbtn("foodEdit","sliders-horizontal","Food preferences")+'</div>'+
+ const p=state.profile
+ // Older installations used 'all' even if the user never picked a diet.
+ if(!Object.prototype.hasOwnProperty.call(diets,p.diet)||p.diet==='all'&&!p.dietConfirmed)return chooseDiet()
+ const diet=p.diet,t=nutritionTargets(p)
+ shell('<div class="between foodHead"><h1>Food coach<span>.</span></h1><button class="link" type="button" data-a="foodEdit" aria-label="Edit food preferences">'+icon('sliders-horizontal')+'Edit</button></div>'+
  '<p class="under">'+diets[diet]+' meals · '+(t.enabled?'Daily estimates':'General guidance')+'</p>'+
  '<div class="foodGrid"><div>'+targetsView(t)+
  '<section class="coach"><div class="between"><h2>'+icon('sparkles')+'Ask the coach</h2><button class="link" data-a="chatClear" id="clearChat" '+(!conversation.length?'hidden':'')+'>Clear</button></div>'+

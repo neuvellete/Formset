@@ -84,18 +84,40 @@ for(const line of list.split("\n")){if(line[0]==="#"){group=line.slice(1);contin
  item(id,title,group,+sec,tip,cue)}
 
 
-function frame(id,t){
+// A single camera per guide encloses its full motion, including any equipment.
+// The measuring pass records geometry only. Cache the view to avoid zooming mid-rep.
+const views=new Map();
+function camera(id){
+ if(views.has(id))return views.get(id);
+ const b=[Infinity,Infinity,-Infinity,-Infinity];
+ for(let i=0;i<24;i++)frame(id,i/24,b);
+ const [x,y,right,bottom]=b;
+ if(!b.every(Number.isFinite)||right<=x||bottom<=y)throw Error('Invalid motion bounds '+id);
+ const k=Math.min(2.38,(W-28)/(right-x),(H-25)/(bottom-y));
+ const view=[k,(W-k*(x+right))/2,(H-k*(y+bottom))/2];
+ views.set(id,view);return view
+}
+function frame(id,t,bounds=null){
  if(!details[id])throw Error(id);
- const pixels=new Uint8Array(W*H),floor=188;
+ const pixels=bounds?null:new Uint8Array(W*H),floor=188;
+ const d=details[id],n=d.code;
+ function include(x,y){
+  bounds[0]=Math.min(x,bounds[0]);bounds[1]=Math.min(y,bounds[1]);
+  bounds[2]=Math.max(x,bounds[2]);bounds[3]=Math.max(y,bounds[3]);
+ }
  const floorwork=['pushup','closePush','plank','pikePush','mountainClimber','bearHold','sidePlank','birdDog','deadBug','dbFloorPress','bridge','singleBridge','dbBridge'];
  const flat=floorwork.includes(id);
- const overhead=["dbPress","jumpingJack","stepJack"].includes(id),scale=flat?(['birdDog','deadBug'].includes(id)?1.53:1.81):overhead?1.37:1.49, ox=W/2-106*scale,oy=flat? H/2-(id==='plank'||id==='sidePlank'?149:142)*scale:overhead?30:0;
+ const overhead=["dbPress","jumpingJack","stepJack"].includes(id);
+ let scale=flat?(['birdDog','deadBug'].includes(id)?1.53:1.81):overhead?1.37:1.49, ox=W/2-106*scale,oy=flat? H/2-(id==='plank'||id==='sidePlank'?149:142)*scale:overhead?30:0;
+ if(d.family&&!bounds)[scale,ox,oy]=camera(id);
  function box(x,y,w,h,c){
+  if(bounds){include(x,y);include(x+w,y+h);return}
   let a=Math.max(0,Math.round(ox+x*scale)),b=Math.min(W,Math.round(ox+(x+w)*scale));
   if(b<=a)return;
   for(let j=Math.max(0,Math.round(oy+y*scale)),n=Math.min(H,Math.round(oy+(y+h)*scale));j<n;j++)pixels.fill(c,j*W+a,j*W+b);
  }
  function oval(x,y,rx,ry,c){
+  if(bounds){include(x-rx,y-ry);include(x+rx,y+ry);return}
   x=x*scale+ox;y=y*scale+oy;rx*=scale;ry*=scale;
   for(let j=Math.max(0,Math.ceil(y-ry));j<Math.min(H,y+ry);j++){
     let d=Math.sqrt(Math.max(0,1-((j-y)/ry)**2))*rx;
@@ -105,6 +127,7 @@ function frame(id,t){
  }
  const dot=(p,r,c)=>oval(...p,r,r,c);
  function poly(pts,c){
+  if(bounds){for(const point of pts)include(...point);return}
    let lines=pts.map(([x,y])=>[x*scale+ox,y*scale+oy]);
    const yy=lines.map(v=>v[1]), min=Math.max(0,Math.ceil(Math.min(...yy))), max=Math.min(H,Math.ceil(Math.max(...yy)));
    for(let j=min;j<max;j++){
@@ -188,13 +211,15 @@ function frame(id,t){
  const at=(p,q,w=s)=>lerp(p,q,w);
  const one=(...ids)=>ids.includes(id);
  const wall=()=>box(161,12,5,178,9);
- oval(106,189,95,3,1);
+ if(!bounds)oval(106,189,95,3,1);
  if(flat)box(7,186,198,3,9);
 
 
  const ahead=(sh,theta)=>[...polar(sh,20,theta-PI/2),theta*.72];
  const stand=(hip,theta,legs,arms)=>{const sh=polar(hip,51,theta-PI/2);figure(ahead(sh,theta),sh,hip,legs,arms)};
- if(one("squat","chairSquat","gobletSquat")){
+ if(d.family){
+   /* GUIDE_POSES */
+ }else if(one("squat","chairSquat","gobletSquat")){
   const chair=one("chairSquat"),db=one("gobletSquat");
   if(chair){
    box(33,86,6,100,8);box(34,141,56,6,8);box(81,146,5,41,8);box(33,139,58,5,3);box(29,82,11,40,3)

@@ -106,13 +106,13 @@ function favorite(id){
 function progress(){
  const all=state.history,secs=all.reduce((n,s)=>n+s.time,0)
  shell('<h1>Progress<span>.</span></h1><p class="under">Your activity on this device.</p>'+banner()+
- '<div class="stats">'+[['Workouts',all.length,'trophy'],['Active minutes',Math.round(secs/60),'clock-3'],['Sets finished',all.reduce((n,s)=>n+s.sets,0),'check-check']].map(([k,n,i])=>'<article>'+icon(i)+'<b>'+n+'</b><small>'+k+'</small></article>').join('')+'</div><h2>Workout history</h2>'+
+ '<div class="stats">'+[['Workouts',all.length,'trophy'],['Active minutes',Math.round(secs/60),'clock-3'],['Sets finished',all.reduce((n,s)=>n+s.sets,0),'check-check']].map(([k,n,i])=>'<article>'+icon(i)+'<b>'+n+'</b><small>'+k+'</small></article>').join('')+'</div>'+bodyFatRoute()+'<h2>Workout history</h2>'+
  (all.length?all.map(s=>'<article class="log">'+icon('circle-check')+'<div><b>'+esc(s.title)+'</b><small>'+new Date(s.at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+' · '+s.sets+' sets · '+s.skips+' skipped'+(s.estimated?' · Time estimated':'')+'</small>'+(s.burn&&burnAllowed()?'<small class="burnLabel">~'+s.burn.kcal+' active kcal</small>':'')+'</div><b>'+clock(s.time)+'</b></article>').join(''):'<div class="empty">'+icon("activity")+'<h2>Ready when you are</h2><p>Complete a workout to see it here.</p>'+cta('nav:plan','View my plan')+'</div>'))
 }
 function profile(){
  const p=state.profile
  shell('<div class="between"><h1>Profile<span>.</span></h1><button class="link" data-a="edit">'+icon("settings-2")+'Edit details</button></div><div class="profile">'+
- [['Age',p.age+' years'],['Gender',p.gender&&p.gender!=='skip'?genderLabel[p.gender]:'Not specified'],['Weight',p.kg+' kg'],['Height',p.cm+' cm'],['Goal',goalLabel[p.goal]],['Equipment',eqLabel[p.type]],['Experience',levelLabel[p.skill]],['Schedule',p.days+' days per week'],['Session length',p.minutes+' min']].map(([k,v])=>'<div class="between"><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>'+(p.age>=18?'<button class="route" data-a="burnToggle" aria-pressed="'+!p.hideBurn+'">'+icon('flame')+'Workout calorie estimates'+(p.hideBurn?' · Off':' · On')+icon('refresh-ccw')+'</button>':'')+'<button class="route" data-a="nav:food">'+icon('utensils')+'Food preferences'+icon('arrow-right')+'</button><p class="note">Your profile, favorites and history are stored only on this device. They don’t sync with other devices.</p><div class="between">'+cta("privacy","Privacy policy","shield-check","subtle")+'<button class="link danger" data-a="erase">Clear my data</button></div>')
+ [['Age',p.age+' years'],['Gender',p.gender&&p.gender!=='skip'?(genderLabel[p.gender]||(p.gender==='nonbinary'?'Nonbinary':'Not specified')):'Not specified'],['Weight',p.kg+' kg'],['Height',p.cm+' cm'],['Goal',goalLabel[p.goal]],['Equipment',eqLabel[p.type]],['Experience',levelLabel[p.skill]],['Schedule',p.days+' days per week'],['Session length',p.minutes+' min']].map(([k,v])=>'<div class="between"><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>'+bodyFatRoute()+(p.age>=18?'<button class="route" data-a="burnToggle" aria-pressed="'+!p.hideBurn+'">'+icon('flame')+'Workout calorie estimates'+(p.hideBurn?' · Off':' · On')+icon('refresh-ccw')+'</button>':'')+'<button class="route" data-a="nav:food">'+icon('utensils')+'Food preferences'+icon('arrow-right')+'</button><p class="note">Your profile, favorites and history are stored only on this device. They don’t sync with other devices.</p><div class="between">'+cta("privacy","Privacy policy","shield-check","subtle")+'<button class="link danger" data-a="erase">Clear my data</button></div>')
 }
 function openDialog(label,body,id=''){
  closeDialog()
@@ -132,7 +132,7 @@ function privacyPolicy(){
  openDialog('Privacy policy',privacySections.map(([heading,body])=>'<h3 class="policyHead">'+heading+'</h3><p class="policyText">'+body+'</p>').join('')+'<button type="button" data-a="erase" class="link danger">Clear my data</button>')
 }
 function help(){
- openDialog('About Formset','<p>Formset 1.1.0 runs offline. Use My plan for your weekly schedule, or choose a ready-made routine in Library. Look for GIF labels for animated illustrations. Other exercises have step-by-step directions. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>Food uses a small offline question classifier, meal examples and daily nutrition references. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
+ openDialog('About Formset','<p>Formset 1.2.0 runs offline. Use My plan for your weekly schedule, or choose a ready-made routine in Library. Open any exercise to play, pause or step through its GIF. Read the directions for details such as grip and equipment setup. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>Food uses a small offline question classifier, meal examples and daily nutrition references. Adults can estimate body fat with a tape measure in Progress. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
 }
 function player(){
  return '<div class="media"><img data-art width="384" height="304" alt=""><div class="mediaBar"><button data-play>Pause</button><button data-step>Next frame</button><a data-save download '+(/Android/i.test(navigator.userAgent)?'hidden':'')+'>'+icon('download')+'GIF</a><small data-status></small></div></div>'
@@ -144,10 +144,10 @@ function cues(d){
 function guide(id){
  const d=moves[id],standalone=page==='library'
  openDialog(d.title,'<div class="between guideMeta">'+meta('layers',esc(d.gear))+favorite(id)+'</div>'+
- (d.steps?'<div class="referenceMeta">'+esc(d.muscles)+' · '+levelLabel[d.level]+'</div>':player())+cues(d)+
+ (d.steps?'<div class="referenceMeta">'+esc(d.muscles)+' · '+levelLabel[d.level]+'</div>':'')+player()+cues(d)+
  (standalone?cta('practice:'+id,'Practice one set','play'):'')+
  (standalone?'<small>Warm up first. Use a comfortable effort. Ask a trainer to check unfamiliar movements.</small>':''),id)
- if(!d.steps)motionPlayer(demo,$('dialog'),id)
+ motionPlayer(demo,$('dialog'),id)
 }
 let pendingPractice=null
 function activeSession(){
@@ -263,8 +263,8 @@ function workout(){
  (rest?'Next up · '+(after?esc(moves[after.id].title):'Finish'):'Set '+w.set+' of '+m.sets+' · '+(m.seconds?duration(m.seconds):m.reps+' reps')+(m.each?' · Side '+(w.side+1)+' of 2':''))+
  '</div><div class="timer"><div><small>'+(rest||m.seconds?'Time left':w.estimated?'Est. active time':'Active time')+'</small><b id="clock">00:00</b></div><button id="timerBtn" class="link" data-a="timer"></button></div>'+
  cta(rest?"skipRest":"done",rest?'Skip rest':m.each&&!w.side?'Change sides':'Finish set',rest?'skip-forward':'check')+
- (!rest?'<button class="link skip" data-a="skip">Skip exercise '+icon("skip-forward")+'</button>':'<p>Take more time if needed. Start the next set when you’re ready.</p>')+'</section><section class="trainDemo">'+(rest?'<div class="restArt">'+icon('wind')+'</div>':d.steps?textArt(d):player())+'</section>'+(!rest?cues(d):'')+'</div></main>'
- if(!rest&&!d.steps)motionPlayer(demo,root,d.id)
+ (!rest?'<button class="link skip" data-a="skip">Skip exercise '+icon("skip-forward")+'</button>':'<p>Take more time if needed. Start the next set when you’re ready.</p>')+'</section><section class="trainDemo">'+(rest?'<div class="restArt">'+icon('wind')+'</div>':player())+'</section>'+(!rest?cues(d):'')+'</div></main>'
+ if(!rest)motionPlayer(demo,root,d.id)
  paintClock()
 }
 function finish(){
@@ -328,6 +328,7 @@ root.addEventListener('click',e=>{
  case 'routine':activeRoutine=+v;restore=window.scrollY;go('routine');break
  case 'more':maxCards+=60;showCards();break
  case 'burnToggle':state.profile.hideBurn=!state.profile.hideBurn;save();render(true);break
+ case 'bodyFat':openBodyFat();break
  case 'foodEdit':editFood();break
  case 'nextMenu':menuSeed++;render(true);break
  case 'prompt':askCoach(coachPrompts[+v]);break

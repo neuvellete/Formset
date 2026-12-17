@@ -56,30 +56,30 @@
   const slots = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
   const weights = [0.24, 0.30, 0.31, 0.15];
   const macros = ['calories', 'protein', 'carbs', 'fat', 'fiber'];
-  const allDiets = ['all', 'vegetarian', 'vegan'];
+  const allDiets = ['all', 'nonveg', 'vegetarian', 'vegan'];
 
-  // Each recipe has a base plus a protein choice for each dietary pattern.
+  // Columns are the base, non-veg, vegetarian and vegan protein choices.
   // Quantities in grams specify ratios, scaled to a share of the day's energy.
   const recipes = [
     [
       [{oats:55, banana:115, peanut:18}, {greek:180}, {greek:180}, {soy:220, tofu:70}],
-      [{bagel:85, avocado:50, tomato:90, orange:135}, {egg:100}, {egg:100}, {tofu:100}],
+      [{bagel:85, avocado:50, tomato:90, orange:135}, {egg:100}, {cottage:135}, {tofu:100}],
       [{oats:50, mango:140, pumpkin:18}, {cottage:170}, {cottage:170}, {soy:220, tofu:65}],
-      [{pita:75, spinach:45, pepper:80, hummus:40}, {egg:100}, {egg:100}, {tofu:100}],
+      [{pita:75, spinach:45, pepper:80, hummus:40}, {egg:100}, {cottage:135}, {tofu:100}],
       [{bread:75, peanut:20, strawberry:170}, {greek:190}, {greek:190}, {soy:260, pumpkin:12}],
       [{quinoa:170, berries:110, walnuts:20}, {cottage:170}, {cottage:170}, {tofu:95, soy:140}]
     ], [
-      [{brown:200, broccoli:120, oil:10, pineapple:120}, {chicken:115}, {egg:100, edamame:65}, {tofu:145}],
+      [{brown:200, broccoli:120, oil:10, pineapple:120}, {chicken:115}, {tofu:100, edamame:65}, {tofu:145}],
       [{flatbread:90, tomato:110, cucumber:110, hummus:55}, {chicken:110}, {cottage:170}, {tofu:130}],
       [{rice:215, carrot:90, edamame:70, oil:6}, {salmon:100}, {tofu:140}, {tofu:140}],
       [{spud:265, spinach:70, tomato:110, avocado:65}, {chicken:125}, {cottage:190, black:65}, {tofu:115, black:65}],
-      [{quinoa:155, peas:75, cucumber:90, pepper:100, oil:9}, {salmon:100}, {egg:100, greek:90}, {tofu:130}],
+      [{quinoa:155, peas:75, cucumber:90, pepper:100, oil:9}, {salmon:100}, {tofu:100, greek:90}, {tofu:130}],
       [{bagel:105, avocado:55, tomato:95, grapes:145}, {chicken:100}, {cottage:180}, {edamame:120, hummus:30}]
     ], [
       [{rice:220, pepper:100, spinach:60, oil:7}, {salmon:120}, {tofu:160, lentils:75}, {tofu:160, lentils:75}],
       [{sweet:170, rice:145, zucchini:120, oil:10}, {chicken:120}, {tofu:140}, {tofu:140}],
       [{pasta:200, tomato:160, spinach:60, oil:12}, {chicken:100}, {lentils:95, cottage:110}, {lentils:95, tofu:85}],
-      [{noodles:245, zucchini:100, cashew:20, carrot:80}, {salmon:110}, {egg:100, edamame:65}, {soybeans:125}],
+      [{noodles:245, zucchini:100, cashew:20, carrot:80}, {salmon:110}, {tofu:100, edamame:65}, {soybeans:125}],
       [{rice:200, black:85, tomato:110, avocado:65}, {chicken:105}, {cottage:160}, {tofu:130}],
       [{pasta:200, pepper:100, spinach:65, oil:8}, {salmon:110}, {tofu:160}, {tofu:160}]
     ], [
@@ -100,8 +100,12 @@
     }) && middle(targets.calories) >= 1400 && middle(targets.calories) <= 4500;
   }
   function recipeRows(diet, seed) {
-    const option = Math.max(allDiets.indexOf(diet), 0) + 1;
+    // The legacy 'all' key now represents Mixed. Alternate the non-veg main
+    // between lunch and dinner, keeping the other three meals vegetarian.
+    const nonVegSlot = seed % 2 ? 2 : 1;
     return recipes.map((choices, i) => {
+      const option = diet === 'vegan' ? 3 : diet === 'vegetarian' ? 2 :
+        diet === 'nonveg' || i === nonVegSlot ? 1 : 2;
       const recipe = choices[seed % choices.length];
       return Object.entries({...recipe[0], ...recipe[option]}).map(([id, amount]) => ({
         id, amount, slot: i, name: foods[id][1], nutrients: foods[id].slice(2).map(n => n / 100)
@@ -222,7 +226,7 @@
     return String(question || '').slice(0, 600).toLowerCase().replace(/[’']/g, '')
       .replace(/[^a-z0-9.]+/g, ' ').replace(/\.(?!\d)/g, ' ')
       .replace(/\b(pre|post)(workout|training|gym)\b/g, '$1 $2')
-      .replace(/\bwork out\b/g, 'workout').replace(/\bnon veg(etarian)?\b/g, 'omnivore')
+      .replace(/\bwork out\b/g, 'workout').replace(/\bnon *veg(etarian)?\b/g, 'omnivore')
       .replace(/\bplant based\b/g, 'vegan').replace(/\b(vit(?:amin)?s?) *(b *\d+|[acdek])\b/g, 'vitamins $2')
       .replace(/\bb +(\d+)\b/g, 'b$1').trim().split(/\s+/)
       .map(t => Object.prototype.hasOwnProperty.call(aliases, t) ? aliases[t] : t).join(' ');
@@ -299,7 +303,7 @@
   ];
   const foodsFor = {
     calories: 'Pair grains or potatoes with protein, vegetables and olive oil. Usual workouts are already included in maintenance estimates.',
-    protein: 'Spread protein foods across meals. Try tofu, lentils or edamame',
+    protein: 'Spread protein foods across meals. Try ',
     carbs: 'Choose oats, whole grains, potatoes and fruit to help fuel training.',
     fat: 'Choose mostly unsaturated fats from olive oil, nuts, seeds and avocado.',
     fiber: 'Try beans, oats, fruit and vegetables. Increase fiber gradually and drink water regularly.'
@@ -313,13 +317,16 @@
       const unit = key === 'calories' ? 'kcal' : 'g';
       const value = numbers ? ' ≈ ' + range(...targets[key], unit) + ' per day' : '';
       if (keys.length > 2 && numbers) return label + value;
-      const extra = key === 'protein' ? {all: ', chicken or salmon.', vegetarian: ', eggs or Greek yogurt.', vegan: '.'}[diet] : '';
+      const extra = key === 'protein' ? {
+        all: 'lentils, tofu, chicken or salmon.', nonveg: 'eggs, chicken, salmon or lentils.',
+        vegetarian: 'lentils, tofu or Greek yogurt.', vegan: 'lentils, tofu or edamame.'
+      }[diet] : '';
       return label + value + '. ' + foodsFor[key] + extra;
     });
     for (const [name, , food] of micros) {
       const ref = numbers && targets.micros?.find(x => x.name === name);
       const value = ref ? ' ≈ ' + range(ref.low, ref.high, ref.unit) + ' per day' : '';
-      lines.push(name + value + '. Try ' + food + '.');
+      lines.push(name + value + '. Try ' + microSource(name, diet, food) + '.');
     }
     if (!numbers) lines.push('For personal amounts, ask a registered dietitian.');
     else if (micros.length) lines.push('These are daily food references. Ask a clinician about supplements.');
@@ -354,15 +361,19 @@
     }
     if (/\b(code|python|website|app|weather|joke|story|politics|stocks|crypto|workout plan|exercises|routine|football|movie|programming|recipe for|sodium|iodine|selenium|dog|cat|pet|puppy|kitten|baby)\b/.test(text)) return outside;
     if (!allDiets.includes(diet)) diet = 'all';
-    // Only narrow the chosen diet. Never add excluded animal foods.
+    // Allow narrower requests while honoring vegetarian and vegan exclusions.
     if (/\b(vegan|no dairy|dairy free|without dairy|no eggs|egg free)\b/.test(text)) diet = 'vegan';
-    else if (diet === 'all' && /\b(vegetarian|meatless|without meat|no meat)\b/.test(text)) diet = 'vegetarian';
+    else if (diet === 'all' || diet === 'nonveg') {
+      if (/\b(vegetarian|meatless|(without|no|avoid) (meat|omnivore))\b/.test(text)) diet = 'vegetarian';
+      else if (/\bomnivore\b/.test(text)) diet = 'nonveg';
+      else if (/\bmixed\b/.test(text)) diet = 'all';
+    }
     const intent = predict(text);
     const selected = text.split(' ');
     const requested = macros.filter(m => selected.includes(m));
     const micros = microFoods.filter(([, pattern]) => pattern.test(text));
     if (!micros.length && !foodQuestion.test(text)) return outside;
-    const proteinFood = {all: 'chicken', vegetarian: 'eggs', vegan: 'tofu'}[diet];
+    const proteinFood = {all: 'lentils or chicken', nonveg: 'chicken', vegetarian: 'lentils', vegan: 'tofu'}[diet];
     const pre = 'Before training, try oats with banana. If you are starting soon, choose something easy to digest like toast or fruit.';
     const post = 'After training, combine protein and carbs. Try ' + proteinFood + ' with rice and vegetables, or blend fortified soy milk with oats and berries.';
     const before = /\b(before|pre)\b/.test(text);
@@ -419,13 +430,22 @@
       default: return outside;
     }
   }
-  // Dietary patterns use plant sources for the reference table where appropriate.
-  function sources(micronutrient, diet) {
-    if (diet === 'vegetarian' || diet === 'vegan') {
-      const source = microFoods.find(row => row[0] === micronutrient.name)?.[2];
-      if (source) return source[0].toUpperCase() + source.slice(1);
+  function microSource(name, diet, fallback) {
+    if (diet === 'vegetarian') {
+      if (name === 'Vitamin B12') return 'milk, yogurt or B12-fortified cereals';
+      if (name === 'Calcium') return 'milk, yogurt or calcium-set tofu';
     }
-    return micronutrient.foods;
+    if (diet === 'nonveg' || diet === 'all') {
+      if (name === 'Vitamin B12') return 'salmon, yogurt or B12-fortified cereals';
+      if (name === 'Vitamin D') return 'salmon or fortified plant drinks';
+    }
+    return fallback;
+  }
+  function sources(micronutrient, diet) {
+    const plant = microFoods.find(row => row[0] === micronutrient.name)?.[2];
+    const preferred = diet === 'vegetarian' || diet === 'vegan' ? plant : micronutrient.foods;
+    const source = microSource(micronutrient.name, diet, preferred);
+    return source ? source[0].toUpperCase() + source.slice(1) : '';
   }
   window.foodCoach = Object.freeze({ask, menu, swap, sources});
 })();

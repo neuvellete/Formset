@@ -22,7 +22,7 @@ const target = path.join(cache,'Formset.exe');
 const asarFile = path.join(cache,'app.asar');
 const source = process.argv.includes('--fixture') ? '.cache/fixture' : '../app';
 const isFixture = source !== '../app';
-const appMeta = {name:'formset',productName:'Formset',version:'1.1.0',main:'main.cjs'};
+const appMeta = {name:'formset',productName:'Formset',version:'1.2.0',main:'main.cjs'};
 
 await fs.mkdir(cache,{recursive:true});
 if(!existsSync(original)){
@@ -70,8 +70,8 @@ async function brandApp() {
   PE.Resource.IconGroupEntry.replaceIconsForResource(res.entries,group.id,group.lang,ico.icons.map(i=>i.data));
   const [version]=PE.Resource.VersionInfo.fromEntries(res.entries);
   const [lang]=version.getAllLanguagesForStringValues();
-  version.setFileVersion(1,1,0,0,lang.lang);
-  version.setProductVersion(1,1,0,0,lang.lang);
+  version.setFileVersion(1,2,0,0,lang.lang);
+  version.setProductVersion(1,2,0,0,lang.lang);
   version.setStringValues(lang,{
     CompanyName:'Formset',ProductName:'Formset',FileDescription:'Formset',
     OriginalFilename:'Formset.exe',InternalName:'Formset',LegalCopyright:'See the bundled third-party license notices.'

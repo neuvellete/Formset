@@ -1,0 +1,30 @@
+.dietChooser{max-width:800px;margin:clamp(8px,5vh,70px) auto}
+.dietChooser h1{margin:12px 0 10px}
+.dietChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 20px}
+.dietChoices button{--tint:var(--green);display:grid;grid-template-columns:auto 1fr auto;gap:16px;text-align:left;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:24px 20px;min-height:136px}
+.dietChoices button[data-diet=nonveg]{--tint:#ffac90}
+.dietChoices button[data-diet=all]{--tint:#ffda81}
+.dietChoices button[data-diet=vegan]{--tint:#83e5bd}
+.dietChoices button:is(:hover,:focus-visible){border-color:var(--tint);background:#232522}
+.dietChoices b{font-size:20px;letter-spacing:-.03em}
+.dietChoices small{display:block;margin-top:3px;font-weight:500;color:#bfc2bc}
+.dietChoices button>svg{width:17px;color:var(--sub)}
+.dietIcon{display:grid;place-items:center;color:var(--tint);width:54px;height:54px;border-radius:16px;background:#101110}
+.dietIcon svg{width:28px;height:28px;stroke-width:1.7}
+.dietLocal{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px}
+.dietLocal svg{width:15px;height:15px}
+.foodHead button{color:var(--green);flex-shrink:0}
+@media(max-width:800px){
+ .dietChooser{max-width:540px;margin-top:6px}
+ .dietChooser h1{font-size:clamp(35px,10vw,50px)}
+ .dietChoices{grid-template-columns:1fr;margin:20px 0 14px;gap:10px}
+ .dietChoices button{min-height:90px;padding:13px;gap:12px;border-radius:16px}
+ .dietChoices b{font-size:17px}
+ .dietChoices small{line-height:1.4;margin-top:1px}
+ .dietIcon{width:44px;height:44px;border-radius:13px}
+ .dietIcon svg{width:23px;height:23px}
+}
+@media(max-width:380px){
+ .foodHead h1{font-size:34px}
+ .dietChoices button{gap:9px;padding:12px}
+}

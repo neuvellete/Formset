@@ -12,6 +12,10 @@ Formset saves the profile, selected day, favorite exercises, unfinished workouts
 
 Your dietary preference and optional adult nutrition settings, including activity and a separate formula reference, stay in your profile on this device. Formset calculates meal suggestions and nutrient estimates locally. The coach processes short food questions on your device and holds the latest eight exchanges in memory. Use Clear in the coach, clear app data or reload the app to remove those exchanges.
 
+## Body fat estimate
+
+Adults can use the optional tape measure calculator. It uses your profile height and the formula you choose. Formset discards the tape measurements and estimate when you close the calculator. The feature runs entirely on this device and never uses your camera.
+
 ## Storage and sharing
 
 The app uses local storage in your operating system profile. The developer does not receive, sell or share this data. The app has no ads, analytics, cloud sync or third-party tracking. It does not use Health Connect, location, contacts or sensors. Android app backup is disabled. Use a device lock because people with access to your unlocked profile may see these records.

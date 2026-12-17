@@ -71,7 +71,7 @@ const files=JSON.parse(execFileSync('python3',['-c',
     await page.setViewportSize({width:360,height:730});
     await page.locator('[data-a="browse"]').tap();
     const count=await page.evaluate(()=>catalog.length);
-    assert.equal(await page.evaluate(()=>illustratedCount),100);
+    assert.equal(await page.evaluate(()=>illustratedCount),548);
     assert.equal(await page.evaluate(()=>routines.length),624);
     assert.ok(count>500, 'Expanded exercise collection missing');
     await page.locator('[data-a="guide:wallSit"]').tap();
@@ -94,7 +94,24 @@ const files=JSON.parse(execFileSync('python3',['-c',
     await page.locator('[data-a="start"]').waitFor();
     const restored=await page.evaluate(()=>JSON.parse(localStorage.formset_v1).profile);
     assert.equal(restored.kg,72);
+    await page.locator('[data-a="nav:progress"]').tap();
+    await page.locator('[data-a="bodyFat"]').tap();
+    await page.selectOption('[name=formula]','female');
+    for(const [name,value] of Object.entries({neck:'34',waist:'78',hip:'92'})){
+      await page.locator('[name='+name+']').fill(value);
+    }
+    await page.locator('#tape button[type=submit]').tap();
+    assert.match(await page.locator('#tapeResult').innerText(),/%/);
+    await page.locator('[data-a="close"]').tap();
+    await page.locator('[data-a="nav:library"]').tap();
+    await page.selectOption('#format','steps');
+    await page.locator('article.exercise button').first().tap();
+    await page.locator('dialog [data-art]').evaluate(img=>img.decode());
+    assert.equal(await page.locator('[data-status]').innerText(),'Looping GIF');
+    await page.locator('[data-a="close"]').tap();
+    await page.selectOption('#format','all');
     await page.locator('[data-a="nav:food"]').tap();
+    await page.locator('[data-diet="all"]').tap();
     await page.locator('[data-a="prompt:1"]').tap();
     assert.ok(await page.locator('.answer').innerText());
     console.log('Library size '+count+'. Tested an exercise animation, pause, step, Back, workout setup and local plan restore.');

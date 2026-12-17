@@ -1,0 +1,20 @@
+.tapeRoute{margin-block:16px}
+#tape{display:grid;gap:16px;margin-top:12px}
+#tape p,#tape small{font-size:13px;color:var(--sub);line-height:1.55}
+#tape p b{color:var(--fg)}
+.tapeHead{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.tapeHead label{font-size:13px;display:grid;gap:6px;font-weight:750}
+.tapeHead select,.tapeEntry{background:var(--bg);border:1px solid #40443e;border-radius:12px;min-height:46px;width:100%;font-size:16px;padding:0 12px}
+.tapeField{display:grid;grid-template-columns:1fr 114px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tapeField small{display:block}
+.tapeEntry{display:flex;align-items:center;gap:5px;padding-inline:10px}
+.tapeEntry input{appearance:textfield;-moz-appearance:textfield;min-width:0;width:100%;background:none;border:none;padding:0;min-height:42px;font-weight:750}
+.tapeEntry input::-webkit-inner-spin-button{appearance:none}
+.tapeUnit{font-size:13px;color:var(--sub)}
+#tapeDetails .action{width:100%;margin-top:16px}
+#tapeResult:empty{display:none}
+#tapeResult{display:grid;gap:6px;background:#2a2722;color:#ffd097;font-size:14px;padding:14px;border-radius:15px}
+#tapeResult:has(b){background:#28351f;color:var(--green);font-weight:700;text-align:center}
+#tapeResult b{font:italic 800 42px/1 Barlow,Manrope,sans-serif}
+#tape .tapeNote{font-size:12px}
+@media(max-width:380px){.tapeField{grid-template-columns:1fr 96px;gap:6px}.tapeHead select{padding-inline:7px}}
