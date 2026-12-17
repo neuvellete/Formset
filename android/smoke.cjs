@@ -70,8 +70,10 @@ const files=JSON.parse(execFileSync('python3',['-c',
     }
     await page.setViewportSize({width:360,height:730});
     await page.locator('[data-a="browse"]').tap();
-    const count=await page.locator('.exercise').count();
-    assert.ok(count>56, 'Expanded exercise collection missing');
+    const count=await page.evaluate(()=>catalog.length);
+    assert.equal(await page.evaluate(()=>illustratedCount),100);
+    assert.equal(await page.evaluate(()=>routines.length),624);
+    assert.ok(count>500, 'Expanded exercise collection missing');
     await page.locator('[data-a="guide:wallSit"]').tap();
     const art=page.locator('img[data-art]').first();
     await art.waitFor();
@@ -92,6 +94,9 @@ const files=JSON.parse(execFileSync('python3',['-c',
     await page.locator('[data-a="start"]').waitFor();
     const restored=await page.evaluate(()=>JSON.parse(localStorage.formset_v1).profile);
     assert.equal(restored.kg,72);
+    await page.locator('[data-a="nav:food"]').tap();
+    await page.locator('[data-a="prompt:1"]').tap();
+    assert.ok(await page.locator('.answer').innerText());
     console.log('Library size '+count+'. Tested an exercise animation, pause, step, Back, workout setup and local plan restore.');
     assert.deepEqual(failures,[]);
     console.log(requests.size+' packaged requests. CSP, mobile viewport, storage, app startup and GIF checks passed.');

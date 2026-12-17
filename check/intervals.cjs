@@ -1,0 +1,47 @@
+'use strict'
+const {chromium}=require('playwright')
+const path=require('node:path')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'})
+ try{
+   const p=await browser.newPage({reducedMotion:'reduce'})
+   const errors=[]
+   p.on('pageerror',e=>errors.push(e.message))
+   await p.route('https://appassets.androidplatform.net/**',r=>r.fulfill({path:path.resolve('app/'+new URL(r.request().url()).pathname.slice(1))}))
+   await p.clock.install({time:new Date('2026-02-01T00:00:00Z')})
+   await p.goto('https://appassets.androidplatform.net/index.html')
+   await p.clock.pauseAt(new Date('2026-02-01T00:05:00Z'))
+   const tap=v=>p.evaluate(v=>document.querySelector('[data-a="'+v+'"]').click(),v)
+   const advance=n=>p.clock.runFor(n*1000)
+   const launch=age=>p.evaluate(age=>{
+     state.profile={age,kg:80,cm:187,goal:'strength',skill:'start',type:'home',days:2,minutes:15}
+     program=[{title:'Example',moves:[dose('kbCarry',1,30,45),dose('bandSquat',1,8,30),dose('squat',1,8,0)]}]
+     day=0;go('plan');startWorkout()
+   },age)
+   await launch(27)
+   await tap('timer');await advance(10);await tap('timer')
+   await advance(120);await tap('timer');await advance(20)
+   assert.equal(await p.evaluate(()=>state.active.side),1)
+   await tap('timer');await advance(30)
+   assert.equal(await p.evaluate(()=>state.active.resting),true)
+   await advance(45)
+   assert.equal(await p.evaluate(()=>state.active.time),60)
+   assert.equal(await p.evaluate(()=>state.active.index),1)
+   await tap('timer');await advance(20);await tap('done')
+   await tap('skipRest');await tap('skip')
+   const log=await p.evaluate(()=>state.history[0])
+   assert.equal(log.skips,1);assert.equal(log.sets,2)
+   assert.equal(log.time,80);assert.ok(!log.estimated)
+   assert.equal(log.burn.kcal,Math.round((3.5*60+2.5*20)*3.5*80/(200*60)))
+   assert.equal(log.burn.minutes,80/60)
+   await launch(27)
+   await tap('skip');await tap('skip');await tap('skip')
+   assert.equal(await p.evaluate(()=>state.history.length),1)
+   await launch(16)
+   await tap('done');await tap('done');await tap('skipRest');await tap('skip');await tap('done')
+   assert.ok(await p.evaluate(()=>!result.burn&&result.time===84&&result.estimated))
+   assert.deepEqual(errors,[])
+   console.log('Active time, rest, two sides, pauses, skips, fallback durations and age verified')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

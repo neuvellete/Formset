@@ -27,6 +27,7 @@ const sessions = window.makeProgram({
 | Field | Supported values |
 | --- | --- |
 | type | home, db, gym |
+| gender (optional) | skip, woman, man, nonbinary |
 | goal | lean, muscle, strength, endurance |
 | skill | start, regular, advanced |
 | days | 2, 3, 4, 5 |
@@ -35,3 +36,8 @@ const sessions = window.makeProgram({
 Each session has a title and an ordered list called `moves`. Each movement has a catalogue ID, phase, number of sets, reps or timed seconds per set, an `each` flag for performing both sides, and rest seconds after each set. The schedule estimates three seconds per rep and excludes setup time. The engine never selects a lifting weight.
 
 The planner uses conservative volume for beginners, teenagers and adults aged 65 and older. It also favors lower-impact movements when body weight is higher relative to height. These are broad defaults. A trainer can help adjust a session for individual needs. Space demanding workouts apart and allow adequate recovery.
+
+
+## Additional equipment
+
+The UI calls `weeklyPlan(profile)` in [explore.js](../app/explore.js). It routes the classic three types above to the compiled engine. For bands, kettlebells, a barbell or a full gym, the UI uses [findSession](../app/sessions.js) for each scheduled day. These templates are described in [Routine design](../docs/sessions.md). The optional gender choice rotates comparable workout variants. This is a preference for variety, with no assumption about strength or physiology. The app asks independently for any nutrition reference.

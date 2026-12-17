@@ -2,11 +2,15 @@
 
 ## Your information
 
-Formset is an offline fitness planner for Android and Windows. It works without an account. For a personal plan, you enter age, height, weight, equipment, goals, experience and training availability. These details guide exercise selection, training volume and lower-impact options. You can browse the exercise library without entering measurements.
+Formset is an offline fitness planner for Android and Windows. It works without an account. For a personal plan, you enter age, height, weight, equipment, goals, experience and training availability. These details guide exercise selection, training volume and lower-impact options. The optional gender choice varies exercise selection. It does not determine nutrition references. You can browse the exercise library without entering measurements.
 
 ## Workout records
 
-Formset saves the profile, selected day, favorite exercises, unfinished workouts and completed sessions on this device. Records include session titles, dates, time, sets completed and skips. These let you resume workouts and review your progress.
+Formset saves the profile, selected day, favorite exercises, unfinished workouts and completed sessions on this device. Records include session titles, dates, active time, sets completed, skips and optional estimates of active calories. The workout timer uses your starting weight and exercise durations. For untimed sets marked complete, the app estimates time from the prescribed duration or repetitions. These let you resume workouts and review your progress.
+
+## Food coach
+
+Your dietary preference and optional adult nutrition settings, including activity and a separate formula reference, stay in your profile on this device. Formset calculates meal suggestions and nutrient estimates locally. The coach processes short food questions on your device and holds the latest eight exchanges in memory. Use Clear in the coach, clear app data or reload the app to remove those exchanges.
 
 ## Storage and sharing
 

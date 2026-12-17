@@ -68,8 +68,10 @@ for (const minutes of [15,25,40]) {
 }
 console.log({profiles,daysCount,exercises,uniqueWorkouts:workouts.size,maxWalk,used:seen.size,
   missing:[...catalogue.keys()].filter(id => !seen.has(id))});
-assert.equal(catalogue.size,80);
-assert.equal(seen.size,catalogue.size);
+assert.equal(catalogue.size,100);
+const gearOnly=[...catalogue.keys()].filter(id=>/^(bb|kb|band|pecDeck|calfPress)/.test(id));
+assert.equal(gearOnly.length,20);
+assert.deepEqual([...catalogue.keys()].filter(id=>!seen.has(id)),gearOnly);
 for (const type of ['home','db','gym'])
 for (const skill of ['start','regular','advanced'])
 for (const minutes of [15,25,40]) {

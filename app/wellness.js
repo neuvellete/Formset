@@ -1,0 +1,86 @@
+// Food preferences stay in the local profile. Coach questions stay in memory only.
+const diets={all:'Mixed',vegetarian:'Vegetarian',vegan:'Vegan'}
+const references={range:'Both tables · show a range',female:'Female reference',male:'Male reference'}
+const activities={low:'Inactive · ordinary daily tasks',light:'Low active · some extra movement',moderate:'Active · regular exercise',high:'Very active · demanding daily activity'}
+const coachPrompts=['After a workout','How much protein?','Sources of fiber','Vitamin B12','Budget meals']
+let menuSeed=0,conversation=[]
+function clearCoach(){conversation=[]}
+function editFood(){
+ const p=state.profile,adult=p.age>=18
+ const select=(key,title,labels)=>'<label>'+title+'<select name="'+key+'">'+selectOptions(labels,p[key])+'</select></label>'
+ openDialog('Food preferences','<form id="foodOptions">'+select('diet','Meal preference',diets)+
+ (adult?'<label class="consent"><input type="checkbox" name="adult" '+(p.nutritionMode==='adult'?'checked':'')+'>Show my daily estimates</label>'+
+ '<p class="hint">For generally healthy adults. Keep estimates off during pregnancy, while nursing or if you need a medical diet. Ask a registered dietitian about your individual needs.</p>'+
+ '<div id="formula">'+select('reference','Nutrition reference',{'':'Choose a reference',...references})+
+ '<p class="hint">These tables use sex-specific averages. This choice is separate from gender. Choose both to compare the estimates.</p>'+
+ select('activity','Usual activity including workouts',{'':'Choose your activity',...activities})+'</div>':
+ '<p class="hint">Growing teens get meal ideas without daily number targets.</p>')+
+ '<button type="submit" class="action">Save preferences'+icon('check')+'</button></form>')
+ if(adult){
+   const form=$('#foodOptions')
+   const refresh=()=>{
+     $('#formula').hidden=!form.elements.adult.checked
+     for(const id of ['reference','activity'])form.elements[id].required=form.elements.adult.checked
+   }
+   form.elements.adult.onchange=refresh;refresh()
+ }
+}
+function saveFoodOptions(form){
+ const p=state.profile
+ p.diet=form.elements.diet.value
+ p.nutritionMode=p.age>=18&&form.elements.adult.checked?'adult':'general'
+ if(p.nutritionMode==='adult'){
+   p.reference=form.elements.reference.value;p.activity=form.elements.activity.value
+ }else{delete p.reference;delete p.activity}
+ clearCoach();menuSeed=0;save();render()
+}
+const fmt=n=>n.toLocaleString('en-US')
+const rangeText=([low,high])=>fmt(low)+(high!==low?'–'+fmt(high):'')
+function targetsView(t){
+ const p=state.profile
+ if(!t.enabled)return '<section class="daily general">'+mark('salad','Daily guidance')+'<h2>Build a balanced plate</h2><p>'+esc(t.explanation)+'</p><p class="hint">'+esc(t.reason)+'</p>'+
+ (p.age>=18?cta('foodEdit',p.nutritionMode==='adult'?'Check preferences':'Set up daily estimates','sliders-horizontal'):'')+'</section>'
+ return '<section class="daily">'+mark('flame','Estimated daily energy')+'<strong>'+rangeText(t.calories)+' <span>kcal</span></strong><div class="macros">'+
+ [['protein','Protein','egg-fried'],['carbs','Carbs','wheat'],['fat','Fat','circle-dot'],['fiber','Fiber','leaf']].map(([key,title,i])=>'<div>'+icon(i)+'<span>'+title+'</span><b>'+rangeText(t[key])+' g</b></div>').join('')+
+ '</div><p class="hint">'+esc(t.explanation)+'</p></section>'+
+ '<details class="micros"><summary>'+icon('apple')+'Vitamins & minerals'+icon('chevron-down')+'</summary>'+
+ '<p class="hint">Daily reference amounts from the U.S. and Canadian Dietary Reference Intakes. These values describe usual intake over time.</p>'+
+ t.micros.map(m=>'<div><b>'+esc(m.name)+'</b><strong>'+rangeText([m.low,m.high])+' '+esc(m.unit)+'</strong><small>'+esc(foodCoach.sources(m,p.diet))+'</small></div>').join('')+'</details>'
+}
+function mealsView(t,diet){
+ const rows=foodCoach.menu(t,diet,menuSeed)
+ const sum=k=>fmt(rows.reduce((n,m)=>n+m[k],0))
+ return '<section class="meals"><div class="between"><h2>A day of meals</h2><button class="link" data-a="nextMenu">'+icon('refresh-ccw')+'New menu</button></div>'+
+ '<small>'+diets[diet]+' · Check ingredients for allergens.</small>'+
+ rows.map((m,i)=>'<article><span>'+icon(['coffee','sun','moon','apple'][i])+'</span><div><div class="between"><h3>'+esc(m.title)+'</h3>'+(t.enabled?'<b>~'+fmt(m.kcal)+' kcal</b>':'')+'</div><p>'+esc(m.foods)+'</p>'+
+ (t.enabled?'<small>'+m.protein+' g protein · '+m.carbs+' g carbs · '+m.fat+' g fat · '+m.fiber+' g fiber</small>':'')+'</div></article>').join('')+
+ (t.enabled?'<div class="total"><b>Sample day · ~'+sum('kcal')+' kcal</b><p>'+sum('protein')+' g protein · '+sum('carbs')+' g carbs · '+sum('fat')+' g fat · '+sum('fiber')+' g fiber</p></div>':'')+
+ '<p class="hint">These are meal ideas. Vary foods over the week.'+(t.enabled?' Approximate values use USDA food data. The sample may differ from your daily targets.':'')+(diet==='vegan'?' Include reliable sources of vitamin B12 such as fortified foods.':'')+'</p></section>'
+}
+function chatHTML(){
+ return conversation.map(([q,a])=>'<div class="question">'+esc(q)+'</div><div class="answer">'+esc(a)+'</div>').join('')
+}
+function askCoach(question){
+ const q=question.trim().slice(0,300)
+ if(!q)return
+ const p=state.profile
+ conversation.push([q,foodCoach.ask(q,nutritionTargets(p),p.diet||'all')])
+ conversation=conversation.slice(-8)
+ const box=$('#chatLog')
+ box.innerHTML=chatHTML();box.scrollTop=box.scrollHeight
+ $('#askForm').reset();$('#clearChat').hidden=false
+ box.scrollIntoView({block:'nearest'})
+}
+function food(){
+ const p=state.profile,diet=p.diet||'all',t=nutritionTargets(p)
+ shell('<div class="between"><h1>Food coach<span>.</span></h1>'+xbtn("foodEdit","sliders-horizontal","Food preferences")+'</div>'+
+ '<p class="under">'+diets[diet]+' meals · '+(t.enabled?'Daily estimates':'General guidance')+'</p>'+
+ '<div class="foodGrid"><div>'+targetsView(t)+
+ '<section class="coach"><div class="between"><h2>'+icon('sparkles')+'Ask the coach</h2><button class="link" data-a="chatClear" id="clearChat" '+(!conversation.length?'hidden':'')+'>Clear</button></div>'+
+ '<p class="hint">Offline AI matches short food questions to built-in guidance. It can misinterpret questions. For medical advice, ask a clinician.</p>'+
+ '<div class="prompts">'+coachPrompts.map((x,i)=>'<button data-a="prompt:'+i+'">'+esc(x)+'</button>').join('')+'</div>'+
+ '<div id="chatLog" role="log" aria-live="polite">'+chatHTML()+'</div>'+
+ '<form id="askForm"><input name="question" aria-label="Ask a food question" placeholder="What should I eat before training?" maxlength="300" required autocomplete="off"><button type="submit" aria-label="Send question">'+icon('send')+'</button></form></section>'+
+ '</div>'+mealsView(t,diet)+'</div>')
+ const chat=$('#chatLog');chat.scrollTop=chat.scrollHeight
+}

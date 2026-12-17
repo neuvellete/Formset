@@ -1,0 +1,124 @@
+/* The expanded setup and library use the same controls at all screen sizes. */
+.gearOptions .pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.gearOptions button:last-child{grid-column:span 2}
+.setupLeft header{margin-bottom:24px}
+.setupLeft h3 small{margin-left:5px}
+.hint,.setupLeft .hint{font-size:13px;line-height:1.55;color:#b5bbb2;margin-top:9px}
+.setupLeft .hint{font-size:12px}
+.setupLeft .subsection{margin:20px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.subhead{flex-wrap:wrap}
+#pager{text-align:center;margin-top:26px}
+.day b{overflow-wrap:anywhere;line-height:1.32}
+.day{align-self:stretch}
+.route+.route{margin-top:12px}
+.referenceArt{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:15px;background:linear-gradient(135deg,#2f3925,#191d19);padding:18px;border-radius:16px 16px 0 0;color:var(--green);font-size:13px;min-height:130px}
+.referenceArt svg{width:34px;height:34px;stroke-width:1.6}
+.trainDemo .referenceArt{border-radius:18px;min-height:195px;padding:30px;font-size:17px}
+.trainDemo .referenceArt svg{width:72px;height:72px}
+.referenceMeta{color:var(--green);font-size:14px;font-weight:650}
+.instructions ol{padding:0 0 0 22px;color:#e6eae2;line-height:1.6}
+.instructions li{margin-bottom:9px;padding-left:5px}
+.instructions li::marker{color:var(--green);font-weight:800}
+.exercise>button:first-child{overflow-wrap:anywhere}
+.routineCard b,.sessionHero h1,.trainInfo h1,.finish h1{overflow-wrap:anywhere}
+.routineCard:after{background:linear-gradient(0deg,#090909fc,#090909a8 60%,#09090924)}
+.finish{padding-top:clamp(32px,10vh,100px);max-width:740px}
+.finish p{margin-top:8px}
+.energy{display:grid;justify-items:center;border:1px solid #414f33;background:#1e2419;padding:24px;margin:24px auto 18px;max-width:475px;border-radius:23px}
+.energy strong,.daily strong{font:italic 800 clamp(43px,5vw,62px)/1.15 Barlow}
+.energy strong{margin:6px auto}
+.energy p{color:var(--fg);font-size:14px;margin:5px auto 10px}
+.burnLabel,.coach h2 svg,.micros summary svg,.meals article b{color:var(--green)}
+.foodGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%;align-items:start;margin-top:26px}
+.foodGrid>div{display:grid;gap:16px;min-width:0}
+.foodGrid section,.micros{border-radius:22px;border:1px solid var(--line);padding:24px;background:var(--panel);min-width:0}
+.foodGrid .daily{background:linear-gradient(125deg,#283221,#1a2017 65%);border-color:#394630}
+.daily strong{display:block;margin:8px 0 20px}
+.daily strong span{font-size:.55em;color:var(--green)}
+.daily h2{margin:15px 0 6px}
+.daily .action{margin-top:19px}
+.macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:19px;border-top:1px solid #3f4936}
+.macros div{display:grid;gap:3px}
+.macros svg{color:var(--green);margin-bottom:4px}
+.macros span{font-size:13px;color:#c4cbbc}
+.macros b{font-size:clamp(14px,1.3vw,19px)}
+.daily .hint{margin-top:18px}
+.micros{padding-block:0}
+.micros summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;list-style:none;min-height:62px}
+.micros summary::-webkit-details-marker{display:none}
+.micros summary svg:last-child{margin-left:auto}
+.micros[open] summary svg:last-child{transform:rotate(180deg)}
+.micros[open]{padding-bottom:10px}
+.micros>div{display:grid;grid-template-columns:1fr auto;gap:5px;padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+.micros>div strong{color:var(--green)}
+.micros small{grid-column:1 / -1}
+.micros p{margin:0 0 14px}
+.coach h2{display:flex;align-items:center;gap:11px}
+.meals .link,.coach .link{color:var(--green)}
+.meals article{display:flex;gap:16px;margin-top:21px;padding:19px 0 0;border-top:1px solid var(--line)}
+.meals article>span{display:grid;place-items:center;color:var(--green);background:#2c3324;border-radius:14px;width:43px;height:43px;flex-shrink:0}
+.meals article>div{flex:1}
+.meals article b,.total p,.meals article p,.answer,.question{font-size:14px}
+.meals article p{color:#dddfda;margin:6px 0 8px}
+.meals article small{display:block;font-size:12px}
+.total{background:#252925;padding:15px 17px;border-radius:16px;margin:20px 0 14px}
+.total p{margin-top:4px}
+.prompts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.prompts button{border-radius:24px;padding:7px 11px;font-size:12px;border:1px solid #424741;background:#282c26}
+.prompts button:hover{color:var(--green)}
+#chatLog{max-height:355px;overflow:auto;overscroll-behavior:contain}
+.question,.answer{overflow-wrap:anywhere;white-space:pre-line;line-height:1.65}
+.question{margin:15px 0 9px auto;width:fit-content;border-radius:16px 16px 3px 16px;background:#35402b;color:var(--green);padding:9px 13px}
+.answer{color:#e1e6dc}
+#askForm{display:flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);padding:6px;border-radius:16px;margin-top:16px}
+#askForm:focus-within{border-color:var(--green)}
+#askForm input{flex:1;min-width:0;font-size:14px;background:none;border:0;outline:none;padding-left:9px}
+#askForm button{width:42px;height:42px;background:var(--green);color:var(--black);border-radius:12px}
+#foodOptions label{display:block;font-weight:800;font-size:14px;margin:18px 0 0}
+#foodOptions select{display:block;width:100%;padding:12px;background:#111311;margin-top:7px;border-radius:10px}
+#foodOptions .consent{display:flex;align-items:center;gap:10px}
+.consent input{margin:0;accent-color:var(--green);width:21px;height:21px}
+#foodOptions .action{margin-top:24px;width:100%}
+@media(min-width:801px) and (max-width:1040px){nav{gap:3px}nav button{padding:0 9px;font-size:13px;gap:5px}.top header{padding:0 3%}.gearOptions .pills{grid-template-columns:repeat(3,1fr)}.gearOptions button:last-child{grid-column:span 3}.macros{grid-template-columns:1fr 1fr}.foodGrid section,.micros{padding-inline:16px}.meals article{gap:8px}}
+@media(max-width:800px){
+ .setupLeft header{margin-bottom:13px}
+ .foodGrid{grid-template-columns:100%;gap:18px}
+ .foodGrid section,.micros{padding-inline:18px}
+ .foodGrid section{padding-block:19px}
+ .meals article{gap:11px}
+ .gearOptions .pills{grid-template-columns:repeat(3,1fr)}
+ .gearOptions button:last-child{grid-column:span 3}
+ .gearOptions button{min-height:43px}
+ .trainDemo .referenceArt{flex-direction:row;align-items:center;justify-content:start;min-height:70px;padding:15px;font-size:14px}
+ .trainDemo .referenceArt svg{width:32px;height:32px}
+ .day{min-width:150px}
+ .days:has(.day:nth-child(4)) .day{min-width:145px}
+ .referenceArt{padding:13px}
+ .referenceArt span{font-size:12px}
+}
+@media(max-width:580px){
+ .macros{grid-template-columns:1fr 1fr;gap:14px}
+ .macros div{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:1px 6px}
+ .macros svg{grid-row:span 2;margin:0}
+ .macros b{font-size:16px}
+ .filters{width:100%;gap:5px}
+ .filters select{flex:auto;font-size:12px;padding:11px 7px}
+ .subhead{margin-top:16px}
+ nav button{font-size:10px;gap:4px;padding:3px 1px}
+ .meals h2{font-size:20px}
+ .energy{padding:18px}
+ .referenceArt{min-height:110px}
+}
+@media(max-width:385px){
+ .meals article>span{display:none}
+ .foodGrid section,.micros{padding-inline:13px}
+ .meals h2{font-size:18px}
+ .meals .link{font-size:12px}
+ .meals article b{font-size:12px}
+ .filters select{padding-inline:4px}
+ .energy .over{font-size:10px}
+ .macros b{font-size:14px}
+ .gearOptions button{font-size:11px}
+ #setup .pills{gap:5px}
+}

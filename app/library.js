@@ -1,19 +1,18 @@
 const demo=formsetDemos()
 const moves=demo.details, catalog=demo.catalogue
-const eqLabel={home:'Bodyweight',db:'Dumbbells',gym:'Gym machines'}
+const eqLabel={home:'Bodyweight',db:'Dumbbells',gym:'Gym machines',bands:'Bands',kb:'Kettlebells',barbell:'Barbell',full:'Full gym'}
 const goalLabel={lean:'Get lean',muscle:'Build muscle',strength:'Get stronger',endurance:'Endurance'}
 const levelLabel={start:'Beginner', regular:'Intermediate', advanced:'Advanced'}
 const extraSupport={chairSquat:'Chair',inclinePush:'Fixed counter',wallPush:'Wall',calfStretch:'Wall',hamCurl:'Wall',wallSit:'Wall',dbOverheadExtension:'Dumbbell + chair'}
-const bySide=new Set('forwardLunge sideLegRaise hamCurl donkeyKick heelTap dbOverheadExtension reverseLunge splitSquat dbLunge dbSplit singleHinge singleBridge lateralLunge birdDog deadBug sidePlank pallof calfStretch sideBend'.split(' '))
-const timers=new Set('wallSit flutterKick armSwings crossKnee sideReach highKnees shoulderRoll calfStretch plank mountainClimber bearHold sidePlank bike armCircles jumpingJack stepJack march warmMarch fastFeet easyWalk dbCarry inclineWalk skaterStep'.split(' '))
-const newIDs=new Set('sumoSquat wallSit forwardLunge sideLegRaise hamCurl donkeyKick crunch heelTap flutterKick legRaise reverseCrunch kneePush dbLateralRaise dbFrontRaise dbHammerCurl dbShrug dbKickback dbOverheadExtension sideBend armSwings crossKnee sideReach highKnees shoulderRoll'.split(' '))
+const bySide=new Set('kbRow kbSplit kbCarry bandSideStep forwardLunge sideLegRaise hamCurl donkeyKick heelTap dbOverheadExtension reverseLunge splitSquat dbLunge dbSplit singleHinge singleBridge lateralLunge birdDog deadBug sidePlank pallof calfStretch sideBend'.split(' '))
+const timers=new Set('kbCarry wallSit flutterKick armSwings crossKnee sideReach highKnees shoulderRoll calfStretch plank mountainClimber bearHold sidePlank bike armCircles jumpingJack stepJack march warmMarch fastFeet easyWalk dbCarry inclineWalk skaterStep'.split(' '))
 for(const d of catalog){
- d.equipment=d.id.startsWith('db')||d.id==='gobletSquat'?'db':d.category==='Gym machines'||d.id==='inclineWalk'?'gym':'home'
+ d.equipment=d.id.startsWith('bb')?'barbell':d.id.startsWith('kb')?'kb':d.id.startsWith('band')?'bands':d.id.startsWith('db')||d.id==='gobletSquat'?'db':d.category==='Gym machines'||d.id==='inclineWalk'?'gym':'home'
  d.gear=extraSupport[d.id]||eqLabel[d.equipment]
- d.fresh=newIDs.has(d.id)
+ d.fresh=['bands','kb','barbell'].includes(d.equipment)||['calfPress','pecDeck'].includes(d.id)
 }
-const focusGroups=['All','Lower body','Push & core','Upper body','Gym machines','Cardio']
-const focusMap=['','Legs and hips','Push and core','Arms, shoulders and back','Gym machines','Warm-up and cardio']
+const focusGroups=['All','Lower body','Push & core','Upper body','Gym machines','Cardio','Mobility','Chest & back']
+const focusMap=['','Legs and hips','Push and core','Arms, shoulders and back','Gym machines','Warm-up and cardio','Mobility','Chest and back']
 function dose(id,sets=1,qty,rest=25,phase='Workout'){
  const timed=timers.has(id),each=bySide.has(id)
  return {id,sets,rest,each,reps:timed?0:qty|| (each?6:8),seconds:timed?qty|| (each?15:25):0,phase}

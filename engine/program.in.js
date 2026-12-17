@@ -196,7 +196,13 @@
     const skill = skills.indexOf(p.skill);
     const level = policy.tier(p.age,skill);
     const guard = !!policy.lowImpact(p.age,skill,p.kg,p.cm);
-    return templates[p.days].map((key,i) => session(p,key,i,level,guard));
+    // Rotate comparable A/B sessions only. Effort, impact and volume still use the same policy.
+    return templates[p.days].map((key,i) => {
+      const swap = p.gender === 'woman' || (p.gender === 'man' && !key.startsWith('full')) ||
+        (p.gender === 'nonbinary' && key.startsWith('full'));
+      const variant = swap ? key.replace(/[AB]$/, letter => letter === 'A' ? 'B' : 'A') : key;
+      return session(p,variant,i,level,guard);
+    });
   }
   window.makeProgram = makeProgram;
 })();
