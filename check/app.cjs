@@ -1,0 +1,52 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert'),path=require('path')
+;(async()=>{
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']})
+try{
+const sizes=[390,1366,320,768,860]
+for(let width of sizes){
+ const p=await browser.newPage({viewport:{width,height:width>800?815:844},isMobile:width<800,hasTouch:width<800})
+ const errors=[]
+ p.on('pageerror',e=>{console.error(e);errors.push(e.message)})
+ p.setDefaultTimeout(3800)
+ const click=(k)=>p.locator('[data-a="'+k+'"]').first().click()
+ const shot=async n=>{
+   await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(65)
+   const w=await p.evaluate(()=>document.documentElement.scrollWidth)
+   if(w>width)errors.push('overflow at '+n+': '+w+' vs '+width)
+   if(width<=390||width===1366)await p.screenshot({path:'check/'+n+width+'.jpg',quality:82})
+ }
+ const url='https://appassets.androidplatform.net/index.html';await p.route('https://appassets.androidplatform.net/**', route=>route.fulfill({path:path.resolve('app/'+new URL(route.request().url()).pathname.slice(1))}))
+ await p.goto(url);await shot('start')
+ for(let [k,v] of Object.entries({age:'24',cm:'178',kg:'70'}))await p.locator('[name='+k+']').fill(v)
+ await click('select:goal:strength')
+ await p.locator('button[type=submit]').click();await shot('pref')
+ await click('select:type:db');await click('select:days:5');await p.locator('button[type=submit]').click()
+ await shot('plan');await click('day:1')
+ await p.locator('.moveRow').nth(2).click();await shot('guide')
+ await p.locator('[data-play]').click();await p.locator('[data-step]').click();await click('close')
+ await click('start');await shot('train')
+ await click('timer');await p.waitForTimeout(350);await click('timer')
+ await click("done")
+ if(await p.locator('[data-a="skipRest"]').count())await click('skipRest')
+ await click('leave');await click('saveLeave');await p.reload();await click('resume')
+ assert(await p.locator('.trainInfo').count())
+ await p.evaluate(()=>{for(let i=0;i<110&&document.querySelector(".train");i++){document.querySelector('[data-a=done],[data-a=skipRest]').click()}})
+ await shot('finish')
+ await click('nav:plan');await click('nav:progress');await shot('progress')
+ assert(await p.locator('.log').count()===1)
+ await click('nav:library');await shot('library')
+ assert(await p.locator('.exercise').count()===80)
+ await p.locator('[name=search]').fill('triceps')
+ await click('guide:dbKickback');await p.locator('dialog .guideMeta button').click();await click('close')
+ await click('loved');assert(await p.locator('.exercise').count()===1)
+ await click('mode:routines');await shot('routines')
+ assert(await p.locator('.routineCard').count()===12)
+ await click('routine:7');await shot('routine')
+ await click('nav:profile');await shot('profile')
+ await click('edit');await click('cancelEdit')
+ await click('erase');await click('eraseYes');await p.reload();assert(await p.locator('#setup').count())
+ await p.close()
+ console.log('width',width,'errors',errors)
+ if(errors.length)process.exitCode=1
+}
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})

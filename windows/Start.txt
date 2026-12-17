@@ -1,0 +1,19 @@
+Formset for Windows 11 (x64)
+
+1. In File Explorer, right-click the ZIP and choose Extract All.
+2. Open the extracted Formset folder and double-click Formset.exe.
+3. Keep the other files beside Formset.exe. You can create a shortcut or pin the
+   app to your taskbar for quicker access.
+
+The app works offline. Your saved workout data stays in your Windows profile
+under %APPDATA%\Formset. Each device keeps its own data.
+
+Press Ctrl and + or - to zoom. Press Ctrl and 0 to return to the default size.
+
+This build has no publisher signature. Windows may show an unknown-publisher
+warning. Use the original download and verify its checksum if provided.
+
+Third-party software
+The included Electron license is in LICENSE. See LICENSES.chromium.html for
+Chromium and other bundled component notices.
+See NOTICES.txt for the app’s font and icon licenses.

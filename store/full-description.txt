@@ -1,0 +1,22 @@
+Build a workout for the time, space and equipment you have. Formset creates a weekly plan on your device and guides you through each set, from warm-up to cool-down.
+
+Choose your plan
+• Train with bodyweight, dumbbells or gym machines.
+• Choose a goal, experience level and two to five training days per week.
+• Pick a target session length of 15, 25 or 40 minutes.
+• Enter your age, height and weight to help tailor exercise selection and training volume.
+
+See each movement
+• Browse 80 exercises with looping illustrations and written form tips.
+• Pause a demonstration or move through it one frame at a time.
+• Save favorites and search by exercise or equipment.
+• Try any of 12 routines without creating a profile.
+
+Train at your own pace
+• Follow set and rep counts, timed movements and rest breaks.
+• Resume an unfinished workout.
+• Review completed sessions, active time and sets on your device.
+
+Formset works offline with no sign-in or ads. Your profile and workout history stay on your device. Clearing app data or uninstalling the Android app removes local records.
+
+Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Seek advice from a qualified healthcare professional for medical questions. Stop if you feel pain. Teens should train with qualified adult supervision.

@@ -1,0 +1,10 @@
+build/
+private/
+tools/
+*.p12
+*.keystore
+*.jks
+*.pem
+*.aab
+*.apks
+*.apk
