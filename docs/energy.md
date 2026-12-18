@@ -18,7 +18,9 @@ The timer measures elapsed work time. It cannot detect movement, actual loads, p
 
 ## Activity assumptions
 
-The module assigns each of the 100 movements a gross MET value using the closest activity category. For example, several core holds share a light calisthenics value. The same varied-resistance proxy covers band work, machine isolation exercises and most free-weight lifts. Loaded squats and deadlifts use a higher value. No individual movement receives a personalized intensity measurement.
+The module assigns each of the 100 quick movements a gross MET value using the closest activity category. For example, several core holds share a light calisthenics value. The same varied-resistance proxy covers band work, machine isolation exercises and most free-weight lifts. Loaded squats and deadlifts use a higher value. No individual movement receives a personalized intensity measurement.
+
+The 16 drills in levels 6–10 of Calisthenics use approximate intensity values in `app/calis-drills.js`. Mobility drills use 2.3 MET, holds use 3.0 MET and other movements use 3.8 MET. These broad assumptions can miss the effort involved in balancing or supporting body weight.
 
 | Activity proxy | Gross MET | 2024 Compendium code |
 | --- | ---: | --- |

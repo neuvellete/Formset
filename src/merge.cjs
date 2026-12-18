@@ -14,7 +14,7 @@ for (const [category,indices] of Object.entries(groups)){
  base=base.replace(header,header+indices.map(i=>gear[i]).join('\n')+'\n')
 }
 base=base.replace('else{throw Error("No poses for "+id)}', (hasLegs||'')+'\n'+(hasArms||'')+'\n'+read('gear-motion.js')+'\nelse{throw Error("No poses for "+id)}')
-const branches=['press','pull','legs','core','flex'].map(f=>
+const branches=['press','pull','legs','core','flex','skill','invert'].map(f=>
  'if(d.family==='+JSON.stringify(f)+'){\n'+read('poses-'+f+'.js')+'\n}').join(' else ')
 base=base.replace('/* GUIDE_POSES */',()=>branches+' else {throw Error("Unknown exercise family "+d.family)}')
 const out=base+'\n'+read("player.js")
@@ -22,8 +22,10 @@ const api=Function(out+";return formsetDemos()")()
 const thumbs={}
 const data={}
 Function('window',fs.readFileSync('app/reference.js','utf8'))(data)
-for(const d of data.extraExercises)api.details[d.id]=d
-for (let {id} of [...api.catalogue,...data.extraExercises]){
+Function('window',fs.readFileSync('app/calis-drills.js','utf8'))(data)
+const guides=[...data.extraExercises,...data.calisDrills]
+for(const d of guides)api.details[d.id]=d
+for (let {id} of [...api.catalogue,...guides]){
  const t='kbCarry birdDog deadBug skaterStep march highKnees stepJack crossKnee sideReach mountainClimber lateralLunge fastFeet'.split(' ').includes(id)?.25:.44
  thumbs[id]='data:image/gif;base64,'+Buffer.from(api.encode([api.frame(id,t)])).toString("base64")
 }

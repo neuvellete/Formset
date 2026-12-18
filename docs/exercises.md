@@ -1,6 +1,6 @@
 # Exercise library
 
-All 548 exercises include a looping GIF and written cues. The 100 quick guides also appear in multi-exercise routines. The 448 detailed guides include a starting position, movement steps, a form cue, muscles, level and equipment. You can practise an individual movement from its guide.
+All 548 regular exercises include a looping GIF and written cues. The 100 quick guides also appear in multi-exercise routines. The 448 detailed guides include a starting position, movement steps, a form cue, muscles, level and equipment. You can practise an individual movement from its guide or [customize a regular workout](swap.md). A separate set of 16 drills appears only in [Calisthenics](calis.md).
 
 GIFs are drawn locally from pose data when you open a guide or practise a movement. Use Pause and Next frame to inspect the motion. With reduced motion enabled, use Play to begin. Library thumbnails are still images to keep browsing responsive. The stylized illustrations simplify equipment, grip and depth. Read the technique cues before training.
 

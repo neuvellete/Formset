@@ -102,3 +102,25 @@
  .mbPick>span:last-child{width:30px;height:30px}
  .mbPick small{font-size:11px}
 }
+.mbAuto{display:flex;align-items:center;gap:12px}
+.mbAuto button{flex:none;font-size:14px;padding:11px 13px;min-height:45px;border-radius:13px;gap:6px}
+.mbAuto button svg{width:18px}
+.mbAuto>span{color:var(--sub);font-size:13px;line-height:1.4}
+.mbItem [data-edit-food]{min-width:0}
+.mbItem [data-swap-food]{color:var(--green);font-size:12px;gap:5px;min-height:44px;padding:2px}
+.mbItem [data-swap-food] svg{width:14px;color:inherit}
+.mbItem [data-remove-food]{flex-shrink:0}
+#mbCandidate,#mbSwapPreview{margin-top:16px}
+#mbCandidate>div{padding:10px 0;border-top:1px solid var(--line)}
+#mbCandidate p{font-size:13px}
+#mbReroll,#mbAnother{color:var(--green);margin-top:6px}
+#mbSwapPreview .over{display:flex;gap:6px}
+#mbSwapPreview h3{margin-top:10px}
+#mbSwapPreview p{margin:4px 0 12px}
+@media(max-width:380px){
+ .mbAuto{gap:9px}
+ .mbAuto button{padding-inline:8px;font-size:13px}
+ .mbAuto>span{font-size:12px}
+ .mbItem{gap:5px}
+ .mbItem [data-swap-food]{flex-direction:column;gap:2px;min-width:41px}
+}

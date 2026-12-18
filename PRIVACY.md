@@ -6,11 +6,11 @@ Formset is an offline fitness planner for Android and Windows. It works without 
 
 ## Workout records
 
-Formset saves the profile, selected day, favorite exercises, unfinished workouts and completed sessions on this device. Records include session titles, dates, active time, sets completed, skips and optional estimates of active calories. It also stores your selected calisthenics level and counts of sessions completed at each level. The workout timer uses your starting weight and exercise durations. For untimed sets marked complete, the app estimates time from the prescribed duration or repetitions. These let you resume workouts and review your progress.
+Formset saves the profile, selected day, favorite exercises, unfinished workouts and completed sessions on this device. Records include session titles, dates, active time, sets completed, skips and optional estimates of active calories. It also stores your exercise swaps, selected calisthenics level and counts of sessions completed at each level. The workout timer uses your starting weight and exercise durations. For untimed sets marked complete, the app estimates time from the prescribed duration or repetitions. These let you resume workouts and review your progress.
 
 ## Food coach
 
-Your dietary preference and optional adult nutrition settings, including activity and a separate formula reference, stay in your profile on this device. Formset calculates meal suggestions and nutrient estimates locally. The meal builder saves your selected foods, portions, meal slots and any custom food labels you enter on this device. You can clear the day or delete individual custom foods from the builder. The coach processes short food questions on your device and holds the latest eight exchanges in memory. Use Clear in the coach, clear app data or reload the app to remove those exchanges.
+Your dietary preference and optional adult nutrition settings, including activity and a separate formula reference, stay in your profile on this device. Formset calculates meal suggestions and nutrient estimates locally. The meal builder saves your selected foods, portions, meal slots, budget menu variation and any custom food labels you enter on this device. You can clear the day or delete individual custom foods from the builder. The coach processes short food questions on your device and holds the latest eight exchanges in memory. Use Clear in the coach, clear app data or reload the app to remove those exchanges.
 
 ## Body measurements
 

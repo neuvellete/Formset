@@ -140,7 +140,12 @@ const files=JSON.parse(execFileSync('python3',['-c',
     assert.match(await page.locator('#heightResults').innerText(),/74\.9 kg/);
     await page.locator('[data-a="close"]').tap();
     await page.locator('[data-a="nav:calis"]').tap();
-    assert.equal(await page.locator('[data-calis-level]').count(),6);
+    assert.equal(await page.locator('[data-calis-level]').count(),10);
+    await page.locator('[data-calis-level="10"]').tap();
+    await page.locator('.calisPreview').tap();
+    await page.locator('dialog [data-art]').evaluate(img=>img.decode());
+    assert.match(await page.locator('dialog').innerText(),/wall-supported handstand/i);
+    await page.locator('[data-a=close]').tap();
     await page.locator('[data-a="nav:profile"]').tap();
     await page.locator('[data-a="edit"]').tap();
     await page.locator('#setup [name=age]').fill('17');
@@ -155,7 +160,10 @@ const files=JSON.parse(execFileSync('python3',['-c',
     await page.locator('[data-a="close"]').tap();
     await page.locator('[data-a="nav:builder"]').tap();
     assert.match(await page.locator('#mbDay').innerText(),/174\s*kcal/i);
-    console.log('Meal builder, height calculation, six calisthenics levels and age 17 passed.');
+    await page.locator('[data-a=autoBudget]').tap();
+    await page.locator('#mbReplace').tap();
+    assert.equal(await page.evaluate(()=>new Set(JSON.parse(localStorage.formset_v1).mealPlan.map(r=>r.meal)).size),4);
+    console.log('Meal builder, height calculation, ten calisthenics levels, Auto budget and age 17 passed.');
     console.log('Library size '+count+'. Tested an exercise animation, pause, step, Back, workout setup and local plan restore.');
     assert.deepEqual(failures,[]);
     console.log(requests.size+' packaged requests. CSP, mobile viewport, storage, body fat, daily calories, app startup and GIF checks passed.');

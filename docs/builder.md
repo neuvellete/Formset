@@ -1,6 +1,18 @@
 # Meal builder
 
-Open **My plan → Meal builder** or **Food → Meal builder**. Choose a meal preference if asked. Your own one-day menu is separate from the coach’s sample meals and daily estimates. You can use it with general guidance, including a teen profile.
+Open **Food** and choose a meal preference if asked. You can start with an automatic budget menu or pick each food yourself. You can also open **Meal builder** from **My plan**.
+
+## Start with a budget menu
+
+Tap **Auto budget** in Food or Meal builder to fill an empty day with four editable meals. Tap a food to adjust its weight or **Swap** to preview an alternative. Open **Food → Edit meals** to return to your saved day. The **Budget** filter starts on for a generated menu.
+
+Tap **Auto budget** again to preview a different day. **Keep my meals** preserves your edits. **Replace meals** replaces the entire day, including hidden items. Your custom food labels stay available. **Browse coach samples** lets you look at other ideas without changing your menu.
+
+Check ingredients for allergens. See [Auto budget meals](budget.md) for how Formset selects ingredients and portions, including guidance for teens.
+
+## Pick foods manually
+
+Open **Food → Meal builder** or **Food → Edit meals**.
 
 1. Tap **Breakfast**, **Lunch**, **Dinner** or **Snack**.
 2. Search for foods by name or a familiar local term, such as dal or chapati. **Budget** shows commonly affordable foods. Local prices vary.

@@ -1,8 +1,8 @@
-# Formset 1.2.1
+# Formset 1.2.2
 
 ![Formset training guide](release/graphics/feature-graphic.png)
 
-A local workout planner with 548 animated exercise guides, 624 standalone routines and weekly plans for two to five training days. Both apps use the same HTML, CSS, JavaScript and WebAssembly code, with a Java WebView activity on Android and Electron on Windows. The workout engine includes C and C++ source and a JavaScript fallback.
+A local workout planner with 548 regular exercises, 16 dedicated Calisthenics drills, 624 standalone routines and weekly plans for two to five training days. Both apps use the same HTML, CSS, JavaScript and WebAssembly code, with a Java WebView activity on Android and Electron on Windows. The workout engine includes C and C++ source and a JavaScript fallback.
 
 [Privacy policy](PRIVACY.md) · [Android build](android/README.md) · [Windows build](windows/BUILD.md) · [Training engine](engine/README.md)
 
@@ -10,13 +10,24 @@ A local workout planner with 548 animated exercise guides, 624 standalone routin
 | --- | --- | --- |
 | ![Routines filtered to beginner band workouts](docs/screens/routines.jpg) | ![Food coach with example daily values](docs/screens/food.jpg) | ![Example session summary](docs/screens/summary.jpg) |
 
-## New in 1.2.1
+## New in 1.2.2
 
 Open **My plan** for shortcuts to the tools on your phone or PC. Each device keeps its own profile, food settings and progress.
 
-- **Calisthenics** has six levels. Start with wall exercises, check the GIFs and try the next level when you feel comfortable. A complete session records your level progress. A pull-up bar is optional.
+- **Food → Auto budget** fills breakfast, lunch, dinner and a snack with common lower-cost foods for your diet. Tap a food to change its portion or choose **Swap** to preview another option. Your totals update as you edit. To try a different day, tap **Auto budget** again. Your current meals stay saved until you confirm **Replace meals**. Prices vary locally.
+- **My plan → Calisthenics** now has 10 levels and 16 exclusive animated drills. Levels 6–10 progress from controlled full push-ups through pike drills and wall walks to a wall-supported handstand. Work with a qualified spotter for inverted exercises. Levels 8–10 offer floor alternatives with separate practice counts.
+- **My plan → Customize workout** lets you replace an exercise in a regular training day. Check suggestions for your gear and level or browse **All 548**. Each new choice starts with a single practice set. Saved workouts already in progress keep their original exercises.
+
+| Budget meals | Ingredient swaps | Calisthenics |
+| --- | --- | --- |
+| ![Meal builder with breakfast of idli and sambar](docs/screens/auto-day.jpg) | ![Swapping idli for plain dosa](docs/screens/auto-swap.jpg) | ![Level 10 with floor alternatives](docs/screens/handstand.jpg) |
+
+[Automatic menus](docs/budget.md) · [Level guide](docs/calis.md) · [Exercise swaps](docs/swap.md)
+
+## Other tools
+
 - **Meal builder** lets you pick foods and portions for breakfast, lunch, dinner and a snack. Choose **Budget** for 141 common lower-cost options from 200 built-in foods. Search for dal, rice, chapati or other local names. The nutrient filters help you find protein, carbs, fats, fiber and vitamin sources. Use **Custom food** to enter your package label.
-- **Body fat** uses your profile age and height. Ages 13–19 can now use a waist measurement. Adults 20 and older use the traditional Navy tape equations. Results can be off by several percentage points. Closing the calculator clears your measurements.
+- **Body fat** uses your profile age and height. Ages 13–19 can use a waist measurement. Adults 20 and older use the traditional Navy tape equations. Results can be off by several percentage points. Closing the calculator clears your measurements.
 - **Ideal weight** compares four historical formulas for adults at least 152.4 cm tall. The adult BMI reference range appears from age 20. For younger teens the **Height & growth** screen explains how growth affects weight. No calculator sets a weight goal.
 - **Daily calories** opens Food. If you see general guidance, pick your meal preference, tap **Set up calories**, choose a reference and usual activity, then **Save preferences**. Daily nutrition estimates are optional for eligible adults. Everyone can view totals for the foods they select in the meal builder.
 
@@ -24,7 +35,7 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 | --- | --- | --- |
 | ![Quick access from My plan](docs/screens/plan.jpg) | ![Level 1 bodyweight session](docs/screens/calis.jpg) | ![Budget and nutrient filters](docs/screens/budget.jpg) |
 
-[Level guide](docs/calis.md) · [Meal builder](docs/builder.md) · [Food database and sources](docs/pantry.md) · [Height formulas](docs/height.md)
+[Meal builder](docs/builder.md) · [Food database and sources](docs/pantry.md) · [Height formulas](docs/height.md)
 
 ## Exercise guides and preferences
 
@@ -58,10 +69,10 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 - app contains the complete runnable front end. From this directory run `python3 -m http.server 5173 --directory app --bind 127.0.0.1` for local development. Open http://127.0.0.1:5173 in a browser.
 - android/README.md and windows/BUILD.md document both packaging processes. The direct builds go to dist. Build the Google Play bundle with `bash android/bundle.sh` after fetching the tools. It goes to release. Never commit private signing material.
 - engine/README.md describes the C and C++ generator and its tests. The compiled module is embedded in app/program.js.
-- src contains the pose code for all 548 illustrated movements, vector poses, GIF encoder, player and asset generation code. After editing, run `npm ci --prefix fonts --ignore-scripts` and `node src/merge.cjs` in this directory to refresh motion.js and icons.js. Icon and font source packages are pinned by fonts/package-lock.json. All required assets are already included.
+- src contains the pose code for all 564 illustrated movements, vector poses, GIF encoder, player and asset generation code. After editing, run `npm ci --prefix fonts --ignore-scripts` and `node src/merge.cjs` in this directory to refresh motion.js and icons.js. Icon and font source packages are pinned by fonts/package-lock.json. All required assets are already included.
 - Optional tests in check use Node.js 22+, Playwright, Chromium at /usr/bin/chromium and Sharp. Install the test dependencies locally with `npm install --no-save playwright sharp`, then run `node check/decode.cjs`, `node engine/test.cjs` and `node check/app.cjs`. After building the APK run `node android/smoke.cjs`. These simulate the UI and do not require personal data.
 - The expanded library and food tests include `node check/sessions.cjs`, `node check/reference.cjs`, `node check/coach.cjs`, `node check/energy.cjs` and `node check/nutrition.cjs`. Use `node check/body.cjs`, `node check/diet.cjs`, `node check/upgrade.cjs`, `node check/intervals.cjs`, `node check/timer.cjs` and `node check/privacy.cjs` to verify the interface and local data handling.
-- Use `node check/mobile.cjs`, `node check/pantry.cjs`, `node check/builder.cjs`, `node check/height.cjs` and `node check/calis.cjs` for the shortcuts, pantry data, custom meals, height comparison and level progression.
+- Use `node check/mobile.cjs`, `node check/pantry.cjs`, `node check/builder.cjs`, `node check/height.cjs` and `node check/calis.cjs` for the shortcuts, pantry data, custom meals, height comparison and level progression. Run `node check/budget.cjs`, `node check/auto-menu.cjs` and `node check/swap.cjs` to verify automatic menus, portion edits, food swaps and workout customization.
 - See app/NOTICES.txt for included fonts, photos, exercise metadata and icon licenses.
 
 

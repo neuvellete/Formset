@@ -81,3 +81,24 @@
  .estimateTools button{font-size:11px;letter-spacing:-.18px}
  .daily.general .action{padding-inline:9px}
 }
+
+/* Affordable meal planning and access to the saved day. */
+.foodShortcuts [data-a=autoBudget],.mbAuto [data-a=autoBudget]{background:var(--green);color:var(--black);border:1px solid var(--green);font-weight:800}
+.foodShortcuts [data-a=autoBudget]:hover,.mbAuto [data-a=autoBudget]:hover{background:#d1ff77;border-color:#d1ff77}
+.foodShortcuts [data-a=autoBudget] svg{color:inherit}
+.foodGrid .savedMeals .over{display:inline-flex;align-items:center;gap:3px;font-size:11px}
+.foodGrid .savedMeals .over svg{width:16px}
+.meals.savedMeals article p{overflow-wrap:anywhere}
+.savedMeals .mbNumbers{margin-top:12px}
+#viewSample{margin-top:6px}
+#coachExample{margin-top:15px}
+@media(max-width:580px){
+ .foodShortcuts{gap:6px}
+ .foodShortcuts button{flex-direction:column;gap:5px;padding:9px 1px;font-size:12px}
+ .foodShortcuts button svg{width:18px;height:18px}
+ .autoHint{font-size:12px;margin-top:8px}
+}
+@media(max-width:360px){
+ .foodShortcuts button{font-size:11px}
+ .savedMeals .total{padding-inline:12px}
+}

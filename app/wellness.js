@@ -76,15 +76,33 @@ function targetsView(t){
  '<p class="hint">Daily reference amounts from the U.S. and Canadian Dietary Reference Intakes. These values describe usual intake over time.</p>'+
  t.micros.map(m=>'<div><b>'+esc(m.name)+'</b><strong>'+rangeText([m.low,m.high])+' '+esc(m.unit)+'</strong><small>'+esc(foodCoach.sources(m,p.diet))+'</small></div>').join('')+'</details>'
 }
-function mealsView(t,diet){
+function sampleMeals(t,diet){
  const rows=foodCoach.menu(t,diet,menuSeed)
  const sum=k=>fmt(rows.reduce((n,m)=>n+m[k],0))
- return '<section class="meals"><div class="between"><h2>A day of meals</h2><button class="link" data-a="nextMenu">'+icon('refresh-ccw')+'New menu</button></div>'+
+ return '<div class="between"><h2>Coach sample</h2><button class="link" data-a="nextMenu">'+icon('refresh-ccw')+'New sample</button></div>'+
  '<small>'+diets[diet]+' · Check ingredients for allergens.</small>'+
  rows.map((m,i)=>'<article><span>'+icon(['coffee','sun','moon','apple'][i])+'</span><div><div class="between"><h3>'+esc(m.title)+'</h3>'+(t.enabled?'<b>~'+fmt(m.kcal)+' kcal</b>':'')+'</div><p>'+esc(m.foods)+'</p>'+
  (t.enabled?'<small>'+m.protein+' g protein · '+m.carbs+' g carbs · '+m.fat+' g fat · '+m.fiber+' g fiber</small>':'')+'</div></article>').join('')+
  (t.enabled?'<div class="total"><b>Sample day · ~'+sum('kcal')+' kcal</b><p>'+sum('protein')+' g protein · '+sum('carbs')+' g carbs · '+sum('fat')+' g fat · '+sum('fiber')+' g fiber</p></div>':'')+
- '<p class="hint">These are meal ideas. Vary foods over the week.'+(t.enabled?' Approximate values use USDA food data. The sample may differ from your daily targets.':'')+(diet==='vegan'?' Include reliable sources of vitamin B12 such as fortified foods.':'')+'</p></section>'
+ '<p class="hint">These are meal ideas. Vary foods over the week.'+(t.enabled?' Approximate values use USDA food data. The sample may differ from your daily targets.':'')+(diet==='vegan'?' Include reliable sources of vitamin B12 such as fortified foods.':'')+'</p>'
+}
+function mealsView(t,diet){
+ const {meals,foods,plan,active,number,energy,labels,totals}=mealData()
+ if(!plan.length)return '<section class="meals">'+sampleMeals(t,diet)+'</section>'
+ const hidden=plan.length-active.length
+ return '<section class="meals savedMeals"><div class="between"><h2>Your meals</h2>'+mark('check','Saved')+'</div>'+
+ '<small>Open Edit meals to change portions or swap foods.</small>'+
+ (hidden?'<p class="hint">Foods outside your current preference are hidden and excluded from totals.</p>':'')+
+ Object.entries(meals).map(([slot,title],i)=>{
+   const rows=active.filter(row=>row.meal===slot)
+   return '<article><span>'+icon(['coffee','sun','moon','apple'][i])+'</span><div><div class="between"><h3>'+title+'</h3>'+
+     (rows.length?'<b>'+energy(totals(rows).kcal)+'</b>':'')+'</div><p>'+
+     (rows.map(row=>esc(foods.get(row.id).name)+' ('+number(row.grams)+' g)').join(' · ')||'Empty')+'</p></div></article>'
+ }).join('')+
+ (active.length?'<div class="total"><b>Selected foods · '+energy(totals(active).kcal)+'</b>'+
+  '<div class="mbNumbers">'+labels(totals(active))+'</div></div>':'')+
+ '<p class="hint">These amounts describe the foods you selected. Portions and recipes vary. Check ingredients for allergens.</p>'+
+ '<button class="link" id="viewSample">'+icon('book-open')+'Browse coach samples</button></section>'
 }
 function chatHTML(){
  return conversation.map(([q,a])=>'<div class="question">'+esc(q)+'</div><div class="answer">'+esc(a)+'</div>').join('')
@@ -111,8 +129,10 @@ function food(){
  const diet=p.diet,t=nutritionTargets(p)
  shell('<div class="between foodHead"><h1>Food coach<span>.</span></h1><button class="link" type="button" data-a="foodEdit" aria-label="Edit food preferences">'+icon('sliders-horizontal')+'Edit</button></div>'+
  '<p class="under">'+diets[diet]+' meals · '+(t.enabled?'Daily estimates':p.age>=18?'General guidance':'Meal ideas')+'</p>'+
- '<div class="foodShortcuts"><button data-a="nav:builder">'+icon('cooking-pot')+'Meal builder</button>'+
+ '<div class="foodShortcuts"><button data-a="autoBudget">'+icon('sparkles')+'Auto budget</button>'+
+ '<button data-a="nav:builder">'+icon('cooking-pot')+(state.mealPlan?.length?'Edit meals':'Meal builder')+'</button>'+
  '<button data-a="bodyFat">'+icon('ruler')+'Body fat</button></div>'+
+ '<p class="hint autoHint">'+(state.mealPlan?.length?'Your meals are saved. Auto budget previews another day.':'Auto budget fills four meals with lower-cost foods. Swap foods or edit portions anytime.')+'</p>'+
  '<div class="foodGrid"><div>'+targetsView(t)+
  '</div>'+mealsView(t,diet)+
  '<section class="coach"><div class="between"><h2>'+icon('sparkles')+'Ask the coach</h2><button class="link" data-a="chatClear" id="clearChat" '+(!conversation.length?'hidden':'')+'>Clear</button></div>'+
@@ -121,5 +141,18 @@ function food(){
  '<div id="chatLog" role="log" aria-live="polite">'+chatHTML()+'</div>'+
  '<form id="askForm"><input name="question" aria-label="Ask a food question" placeholder="What should I eat before training?" maxlength="300" required autocomplete="off"><button type="submit" aria-label="Send question">'+icon('send')+'</button></form></section>'+
  '</div>')
+ const sample=$('#viewSample')
+ if(sample)sample.onclick=()=>{
+   openDialog('Meal ideas','<p class="hint">Browsing samples leaves your saved meals unchanged.</p><div class="meals" id="coachExample"></div>')
+   const display=$('#coachExample')
+   function refresh(){
+     display.innerHTML=sampleMeals(t,diet)
+     // Keep the saved menu in place while browsing examples in the dialog.
+     display.querySelector('[data-a="nextMenu"]').onclick=event=>{
+       event.stopPropagation();menuSeed++;refresh()
+     }
+   }
+   refresh()
+ }
  const chat=$('#chatLog');chat.scrollTop=chat.scrollHeight
 }

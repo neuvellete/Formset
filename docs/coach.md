@@ -21,7 +21,7 @@ No account, API key, remote model, network connection or dedicated GPU is requir
 
 ## How meals are chosen
 
-**New menu** cycles through six days of breakfast, lunch, dinner and snack ideas for the selected diet. The offline ingredient table uses [USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets/) SR Legacy data. Each entry lists its FDC ID, food name, calories and grams of protein, carbohydrate, fat and fiber per 100 g.
+If you have saved meals, open **Browse coach samples** to explore ideas without changing your selection. [Auto budget](budget.md) builds a day you can edit. **New sample** cycles through six days of breakfast, lunch, dinner and snack ideas for the selected diet. The offline ingredient table uses [USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets/) SR Legacy data. Each entry lists its FDC ID, food name, calories and grams of protein, carbohydrate, fat and fiber per 100 g.
 
 In adult estimate mode the sample starts with 24%, 30%, 31% and 15% of the day’s estimated energy across the four meals. When comparing two references it uses their midpoints to construct a single example. A local search adjusts ingredient portions to approximate daily energy, macronutrients and fiber. Meals and daily sums use rounded values. The menu does not check micronutrient adequacy. The vitamin and mineral table gives daily references separately.
 

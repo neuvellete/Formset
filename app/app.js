@@ -16,7 +16,7 @@ function toast(msg){
 }
 const blank={gender:'skip',nutritionMode:'general',diet:'all',hideBurn:false,age:'',kg:'',cm:'',type:'home',goal:'lean',skill:'start',days:3,minutes:25}
 let draft={...blank,...state.profile},units='metric',page=state.profile?'plan':'setup',step=0,prior='',modal='',filter='All',query='',gear='all',savedOnly=false,libraryMode='moves',activeRoutine=null,restore=0
-let program=state.profile?weeklyPlan(state.profile):[],day=state.day%Math.max(program.length,1)
+let program=state.profile?applySwaps(weeklyPlan(state.profile),state.profile):[],day=state.day%Math.max(program.length,1)
 const brand='<span class="brand"><svg viewBox="0 0 350 285" aria-hidden="true"><path fill="currentColor" d="M121 0H347L316 75H170L83 285H0Z M193 105H302L271 180H162Z"/></svg>Formset</span>'
 const xbtn=(a,i,title,c='')=>'<button type="button" data-a="'+a+'" aria-label="'+title+'" class="round '+c+'">'+icon(i)+'</button>'
 const meta=(i,t)=>'<span class="meta">'+icon(i)+t+'</span>'
@@ -68,7 +68,7 @@ root.addEventListener('submit',e=>{
  draft.kg=+draft.kg.toFixed(1);draft.cm=+draft.cm.toFixed(1)
  if(draft.age<18){draft.nutritionMode='general';delete draft.reference;delete draft.activity}
  clearCoach()
- state.profile={...draft};program=weeklyPlan(state.profile);state.day=day=0;save();go('plan')
+ state.profile={...draft};program=applySwaps(weeklyPlan(state.profile),state.profile);state.day=day=0;save();go('plan')
 })
 const tabs=[['plan','home','My plan'],['library','book-open','Library'],['food','utensils','Food'],['progress','chart-no-axes-column','Progress'],['profile','user-round','Profile']]
 function shell(content){
@@ -85,7 +85,7 @@ function list(s){
 }
 function sessionHero(s){
  const p=state.profile,minutes=estimate(s),type=s.type||p.type
- return '<div class="sessionHero">'+pic(s.photo||({home:'floor',gym:'power',db:'row'})[type])+'<div class="heroText">'+mark("",""+eqLabel[type])+'<h1>'+esc(s.title)+'</h1><div class="inline">'+meta('clock-3','~'+minutes+' min')+meta('list-checks',s.moves.length+' exercises')+'</div>'+cta("start","Start workout","play")+'</div></div>'
+ return '<div class="sessionHero">'+pic(s.photo||({home:'floor',gym:'power',db:'row'})[type])+'<div class="heroText">'+mark("",s.customized?"Custom workout":eqLabel[type])+'<h1>'+esc(s.title)+'</h1><div class="inline">'+meta('clock-3','~'+minutes+' min')+meta('list-checks',s.moves.length+' exercises')+'</div>'+cta("start","Start workout","play")+'</div></div>'
 }
 function banner(){
  return state.active?'<button class="resume" data-a="resume">'+icon('circle-play')+'<span>Resume '+esc(state.active.session.title)+'</span>'+icon('arrow-right')+'</button>':''
@@ -103,7 +103,7 @@ function estimateTools(){
 function plan(){
  const p=state.profile,s=program[day]
  const days=program.map((item,i)=>'<button class="day'+on(day===i)+'" data-a="day:'+i+'"><small>DAY '+pad(i+1)+'</small><b>'+esc(item.title)+'</b></button>').join('')
- shell('<div class="between"><h1>My plan<span>.</span></h1><button class="link" data-a="edit">'+icon("sliders-horizontal")+'Edit plan</button></div><p class="under">'+goalLabel[p.goal]+' · '+levelLabel[p.skill]+' · '+p.days+' days a week</p>'+estimateTools()+banner()+(!p.gender?'<button class="resume" data-a="edit">'+icon('user-round')+'Update your plan with optional gender details'+icon('chevron-right')+'</button>':'')+'<div class="days">'+days+'</div><div class="twoCol"><div><div class="sticky">'+sessionHero(s)+'<p class="note">'+(s.description?esc(s.description)+' ':'')+'Space harder sessions apart. Start with a comfortable effort and stop if you feel pain.'+(p.age<18?' Train with qualified adult supervision.':'')+'</p><button class="route" data-a="routines">'+icon('layers')+'Explore '+routines.length+' routines'+icon('arrow-right')+'</button></div></div><div class="lineup"><h2>Workout overview</h2>'+list(s)+'</div></div>')
+ shell('<div class="between"><h1>My plan<span>.</span></h1><button class="link" data-a="edit">'+icon("sliders-horizontal")+'Edit plan</button></div><p class="under">'+goalLabel[p.goal]+' · '+levelLabel[p.skill]+' · '+p.days+' days a week</p>'+estimateTools()+banner()+(!p.gender?'<button class="resume" data-a="edit">'+icon('user-round')+'Update your plan with optional gender details'+icon('chevron-right')+'</button>':'')+'<div class="days">'+days+'</div><div class="twoCol"><div><div class="sticky">'+sessionHero(s)+'<p class="note">'+(s.description?esc(s.description)+' ':'')+'Space harder sessions apart. Start with a comfortable effort and stop if you feel pain.'+(p.age<18?' Train with qualified adult supervision.':'')+'</p><button class="route" data-a="routines">'+icon('layers')+'Explore '+routines.length+' routines'+icon('arrow-right')+'</button></div></div><div class="lineup"><h2>Workout overview</h2><button class="link customizeLink" data-a="customize">'+icon('sliders-horizontal')+'Customize workout</button>'+list(s)+'</div></div>')
 }
 function routine(){
  const s=routines[activeRoutine]
@@ -142,7 +142,7 @@ function privacyPolicy(){
  openDialog('Privacy policy',privacySections.map(([heading,body])=>'<h3 class="policyHead">'+heading+'</h3><p class="policyText">'+body+'</p>').join('')+'<button type="button" data-a="erase" class="link danger">Clear my data</button>')
 }
 function help(){
- openDialog('About Formset','<p>Formset 1.2.1 runs offline. Use My plan for your weekly schedule, or choose a ready-made routine in Library. Open any exercise to play, pause or step through its GIF. Read the directions for details such as grip and equipment setup. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>Food uses a small offline question classifier, meal examples and daily nutrition references. My plan includes calisthenics levels, a meal builder and a body fat estimate that uses a separate method for teens. Adults can opt into daily calorie estimates. Set up daily estimates separately on each device. Use a tape measure for body fat. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
+ openDialog('About Formset','<p>Formset 1.2.2 runs offline. Use Customize workout in My plan to swap exercises from the 548-move library. Calisthenics has its own skill drills in levels 6–10. Open any exercise to play, pause or step through its GIF. Read the directions for details such as grip and equipment setup. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>In Food, tap Auto budget to build an editable day of meals from budget ingredients. Prices and availability vary locally. My plan includes calisthenics levels, a meal builder and a body fat estimate that uses a separate method for teens. Adults can opt into daily calorie estimates. Set up daily estimates separately on each device. Use a tape measure for body fat. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
 }
 function player(){
  return '<div class="media"><img data-art width="384" height="304" alt=""><div class="mediaBar"><button data-play>Pause</button><button data-step>Next frame</button><a data-save download '+(/Android/i.test(navigator.userAgent)?'hidden':'')+'>'+icon('download')+'GIF</a><small data-status></small></div></div>'
@@ -152,8 +152,8 @@ function cues(d){
  return '<div class="instructions"><h3>How to do it</h3>'+steps+'<div class="cue">'+icon("target")+'<div><b>Form check</b><p>'+esc(d.steps?d.tip:d.cue)+'</p></div></div></div>'
 }
 function guide(id){
- const d=moves[id],standalone=page==='library'
- openDialog(d.title,'<div class="between guideMeta">'+meta('layers',esc(d.gear))+favorite(id)+'</div>'+
+ const d=moves[id],standalone=page==='library'&&!d.calisOnly
+ openDialog(d.title,'<div class="between guideMeta">'+meta('layers',esc(d.gear))+(d.calisOnly?'<small>Calisthenics only</small>':favorite(id))+'</div>'+
  (d.steps?'<div class="referenceMeta">'+esc(d.muscles)+' · '+levelLabel[d.level]+'</div>':'')+player()+cues(d)+
  (standalone?cta('practice:'+id,'Practice one set','play'):'')+
  (standalone?'<small>Warm up first. Use a comfortable effort. Ask a trainer to check unfamiliar movements.</small>':''),id)
@@ -355,6 +355,8 @@ root.addEventListener('click',e=>{
  case 'height':openHeight();break
  case 'bodyFat':openBodyFat();break
  case 'dailyCalories':go('food');break
+ case 'autoBudget':openAutoBudget();break
+ case 'customize':customizeWorkout();break
  case 'setupCalories':editFood(true);break
  case 'foodEdit':editFood();break
  case 'nextMenu':menuSeed++;render(true);break

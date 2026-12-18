@@ -1,11 +1,9 @@
 'use strict'
 
-// A saved one-day menu. Food amounts refer to the preparation shown in the pantry.
-function mealBuilder(){
+// Both Food and the editor read the same saved rows and hide incompatible items.
+function mealData(){
  const meals={breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snack:'Snack'}
  const macros={protein:'Protein',carbs:'Carbs',fat:'Fat',fiber:'Fiber'}
- const groups={all:'All',...macros,vitamins:'Vitamins'}
- const minimum={protein:5,carbs:15,fat:5,fiber:3}
  const diet=state.profile.diet||'all'
  const custom=Array.isArray(state.mealFoods)?state.mealFoods.filter(f=>f&&/^custom[0-9]+$/.test(f.id)&&
    typeof f.name==='string'&&Array.isArray(f.vitamins)&&['kcal',...Object.keys(macros)].every(k=>Number.isFinite(f[k]))):[]
@@ -17,7 +15,6 @@ function mealBuilder(){
  const valid=g=>Number.isFinite(g)&&g>=0.1&&g<=5000
  // Keep foods from a different diet out of the view and all sums, but preserve them for later.
  const plan=Array.isArray(state.mealPlan)?state.mealPlan.filter(row=>row&&Object.prototype.hasOwnProperty.call(meals,row.meal)&&valid(row.grams)):[]
- let meal='breakfast',group='all',cheap=false,show=12
  const number=n=>Number(n.toFixed(1)).toLocaleString('en-US')
  const energy=n=>Math.round(n).toLocaleString('en-US')+' kcal'
  const labels=(values)=>Object.keys(macros).map(k=>'<span>'+macros[k]+' <b>'+number(values[k])+' g</b></span>').join('')
@@ -29,10 +26,49 @@ function mealBuilder(){
    }
    return sum
  }
+ const active=plan.filter(row=>foods.has(row.id))
+ return {diet,meals,macros,custom,allowed,pantry,foods,vitamins,valid,plan,active,number,energy,labels,totals}
+}
+
+function openAutoBudget(){
+ if(!hasDiet())return go('builder')
+ const {meals,plan,foods}=mealData()
+ let seed=Number.isSafeInteger(state.budgetSeed)?state.budgetSeed+1:0
+ const generate=()=>window.budgetMeals.make(state.profile,seed)
+ let rows=generate()
+ function accept(){
+   state.mealPlan=rows
+   state.budgetSeed=seed
+   save()
+   go('builder')
+ }
+ if(!plan.length)return accept()
+ // A replacement requires confirmation, including when all old rows are hidden by a diet change.
+ openDialog('Replace your day?',
+  '<p>This will replace all four meals, including hidden items and portion edits. Your custom food labels stay saved.</p>'+
+  '<div id="mbCandidate" aria-live="polite"></div>'+
+  '<button type="button" id="mbReroll" class="link">'+icon('refresh-ccw')+'Different menu</button>'+
+  '<button type="button" id="mbReplace" class="action">Replace meals'+icon('check')+'</button>'+
+  cta('close','Keep my meals','','subtle'))
+ function showMenu(){
+   $('#mbCandidate').innerHTML=Object.entries(meals).map(([id,title])=>
+    '<div><b>'+title+'</b><p>'+rows.filter(row=>row.meal===id).map(row=>esc(foods.get(row.id).name)).join(' · ')+'</p></div>').join('')
+ }
+ $('#mbReroll').onclick=()=>{seed++;rows=generate();showMenu()}
+ $('#mbReplace').onclick=accept
+ showMenu()
+}
+
+function mealBuilder(){
+ const {diet,meals,macros,custom,allowed,pantry,foods,vitamins,valid,plan,number,energy,labels,totals}=mealData()
+ const groups={all:'All',...macros,vitamins:'Vitamins'}
+ const minimum={protein:5,carbs:15,fat:5,fiber:3}
+ let meal='breakfast',group='all',cheap=plan.length>0&&Number.isSafeInteger(state.budgetSeed),show=12
  const vitaminText=f=>f.vitamins.length?'Vitamin'+(f.vitamins.length>1?'s ':' ')+esc(f.vitamins.join(', ')):''
  shell('<div id="mealBuilder"><div class="between mbHead"><button class="link" data-a="nav:food">'+icon('arrow-left')+'Food coach</button>'+
  '<span>'+icon('utensils')+esc(diets[diet]||'Mixed')+'</span></div><h1>Meal builder<span>.</span></h1>'+
- '<div class="mbLayout"><div class="mbPlan"><section class="mbSummary" id="mbDay" aria-live="polite"></section>'+
+ '<div class="mbLayout"><div class="mbPlan"><div class="mbAuto"><button type="button" data-a="autoBudget">'+icon('sparkles')+'Auto budget</button>'+
+ '<span id="mbAutoHint"></span></div><section class="mbSummary" id="mbDay" aria-live="polite"></section>'+
  '<div class="mbTabs" role="group" aria-label="Choose a meal">'+Object.entries(meals).map(([k,v])=>
  '<button data-meal="'+k+'">'+v+'<small></small></button>').join('')+'</div>'+
  '<div id="mbSelected"></div></div>'+
@@ -51,11 +87,13 @@ function mealBuilder(){
  const container=$('#mealBuilder'),search=$('#mbSearch'),vitamin=$('#mbVitamin')
  function renderPlan(){
    const active=plan.filter(r=>foods.has(r.id))
+   $('#mbAutoHint').textContent=plan.length?'Preview another day or edit the meals below.':'Fill all four meals with lower-cost foods.'
    const sources=vitamins.filter(v=>active.some(r=>foods.get(r.id).vitamins.includes(v)))
    const whole=totals(active),selected=active.filter(r=>r.meal===meal),part=totals(selected)
    $('#mbDay').innerHTML='<div class="between">'+mark('flame','Your day')+
      (plan.length?'<button data-clear-menu>Clear day</button>':'')+'</div>'+
      '<strong>'+energy(whole.kcal)+'</strong><div class="mbNumbers">'+labels(whole)+'</div>'+
+     (plan.length&&Number.isSafeInteger(state.budgetSeed)?'<small>Example portions. Adjust to suit your needs and check for allergens. Local prices vary.</small>':'')+
      (sources.length?'<details class="mbSources"><summary>Vitamin sources · '+sources.length+'</summary>'+
        sources.map(v=>'<p><b>'+esc(v)+'</b> '+[...new Set(active.map(r=>foods.get(r.id)).filter(f=>f.vitamins.includes(v)).map(f=>esc(f.name)))].join(' · ')+'</p>').join('')+
        '<small>These foods contain the listed vitamins. Amounts depend on the portion and preparation.</small></details>':'')+
@@ -71,8 +109,10 @@ function mealBuilder(){
     '<div class="mbNumbers">'+labels(part)+'</div>'+
     selected.map(r=>{
      const f=foods.get(r.id),i=plan.indexOf(r)
+     const swap=window.budgetMeals.swap(state.profile,plan,i,0)
      return '<div class="mbItem"><button data-edit-food="'+i+'" aria-label="Edit '+esc(f.name)+'">'+
        '<span><b>'+esc(f.name)+'</b><small>'+number(r.grams)+' g · '+energy(r.grams*f.kcal/100)+'</small></span>'+icon('settings-2')+'</button>'+
+       (swap?'<button data-swap-food="'+i+'" aria-label="Swap '+esc(f.name)+'">'+icon('refresh-ccw')+'Swap</button>':'')+
        '<button data-remove-food="'+i+'" aria-label="Remove '+esc(f.name)+'">'+icon('trash-2')+'</button></div>'
     }).join('')+'</div>':''
  }
@@ -103,7 +143,42 @@ function mealBuilder(){
     '<p class="mbEmpty">No matching foods. <button data-reset-food>Clear filters</button></p>'
  }
  function refresh(){show=12;renderFoods()}
- function savePlan(){state.mealPlan=plan;save();renderPlan()}
+ function savePlan(){
+   state.mealPlan=plan
+   if(!plan.length)delete state.budgetSeed
+   save();renderPlan()
+ }
+ function swapFood(index){
+   const current=plan[index],old=foods.get(current.id)
+   const options=[]
+   // Seeds cycle through the available alternatives. Stop when the list repeats.
+   for(let seed=0;seed<5;seed++){
+     const next=window.budgetMeals.swap(state.profile,plan,index,seed)
+     if(!next||options.some(row=>row.id===next.id))break
+     options.push(next)
+   }
+   if(!options.length)return
+   let selected=0
+   openDialog('Swap food',
+    '<p>'+meals[meal]+' · '+esc(old.name)+' · '+number(current.grams)+' g</p>'+
+    '<div class="mbSummary" id="mbSwapPreview" aria-live="polite"></div>'+
+    (options.length>1?'<button type="button" class="link" id="mbAnother">'+icon('refresh-ccw')+'Another option</button>':'')+
+    '<button type="button" class="action" id="mbSwap">Use this food'+icon('check')+'</button>'+
+    cta('close','Cancel','','subtle'))
+   function preview(){
+     const row=options[selected],food=foods.get(row.id),values=totals([row])
+     $('#mbSwapPreview').innerHTML=mark('cooking-pot','Budget option')+
+      '<h3>'+esc(food.name)+'</h3><p>'+number(row.grams)+' g · '+energy(values.kcal)+'</p>'+
+      '<div class="mbNumbers">'+labels(values)+'</div>'
+   }
+   if(options.length>1)$('#mbAnother').onclick=()=>{selected=(selected+1)%options.length;preview()}
+   $('#mbSwap').onclick=()=>{
+     plan[index]=options[selected]
+     closeDialog();savePlan()
+     toast('Updated '+meals[meal].toLowerCase())
+   }
+   preview()
+ }
  function portion(food,index){
    const entry=plan[index],editing=!!entry
    openDialog(food.name,'<form id="mealPortion">'+
@@ -191,6 +266,7 @@ function mealBuilder(){
    if('moreFood' in d){show+=12;renderFoods()}
    if('customFood' in d)customFood()
    if(d.addFood)portion(foods.get(d.addFood))
+   if('swapFood' in d)swapFood(Number(d.swapFood))
    if('editFood' in d)portion(foods.get(plan[d.editFood].id),Number(d.editFood))
    if('removeFood' in d){plan.splice(Number(d.removeFood),1);savePlan()}
    if('clearMenu' in d){
@@ -199,6 +275,7 @@ function mealBuilder(){
      $('#mbClear').onclick=()=>{plan.length=0;closeDialog();savePlan()}
    }
    if('foodInfo' in d)openDialog('Choosing foods',
+    '<p>Auto budget suggests a full day using affordable staples. Tap a food to edit its portion or Swap to review a lower-cost alternative. Replacing your day requires confirmation.</p>'+
     '<p>Tap a meal and pick a food. Set the portion or enter grams. Tap a saved food to change it or move it to another meal. Use Custom food to enter a package label.</p>'+
     '<p>Budget highlights common, lower-cost foods. Local prices vary. The nutrient filters use at least 5 g protein, 15 g carbs, 5 g fat or 3 g fiber per 100 g. A default portion must also supply at least half that amount. Results show the amount in each portion. Vitamin tags identify sources without measuring vitamin intake.</p>'+
     '<p>These estimates describe your selected foods only. They are approximate and do not set an intake goal. Check ingredients for allergens.</p>'+
