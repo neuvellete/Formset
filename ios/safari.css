@@ -1,0 +1,75 @@
+/* Formset 1.2.2 · Shared screens in Safari and on the Home Screen. */
+:root {
+  --fs-top: env(safe-area-inset-top, 0px);
+  --fs-right: env(safe-area-inset-right, 0px);
+  --fs-bottom: env(safe-area-inset-bottom, 0px);
+  --fs-left: env(safe-area-inset-left, 0px);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-block: calc(var(--fs-top) + 12px) calc(var(--fs-bottom) + 16px);
+}
+
+#app { padding: var(--fs-top) var(--fs-right) var(--fs-bottom) var(--fs-left); }
+.setup { min-height: calc(100svh - var(--fs-top) - var(--fs-bottom)); }
+#announce { bottom: calc(95px + var(--fs-bottom)); }
+
+/* Modal dialogs use the viewport, outside the normal content padding. */
+dialog[open] {
+  inset: var(--fs-top) var(--fs-right) var(--fs-bottom) var(--fs-left);
+  max-width: min(530px, 100vw - var(--fs-left) - var(--fs-right) - 20px);
+  max-height: min(92dvh, 100dvh - var(--fs-top) - var(--fs-bottom) - 20px);
+  overflow: auto;
+  scroll-padding-block: 16px;
+}
+.modalTop h2, .moveCopy, .train > .between b { min-width: 0; overflow-wrap: anywhere; }
+.train > .between small { white-space: nowrap; }
+
+/* Prevent Safari's automatic focus zoom without restricting pinch zoom. */
+.search input, #askForm input, select, .filters select, #foodOptions select { font-size: 16px; }
+.search, .filters select { min-width: 0; }
+select { max-width: 100%; }
+input, select { scroll-margin-block: 12px; }
+.mediaBar button, .mediaBar a, .filters select, .mbQuick button, .mbFilters button { min-height: 44px; }
+
+@media (max-width: 800px) {
+  :root { scroll-padding-bottom: calc(80px + var(--fs-bottom)); }
+  /* The fixed tab bar paints behind the home indicator. */
+  nav {
+    padding-left: max(1.5%, var(--fs-left));
+    padding-right: max(1.5%, var(--fs-right));
+    padding-bottom: max(8px, var(--fs-bottom));
+  }
+  nav button { font-size: 11px; }
+  .train .media img { max-height: 30svh; }
+}
+@media (min-width: 801px) {
+  .sticky, .mbPlan { top: calc(var(--fs-top) + 20px); }
+  .mbPlan { max-height: calc(100dvh - var(--fs-top) - var(--fs-bottom) - 40px); }
+}
+
+/* Keep the timer beside the GIF on a phone turned sideways. */
+@media (min-width: 650px) and (max-height: 500px) {
+  .top header { gap: 8px; }
+  nav button { padding-inline: 6px; font-size: 12px; }
+  .setupLeft { min-width: 0; padding-inline: 0 16px; }
+  .coverMeta { flex-wrap: wrap; gap: 8px; }
+  .sticky { position: static; }
+  .train { padding: 8px 3% 16px; }
+  .track { margin: 7px 0 12px; }
+  .training {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 16px;
+  }
+  .train .media img { max-height: min(48svh, 240px); }
+  .train .mediaBar { padding: 6px; gap: 4px; }
+  .train .mediaBar :is(button, a) { padding-inline: 9px; }
+  .train .mediaBar small { margin: 0; }
+  .trainInfo h1 { margin: 4px 0 6px; font-size: 32px; }
+  .dose { font-size: 15px; }
+  .timer { margin-top: 10px; padding: 8px 12px; }
+  .timer b { font-size: 34px; }
+  .timer .link { padding-inline: 12px; }
+  .trainInfo .action { margin-top: 10px; min-height: 48px; }
+  .skip { margin: 2px auto; }
+  .restArt { min-height: 48svh; }
+}

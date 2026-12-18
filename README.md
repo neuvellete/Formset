@@ -2,9 +2,9 @@
 
 ![Formset training guide](release/graphics/feature-graphic.png)
 
-A local workout planner with 548 regular exercises, 16 dedicated Calisthenics drills, 624 standalone routines and weekly plans for two to five training days. Both apps use the same HTML, CSS, JavaScript and WebAssembly code, with a Java WebView activity on Android and Electron on Windows. The workout engine includes C and C++ source and a JavaScript fallback.
+A local workout planner with 548 regular exercises, 16 dedicated Calisthenics drills, 624 standalone routines and weekly plans for two to five training days. The iPhone and iPad Home Screen web app, Android WebView and Windows desktop app share the same HTML, CSS, JavaScript and WebAssembly code. The workout engine includes C and C++ source and a JavaScript fallback.
 
-[Privacy policy](PRIVACY.md) · [Android build](android/README.md) · [Windows build](windows/BUILD.md) · [Training engine](engine/README.md)
+[Install on iPhone or iPad](https://formset-download.inspiringmarmot8.chatgpt.site/ios/) · [Privacy policy](PRIVACY.md) · [Android build](android/README.md) · [Windows build](windows/BUILD.md) · [Training engine](engine/README.md)
 
 | Guided routines | Daily food estimates | Workout summary |
 | --- | --- | --- |
@@ -58,6 +58,7 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 
 ## Using the apps
 
+- **iPhone or iPad**. Open [Formset in Safari](https://formset-download.inspiringmarmot8.chatgpt.site/ios/). Tap **Share → Add to Home Screen → Add**. Keep **Open as Web App** on if shown. Launch the icon while online and wait for the offline files before leaving Wi-Fi. See the [iOS guide](ios/README.md).
 - Android 8 and up with a current System WebView. Open the locally signed APK with the Android package installer. Review the install prompt. The app requests no Android permissions.
 - Windows 11 x64. Use Extract All on the ZIP, open the Formset folder, then run Formset.exe. Keep all the extracted files together. This portable executable has no publisher signature.
 - First launch asks for age, height, weight and optional gender, then training preferences. Tap Exercises on the first page to browse without saving a profile. Timed movements use a timer that you start when ready. Finish set advances manually. Each side has its own step for movements marked per side. Rest begins automatically and can be skipped.
@@ -67,7 +68,8 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 ## Source
 
 - app contains the complete runnable front end. From this directory run `python3 -m http.server 5173 --directory app --bind 127.0.0.1` for local development. Open http://127.0.0.1:5173 in a browser.
-- android/README.md and windows/BUILD.md document both packaging processes. The direct builds go to dist. Build the Google Play bundle with `bash android/bundle.sh` after fetching the tools. It goes to release. Never commit private signing material.
+- [iOS build and offline checks](ios/README.md) cover the Safari web app.
+- android/README.md and windows/BUILD.md document the native packages. The direct builds go to dist. Build the Google Play bundle with `bash android/bundle.sh` after fetching the tools. It goes to release. Never commit private signing material.
 - engine/README.md describes the C and C++ generator and its tests. The compiled module is embedded in app/program.js.
 - src contains the pose code for all 564 illustrated movements, vector poses, GIF encoder, player and asset generation code. After editing, run `npm ci --prefix fonts --ignore-scripts` and `node src/merge.cjs` in this directory to refresh motion.js and icons.js. Icon and font source packages are pinned by fonts/package-lock.json. All required assets are already included.
 - Optional tests in check use Node.js 22+, Playwright, Chromium at /usr/bin/chromium and Sharp. Install the test dependencies locally with `npm install --no-save playwright sharp`, then run `node check/decode.cjs`, `node engine/test.cjs` and `node check/app.cjs`. After building the APK run `node android/smoke.cjs`. These simulate the UI and do not require personal data.

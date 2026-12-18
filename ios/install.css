@@ -1,0 +1,41 @@
+#iosWelcome {
+  min-height:100vh; min-height:100svh; display:grid; align-items:center;
+  padding:var(--fs-top) var(--fs-right) var(--fs-bottom) var(--fs-left);
+}
+.iosPanel {width:min(1140px,94%);margin:32px auto;display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(28px,5vw,76px);align-items:center}
+.iosPoster {isolation:isolate;position:relative;overflow:hidden;align-self:stretch;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:30px 32px 38px;border-radius:24px;background:#0d0f0c}
+.iosPoster img,.iosPoster:after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.iosPoster img {object-fit:cover;object-position:45% 38%;filter:grayscale(100%) contrast(1.08)}
+.iosPoster:after {content:"";background:linear-gradient(180deg,#070907be,transparent 27%,transparent 42%,#070907e0 88%,#070907fb),linear-gradient(90deg,#06080775,transparent 75%)}
+.iosBrand {display:flex;align-items:center;justify-content:space-between}
+.iosBrand small {font-variant-numeric:tabular-nums;font-size:14px;color:#fff}
+.iosTag {font-size:13px;display:inline-flex;align-items:center;gap:10px;color:var(--green);text-transform:uppercase;font-weight:850;letter-spacing:.1em;margin-bottom:10px}
+.iosTag:before {content:"";width:20px;height:13px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,currentColor,currentColor 4px,transparent 4px,transparent 8px)}
+.iosHeadline h1 {font-size:clamp(50px,5.7vw,78px);line-height:.96}
+.iosInstall {padding:16px 0;max-width:488px;font-size:16px}
+.iosInstall h2 {font-size:clamp(25px,2.5vw,34px);margin:0 0 7px}
+.iosInstall p {line-height:1.5;color:#b9beb6}
+.iosInstall ol {list-style:none;padding:0;margin:18px 0 16px;border-top:1px solid var(--line)}
+.iosInstall li {display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);color:#cccfc8;line-height:1.5}
+.iosInstall svg {width:24px;height:24px;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.iosInstall b {color:#fff}
+#iosStatus {font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+#iosStatus:before {content:"";flex-shrink:0;width:7px;height:7px;border-radius:100%;background:currentColor}
+#iosStatus[data-ios-offline=ready] {color:var(--green)}
+#iosStatus[data-ios-offline=unavailable] {color:#ffe2ae}
+#iosOpen {display:flex;width:100%;margin:18px 0 11px;background:var(--green);color:#151811;min-height:54px;border-radius:14px;font-size:17px;font-weight:850}
+#iosOpen:hover {background:#d6ff90}
+.iosInstall .iosStorage {font-size:14px}
+@media(max-width:800px){
+ .iosPanel {width:min(100%,540px);margin:0 auto;display:block}
+ .iosPoster {min-height:clamp(220px,33svh,310px);padding:18px 6% 9px;border-radius:0}
+ .iosPoster img {object-position:42% 27%}
+ .iosPoster:after {background:linear-gradient(180deg,#07090796,transparent 30%,#10111015 40%,#101110c9 83%,#101110),linear-gradient(90deg,#080908ab,transparent 80%)}
+ .iosPoster .brand {font-size:28px}
+ .iosTag {font-size:12px;margin-bottom:5px}
+ .iosHeadline h1 {font-size:clamp(41px,12vw,59px)}
+ .iosInstall {padding:16px 6% 22px;max-width:none}
+ .iosInstall li {padding:12px 0;gap:13px}
+ .iosInstall ol {margin:14px 0}
+ #iosOpen {margin:15px 0 9px}
+}

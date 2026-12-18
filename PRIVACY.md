@@ -2,7 +2,7 @@
 
 ## Your information
 
-Formset is an offline fitness planner for Android and Windows. It works without an account. For a personal plan, you enter age, height, weight, equipment, goals, experience and training availability. These details guide exercise selection, training volume and lower-impact options. The optional gender choice varies exercise selection. It does not determine nutrition references. You can browse the exercise library without entering measurements.
+Formset is a fitness planner for Android, Windows, iPhone and iPad. The iOS web app needs internet access for its first launch and updates. It works without an account. For a personal plan, you enter age, height, weight, equipment, goals, experience and training availability. These details guide exercise selection, training volume and lower-impact options. The optional gender choice varies exercise selection. It does not determine nutrition references. You can browse the exercise library without entering measurements.
 
 ## Workout records
 
@@ -20,9 +20,13 @@ The optional body fat calculator uses your profile age and height, your selected
 
 The app uses local storage in your operating system profile. The developer does not receive, sell or share this data. The app has no ads, analytics, cloud sync or third-party tracking. It does not use Health Connect, location, contacts or sensors. Android app backup is disabled. Use a device lock because people with access to your unlocked profile may see these records.
 
+## iPhone and iPad
+
+Opening Formset online sends ordinary web requests to the hosting service, which can see technical details such as your IP address and browser type. Formset downloads app files for offline use. Formset does not send your profile, food entries, measurements or workout records with these requests. The Home Screen app and Safari can keep separate local records. Clearing website data, deleting the web app or storage cleanup by iOS may remove local records or cached files.
+
 ## Control and deletion
 
-Edit preferences in Profile. To remove local records, choose Profile, then Clear my data and confirm. Without a profile, open Privacy policy on the setup screen and choose Clear my data. Records remain locally until you remove them or clear app storage. Removing a portable Windows app folder may leave its local profile behind. GIF files you save on Windows contain only exercise illustrations. Delete those files separately.
+Edit preferences in Profile. To remove local records, choose Profile, then Clear my data and confirm. Without a profile, open Privacy policy on the setup screen and choose Clear my data. Your records are kept on your device and can be lost if app storage is cleared. Removing a portable Windows app folder may leave its local profile behind. GIF files you save on Windows contain only exercise illustrations. Delete those files separately.
 
 ## Support and platform services
 
