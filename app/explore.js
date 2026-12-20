@@ -1,18 +1,19 @@
 // Join the illustrated guides, reference library and ready-made workout programs.
 const genderLabel={man:'Male',woman:'Female',skip:'Skip'}
 const equipmentList={...eqLabel,ball:'Exercise ball',other:'Other gear'}
-const routineFocus=['All','Full body','Upper body','Lower body','Core','Cardio','Mobility']
+const routineFocus=['All','Home sessions','Full body','Upper body','Lower body','Core','Cardio','Mobility']
 const classicFocus=['Mobility','Cardio','Core','Lower body','Upper body','Lower body','Core','Cardio','Upper body','Full body','Full body','Upper body']
 routines.forEach((s,i)=>{s.focus=classicFocus[i];s.minutes=estimate(s)})
 routines.push(...window.newSessions)
-for(const d of window.extraExercises){
+const addedMoves=[...window.bodyweightMoves,...window.mobilityMoves,...window.cardioMoves]
+for(const d of [...addedMoves,...window.extraExercises]){
  moves[d.id]=d
  catalog.push(d)
  if(d.each)bySide.add(d.id)
  if(d.timed)timers.add(d.id)
 }
 const illustratedCount=catalog.filter(d=>thumbnails[d.id]).length
-function weeklyPlan(p){
+function classicWeek(p){
  return ['home','gym','db'].includes(p.type)?makeProgram(p):
    Array.from({length:p.days},(_,i)=>window.findSession(p,i))
 }
@@ -22,7 +23,7 @@ let maxCards=60,format='all',experience='all',lengthFilter='all'
 function library(){
  const isRoutine=libraryMode==='routines',groups=isRoutine?routineFocus:focusGroups
  const filters='<div class="filters"><select aria-label="Equipment filter" id="gear">'+selectOptions({all:'All equipment',...(isRoutine?eqLabel:equipmentList)},gear)+'</select>'+
- (isRoutine?'<select aria-label="Experience" id="experience">'+selectOptions({all:'All levels',...levelLabel},experience)+'</select><select id="lengthFilter" aria-label="Session length">'+selectOptions({all:'Any length',short:'Up to 15 min',middle:'16–25 min',long:'Over 25 min'},lengthFilter)+'</select>':
+ (isRoutine?'<select aria-label="Experience" id="experience">'+selectOptions({all:'All levels',...levelLabel},experience)+'</select><select id="lengthFilter" aria-label="Session length">'+selectOptions({all:'Any length',short:'Up to 15 min',middle:'16–25 min',long:'26–59 min',hour:'60 min'},lengthFilter)+'</select>':
  '<select aria-label="Guide format" id="format">'+selectOptions({all:'All guides',steps:'Detailed steps',quick:'Quick cues'},format)+'</select>')+'</div>'
  shell('<div class="between"><h1>Library<span>.</span></h1><div class="segments"><button class="'+on(!isRoutine)+'" data-a="mode:moves">Exercises</button><button class="'+on(isRoutine)+'" data-a="mode:routines">Routines</button></div></div>'+banner()+
  '<button class="calisLink" data-a="nav:calis">'+icon('biceps-flexed')+'Calisthenics · 10 levels'+icon('chevron-right')+'</button>'+
@@ -44,10 +45,12 @@ function showCards(){
  const host=$('#cards'),words=query.trim().toLowerCase().split(/\s+/),f=focusMap[focusGroups.indexOf(filter)]
  const routine=libraryMode==='routines'
  const matches=values=>{const text=values.join(' ').toLowerCase();return words.every(w=>text.includes(w))}
- const arr=routine?routines.filter(d=>
-   (gear==='all'||d.type===gear)&&(experience==='all'||experience===d.skill)&&(filter==='All'||d.focus===filter)&&
-   (lengthFilter==='all'||lengthFilter===(d.minutes<=15?'short':d.minutes<=25?'middle':'long'))&&
-   matches([d.title,d.focus,d.description,d.goal,goalLabel[d.goal],levelLabel[d.skill],eqLabel[d.type],...d.moves.map(m=>moves[m.id].title)])):
+ // Surface new home sessions while leaving saved routine indexes stable.
+ const ordered=routine?[...routines.filter(s=>s.series),...routines.filter(s=>!s.series)]:null
+ const arr=routine?ordered.filter(d=>
+   (gear==='all'||d.type===gear)&&(experience==='all'||experience===d.skill)&&(filter==='All'||d.focus===filter||d.series===filter)&&
+   (lengthFilter==='all'||lengthFilter===(d.minutes<=15?'short':d.minutes<=25?'middle':d.minutes===60?'hour':'long'))&&
+   matches([d.title,d.series,d.focus,d.description,d.goal,goalLabel[d.goal],levelLabel[d.skill],eqLabel[d.type],...d.moves.map(m=>moves[m.id].title)])):
  catalog.filter(d=>(gear==='all'||gear==='full'&&(d.equipment!=='other')||gear===d.equipment)&&
    (!f||f===d.category)&&(!savedOnly||state.saved.includes(d.id))&&
    (format==='all'||(format==='steps')===!!d.steps)&&matches([d.title,d.gear,d.category,d.muscles,equipmentList[d.equipment]]))

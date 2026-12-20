@@ -35,6 +35,9 @@
     }
   };
 
+  const proteinRates = {lean:1.2, endurance:1.4, strength:1.6, muscle:1.6,
+    maintain:1.2, gain:1.6, recomp:1.6, mobility:1.2, athletic:1.4, abs:1.4, fitness:1.2, calisthenics:1.4};
+
   function daily({age, kg, cm, activity, goal}, ref) {
     const teen = age === 18;
     const [base, a, h, w] = equations[teen ? 'age18' : 'adult'][ref][activity];
@@ -42,7 +45,7 @@
     // Decline out-of-scope estimates rather than quietly replacing them with a boundary.
     if (energy < 1400 || energy > 4500) return null;
     const calories = Math.round(energy / 25) * 25;
-    const rate = {lean: 1.2, endurance: 1.4, strength: 1.6, muscle: 1.6}[goal];
+    const rate = proteinRates[goal];
     const minProtein = Math.ceil(calories * 0.10 / 4);
     const maxProtein = Math.floor(Math.min(calories * 0.24 / 4, 2 * kg));
     if (minProtein > maxProtein) return null;
@@ -96,7 +99,7 @@
     if (p.nutritionMode !== 'adult') return general('General food ideas are on. Use this mode during pregnancy, while nursing or if you have special dietary needs.');
     if (!['female', 'male', 'range'].includes(p.reference) ||
         !['low', 'light', 'moderate', 'high'].includes(p.activity) ||
-        !['lean', 'endurance', 'strength', 'muscle'].includes(p.goal)) {
+        !Object.prototype.hasOwnProperty.call(proteinRates,p.goal)) {
       return general('Check your nutrition reference and activity in Food settings, and your training goal in Profile.');
     }
     const scope = 'Your measurements or estimated energy needs fall outside this planner’s range. Check your entries or talk to a registered dietitian.';

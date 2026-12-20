@@ -55,7 +55,7 @@ async function run(browser,width){
   return [catalog.length,calisDrills.length,calisDrills.every(d=>ids.has(d.id)),
    catalog.some(d=>d.calisOnly||d.id.startsWith('cal_')),
    program.some(s=>s.moves.some(m=>m.id.startsWith('cal_')))]
- }),[548,16,true,false,false])
+ }),[584,16,true,false,false])
  for(let n=6;n<=10;n++){
   await level(n);await fit('level'+n)
   if(n===6||n===10){

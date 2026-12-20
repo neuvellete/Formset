@@ -14,7 +14,12 @@ function toast(msg){
  const el=$('#announce');el.textContent=msg;el.className='up';clearTimeout(toastId)
  toastId=setTimeout(()=>el.className='',2700)
 }
-const blank={gender:'skip',nutritionMode:'general',diet:'all',hideBurn:false,age:'',kg:'',cm:'',type:'home',goal:'lean',skill:'start',days:3,minutes:25}
+const blank={gender:'skip',nutritionMode:'general',diet:'all',hideBurn:false,age:'',kg:'',cm:'',type:'home',goal:'fitness',skill:'start',days:3,minutes:25}
+if(state.profile&&!state.profile.planSeed){
+ state.profile.planSeed=planSeed()
+ if(state.swaps?.key||state.active?.planIndex!=null)state.profile.keepPlan=true
+ save()
+}
 let draft={...blank,...state.profile},units='metric',page=state.profile?'plan':'setup',step=0,prior='',modal='',filter='All',query='',gear='all',savedOnly=false,libraryMode='moves',activeRoutine=null,restore=0
 let program=state.profile?applySwaps(weeklyPlan(state.profile),state.profile):[],day=state.day%Math.max(program.length,1)
 const brand='<span class="brand"><svg viewBox="0 0 350 285" aria-hidden="true"><path fill="currentColor" d="M121 0H347L316 75H170L83 285H0Z M193 105H302L271 180H162Z"/></svg>Formset</span>'
@@ -40,8 +45,8 @@ function input(key,name,unit,min,max,placeholder){
 function setup(){
  const metric=units==='metric',editing=!!state.profile
  root.innerHTML='<div class="setup"><div class="setupLeft"><header>'+brand+(editing?xbtn("cancelEdit","x","Cancel editing"):'<button class="link" data-a="browse">'+icon('book-open')+'Exercises</button>')+'</header><form id="setup"><div class="steps"><b>STEP 0'+(step+1)+' / 02</b><span><i class="done"></i><i class="'+(step?'done':'')+'"></i></span></div>'+
- (step===0?'<h1>Your starting point<span>.</span></h1><p>Tell us about yourself to tailor your workouts.</p><div class="between subsection"><h3>Body measurements</h3>'+unitSwitch()+'</div><div class="inputs">'+input("age","Age","yr",13,99,25)+input("kg","Weight",metric?"kg":"lb",20,450,metric?70:154)+input("cm","Height",metric?"cm":"in",100,250,metric?175:69)+'</div><h3 class="subsection">Gender <small>Optional</small></h3>'+pills("gender",genderLabel)+'<p class="hint">This varies the exercise mix. Your experience and goals set the difficulty.</p><h3 class="subsection">What’s your main goal?</h3>'+choices("goal",goalLabel,['flame','biceps-flexed','dumbbell','heart-pulse']):
- '<h1>Training preferences<span>.</span></h1><p>Choose what works for your space and schedule.</p><h3 class="subsection">Equipment</h3><div class="gearOptions">'+pills("type",eqLabel)+'</div><h3 class="subsection">Experience</h3>'+pills("skill",levelLabel)+'<h3 class="subsection">Workouts per week</h3>'+pills("days",{2:'2 days',3:'3 days',4:'4 days',5:'5 days'})+'<h3 class="subsection">Session length</h3>'+pills("minutes",{15:'15 min',25:'25 min',40:'40 min'}))+
+ (step===0?'<h1>Your starting point<span>.</span></h1><p>Tell us about yourself to tailor your workouts.</p><div class="between subsection"><h3>Body measurements</h3>'+unitSwitch()+'</div><div class="inputs">'+input("age","Age","yr",13,99,25)+input("kg","Weight",metric?"kg":"lb",20,450,metric?70:154)+input("cm","Height",metric?"cm":"in",100,250,metric?175:69)+'</div><h3 class="subsection">Gender <small>Optional</small></h3>'+pills("gender",genderLabel)+'<p class="hint">This varies the exercise mix. Your experience and goals set the difficulty.</p><h3 class="subsection">What’s your main goal?</h3>'+goalChoices():
+ '<h1>Training preferences<span>.</span></h1><p>Choose what works for your space and schedule.</p><h3 class="subsection">Equipment</h3>'+(['mobility','calisthenics'].includes(draft.goal)?'<p class="planEquipment">Bodyweight · This goal uses equipment-free sessions.</p>':'<div class="gearOptions">'+pills("type",eqLabel)+'</div>')+'<h3 class="subsection">Experience</h3>'+pills("skill",levelLabel)+'<h3 class="subsection">Workouts per week</h3>'+pills("days",{2:'2 days',3:'3 days',4:'4 days',5:'5 days'})+'<h3 class="subsection">Session length</h3>'+pills("minutes",{15:'15 min',25:'25 min',40:'40 min',60:'60 min'})+impactSetting())+
  '<div class="formActions">'+(step?xbtn('prevStep','arrow-left','Previous step'):'')+'<button type="submit" class="action">'+(step?(editing?'Update plan':'Build my plan'):'Continue')+icon("arrow-right")+'</button></div><div class="privacy">'+icon('lock-keyhole')+'Saved on this device. <button type="button" data-a="privacy">Privacy policy</button></div></form></div>'+
  '<aside class="cover">'+pic(step?'row':'lift')+'<div class="poster"><div class="slashes"><i></i><i></i><i></i></div><strong>'+(step?'Make it<br><em>yours.</em>':'Train on<br><em>your terms.</em>')+'</strong><div class="coverMeta">'+meta("list-video",catalog.length+" exercises")+meta("layers",routines.length+" routines")+'</div></div></aside></div>'
 }
@@ -63,12 +68,17 @@ root.addEventListener('submit',e=>{
  readFields()
  if(!step){
   if(draft.age<13||draft.age>99||draft.cm<99.8||draft.cm>250.2||draft.kg<19.95||draft.kg>450.05){toast('Check your measurements and try again.');return}
+  if(['mobility','calisthenics'].includes(draft.goal))draft.type='home'
   step=1;render();return
  }
  draft.kg=+draft.kg.toFixed(1);draft.cm=+draft.cm.toFixed(1)
  if(draft.age<18){draft.nutritionMode='general';delete draft.reference;delete draft.activity}
  clearCoach()
- state.profile={...draft};program=applySwaps(weeklyPlan(state.profile),state.profile);state.day=day=0;save();go('plan')
+ const samePlan=state.profile&&planSettings(draft)===planSettings(state.profile)
+ if(!samePlan){delete draft.keepPlan;draft.rotation=0;delete state.swaps;if(state.active)state.active.planIndex=null}
+ draft.planSeed=draft.planSeed||planSeed()
+ state.profile={...draft};program=applySwaps(weeklyPlan(state.profile),state.profile)
+ state.day=day=samePlan?day:0;save();go('plan')
 })
 const tabs=[['plan','home','My plan'],['library','book-open','Library'],['food','utensils','Food'],['progress','chart-no-axes-column','Progress'],['profile','user-round','Profile']]
 function shell(content){
@@ -103,7 +113,7 @@ function estimateTools(){
 function plan(){
  const p=state.profile,s=program[day]
  const days=program.map((item,i)=>'<button class="day'+on(day===i)+'" data-a="day:'+i+'"><small>DAY '+pad(i+1)+'</small><b>'+esc(item.title)+'</b></button>').join('')
- shell('<div class="between"><h1>My plan<span>.</span></h1><button class="link" data-a="edit">'+icon("sliders-horizontal")+'Edit plan</button></div><p class="under">'+goalLabel[p.goal]+' · '+levelLabel[p.skill]+' · '+p.days+' days a week</p>'+estimateTools()+banner()+(!p.gender?'<button class="resume" data-a="edit">'+icon('user-round')+'Update your plan with optional gender details'+icon('chevron-right')+'</button>':'')+'<div class="days">'+days+'</div><div class="twoCol"><div><div class="sticky">'+sessionHero(s)+'<p class="note">'+(s.description?esc(s.description)+' ':'')+'Space harder sessions apart. Start with a comfortable effort and stop if you feel pain.'+(p.age<18?' Train with qualified adult supervision.':'')+'</p><button class="route" data-a="routines">'+icon('layers')+'Explore '+routines.length+' routines'+icon('arrow-right')+'</button></div></div><div class="lineup"><h2>Workout overview</h2><button class="link customizeLink" data-a="customize">'+icon('sliders-horizontal')+'Customize workout</button>'+list(s)+'</div></div>')
+ shell('<div class="between"><h1>My plan<span>.</span></h1><button class="link" data-a="edit">'+icon("sliders-horizontal")+'Edit plan</button></div><p class="under">'+goalLabel[p.goal]+' · '+levelLabel[p.skill]+' · '+p.days+' days a week</p>'+estimateTools()+banner()+(!p.gender?'<button class="resume" data-a="edit">'+icon('user-round')+'Update your plan with optional gender details'+icon('chevron-right')+'</button>':'')+weekControls(p,s)+'<div class="days">'+days+'</div><div class="twoCol"><div><div class="sticky">'+sessionHero(s)+'<p class="note">'+(s.description?esc(s.description)+' ':'')+'Space harder sessions apart. Start with a comfortable effort and stop if you feel pain.'+(p.age<18?' Train with qualified adult supervision.':'')+'</p><button class="route" data-a="routines">'+icon('layers')+'Explore '+routines.length+' routines'+icon('arrow-right')+'</button></div></div><div class="lineup"><h2>Workout overview</h2><button class="link customizeLink" data-a="customize">'+icon('sliders-horizontal')+'Customize workout</button>'+list(s)+'</div></div>')
 }
 function routine(){
  const s=routines[activeRoutine]
@@ -116,7 +126,7 @@ function favorite(id){
 function progress(){
  const all=state.history,secs=all.reduce((n,s)=>n+s.time,0)
  shell('<h1>Progress<span>.</span></h1><p class="under">Your activity on this device.</p>'+estimateTools()+banner()+
- '<div class="stats">'+[['Workouts',all.length,'trophy'],['Active minutes',Math.round(secs/60),'clock-3'],['Sets finished',all.reduce((n,s)=>n+s.sets,0),'check-check']].map(([k,n,i])=>'<article>'+icon(i)+'<b>'+n+'</b><small>'+k+'</small></article>').join('')+'</div><h2>Workout history</h2>'+
+ '<div class="stats">'+[['Workouts',all.length,'trophy'],['Active minutes',Math.round(secs/60),'clock-3'],['Sets finished',all.reduce((n,s)=>n+s.sets,0),'check-check']].map(([k,n,i])=>'<article>'+icon(i)+'<b>'+n+'</b><small>'+k+'</small></article>').join('')+'</div>'+trainingXP.panel(all)+'<h2>Workout history</h2>'+
  (all.length?all.map(s=>'<article class="log">'+icon('circle-check')+'<div><b>'+esc(s.title)+'</b><small>'+new Date(s.at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+' · '+s.sets+' sets · '+s.skips+' skipped'+(s.estimated?' · Time estimated':'')+'</small>'+(s.burn&&burnAllowed()?'<small class="burnLabel">~'+s.burn.kcal+' active kcal</small>':'')+'</div><b>'+clock(s.time)+'</b></article>').join(''):'<div class="empty">'+icon("activity")+'<h2>Ready when you are</h2><p>Complete a workout to see it here.</p>'+cta('nav:plan','View my plan')+'</div>'))
 }
 function profile(){
@@ -142,7 +152,7 @@ function privacyPolicy(){
  openDialog('Privacy policy',privacySections.map(([heading,body])=>'<h3 class="policyHead">'+heading+'</h3><p class="policyText">'+body+'</p>').join('')+'<button type="button" data-a="erase" class="link danger">Clear my data</button>')
 }
 function help(){
- openDialog('About Formset','<p>Formset 1.2.2 runs offline. Use Customize workout in My plan to swap exercises from the 548-move library. Calisthenics has its own skill drills in levels 6–10. Open any exercise to play, pause or step through its GIF. Read the directions for details such as grip and equipment setup. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>In Food, tap Auto budget to build an editable day of meals from budget ingredients. Prices and availability vary locally. My plan includes calisthenics levels, a meal builder and a body fat estimate that uses a separate method for teens. Adults can opt into daily calorie estimates. Set up daily estimates separately on each device. Use a tape measure for body fat. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
+ openDialog('About Formset','<p>Formset 1.3.0 runs offline. Choose one of 12 goals and train for up to 60 minutes. Try New week for a fresh exercise mix. Progress tracks practice points earned from completed sets. Use Customize workout in My plan to swap exercises from the 584-move library. Calisthenics has its own skill drills in levels 6–10. Open any exercise to play, pause or step through its GIF. Read the directions for details such as grip and equipment setup. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>In Food, tap Auto budget to build an editable day of meals from budget ingredients. Prices and availability vary locally. My plan includes calisthenics levels, a meal builder and a body fat estimate that uses a separate method for teens. Adults can opt into daily calorie estimates. Set up daily estimates separately on each device. Use a tape measure for body fat. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
 }
 function player(){
  return '<div class="media"><img data-art width="384" height="304" alt=""><div class="mediaBar"><button data-play>Pause</button><button data-step>Next frame</button><a data-save download '+(/Android/i.test(navigator.userAgent)?'hidden':'')+'>'+icon('download')+'GIF</a><small data-status></small></div></div>'
@@ -246,7 +256,7 @@ function completeSet(skip,automatic=false){
  trackSet(w,m,skip)
  playing=false
  if(!skip&&m.each&&!w.side){w.side=1;w.remaining=m.seconds;save();render();return}
- if(!skip)w.done++
+ if(!skip){w.done++;trainingXP.record(w,m)}
  else w.skips+=m.sets-w.set+1
  if(!skip&&m.rest&&!(w.set===m.sets&&w.index===w.session.moves.length-1)){
    w.resting=true;w.remaining=m.rest;save();render();toggleTimer();return
@@ -270,6 +280,7 @@ function advance(skip=false){
     result.calisLevel=w.session.calisLevel
     if(w.done>0&&!w.skips&&w.done===w.session.moves.reduce((n,item)=>n+item.sets,0))completeCalis(w.session)
   }
+  if(w.done&&w.xp)result.xp=w.xp
   if(w.done)state.history.unshift(result)
   if(w.done&&w.planIndex!=null&&program.length){day=(w.planIndex+1)%program.length;state.day=day}
   state.active=null;save();go('finish');return
@@ -294,7 +305,7 @@ function workout(){
 function finish(){
  const log=result.sets>0,burn=result.burn
  const energy=burn?'<div class="energy"><span class="over">'+icon('flame')+'Estimated active calories</span><strong>~'+burn.kcal+' kcal</strong><p>About '+burn.low+'–'+burn.high+' kcal at different effort levels. Your actual burn can fall outside that range.</p><small>Based on body weight, exercise type and active time. Rest is excluded.</small></div>':''
- root.innerHTML='<main class="finish">'+icon(log?'trophy':'activity')+'<h1>'+(log?'Workout logged':'Workout ended')+'<span>.</span></h1><p>'+esc(result.title)+' · '+clock(result.time)+(result.estimated?' estimated active time':' active time')+'</p><p>'+result.sets+' sets finished · '+result.skips+' skipped</p>'+energy+
+ root.innerHTML='<main class="finish">'+icon(log?'trophy':'activity')+'<h1>'+(log?'Workout logged':'Workout ended')+'<span>.</span></h1><p>'+esc(result.title)+' · '+clock(result.time)+(result.estimated?' estimated active time':' active time')+'</p><p>'+result.sets+' sets finished · '+result.skips+' skipped</p>'+energy+trainingXP.summary(result,state.history)+
  (result.estimated?'<p class="hint">For sets you finished without the timer, we used the planned duration or three seconds per rep. Start the timer to record your actual time.</p>':'')+
  (result.calisLevel?cta('nav:calis','Back to calisthenics'):cta(state.profile?'nav:plan':'routines',state.profile?'Back to my plan':'Browse routines'))+'</main>'
 }
@@ -325,7 +336,7 @@ root.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return
  const [a,v,k]=b.dataset.a.split(':')
  switch(a){
- case 'select':readFields();draft[v]=['days','minutes'].includes(v)?+k:k;render(true);break
+ case 'select':readFields();draft[v]=['days','minutes'].includes(v)?+k:k;render(true);$('[data-a="select:'+v+':'+k+'"]')?.focus({preventScroll:true});break
  case 'unit':readFields();units=v;render(true);break
  case 'prevStep':step=0;render();break
  case 'browse':readFields();libraryMode='moves';resetFilters();go('library');break
@@ -356,6 +367,8 @@ root.addEventListener('click',e=>{
  case 'bodyFat':openBodyFat();break
  case 'dailyCalories':go('food');break
  case 'autoBudget':openAutoBudget();break
+ case 'remix':previewWeek();break
+ case 'useWeek':useWeek();break
  case 'customize':customizeWorkout();break
  case 'setupCalories':editFood(true);break
  case 'foodEdit':editFood();break

@@ -10,7 +10,7 @@ const { newSessions, routines, findSession, catalog, eqLabel, goalLabel, levelLa
   Function('const window={};\n' + source +
     '\nreturn { ...window, routines, catalog, eqLabel, goalLabel, levelLabel, timers, bySide, estimate }')()
 const exercises = new Map(catalog.map(d => [d.id, d]))
-const types = Object.keys(eqLabel), skills = Object.keys(levelLabel), goals = Object.keys(goalLabel)
+const types = Object.keys(eqLabel), skills = Object.keys(levelLabel), goals = [...new Set(newSessions.map(s=>s.goal))]
 const supports = new Set('wallPush inclinePush chairSquat wallSit sideLegRaise hamCurl calfRaise calfStretch'.split(' '))
 const unsuitableForBeginners = new Set('highKnees jumpingJack fastFeet mountainClimber pikePush closePush bbDeadlift bbFrontSquat'.split(' '))
 const phases = ['Warm-up', 'Workout', 'Cool-down']

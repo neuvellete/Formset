@@ -138,7 +138,7 @@ async function test(browser,base){
  assert.deepEqual(await plan(),edited)
  await p.setViewportSize({width:390,height:844})
  await action('nav:library')
- assert.equal(await p.textContent('#count'),'548 exercises')
+ assert.equal(await p.textContent('#count'),'584 exercises')
  await p.selectOption('#format','steps')
  await tap('.exercise button');await gif()
  await action('nav:calis')

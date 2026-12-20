@@ -1,0 +1,22 @@
+.impactChoice{display:flex;align-items:center;gap:12px;margin-top:16px;border:1px solid var(--line);border-radius:15px;padding:12px 14px;cursor:pointer;background:var(--panel);font-weight:750}
+.impactChoice input{accent-color:var(--green);width:20px;height:20px;flex-shrink:0;margin:0}
+.impactChoice small{display:block;font-weight:550}
+.weekBar,.weekBar span,.weekPreview summary{display:flex;align-items:center;gap:8px}
+.weekBar,.weekPreview summary{justify-content:space-between;flex-wrap:wrap}
+.weekBar{margin:18px 0 6px}
+.weekBar span{font-size:14px;font-weight:700;color:#dce1d8}
+.weekBar span svg{color:var(--green);width:18px}
+.weekBar button{min-height:44px}
+.weekBar+.days{margin-top:6px}
+.weekPreview{margin:18px 0}
+.weekPreview details{border-bottom:1px solid var(--line)}
+.weekPreview summary{cursor:pointer;list-style:none;padding:14px 0;font-size:15px;flex-wrap:nowrap}
+.weekPreview summary::-webkit-details-marker{display:none}
+.weekPreview summary b{flex:1}
+.weekPreview summary span{color:var(--sub);font-size:13px}
+.weekPreview summary:after{content:'+';color:var(--green);font-size:20px}
+.weekPreview details[open] summary:after{content:'−'}
+.weekPreview details p{font-size:14px;margin:0 0 14px}
+.weekIntro{font-size:15px}
+.planEquipment{font-size:15px;color:var(--sub);background:var(--panel);padding:13px 16px;border:1px solid var(--line);border-radius:12px}
+@media(max-width:415px){.weekBar span,.weekBar button{font-size:13px;gap:5px}.weekBar{gap:4px}.weekBar span svg{display:none}.weekBar{margin-top:10px}}

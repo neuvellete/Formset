@@ -71,8 +71,8 @@ const files=JSON.parse(execFileSync('python3',['-c',
     await page.setViewportSize({width:360,height:730});
     await page.locator('[data-a="browse"]').tap();
     const count=await page.evaluate(()=>catalog.length);
-    assert.equal(await page.evaluate(()=>illustratedCount),548);
-    assert.equal(await page.evaluate(()=>routines.length),624);
+    assert.equal(await page.evaluate(()=>illustratedCount),584);
+    assert.equal(await page.evaluate(()=>routines.length),636);
     assert.ok(count>500, 'Expanded exercise collection missing');
     await page.locator('[data-a="guide:wallSit"]').tap();
     const art=page.locator('img[data-art]').first();

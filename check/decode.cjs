@@ -6,10 +6,13 @@ const api=Function(fs.readFileSync('../app/motion.js','utf8')+';return formsetDe
  const app={};
  Function('window',fs.readFileSync('../app/reference.js','utf8'))(app);
  Function('window',fs.readFileSync('../app/calis-drills.js','utf8'))(app);
- assert.equal(api.catalogue.length+app.extraExercises.length,548);
+ for(const group of ['mobility','bodyweight','cardio'])Function('window',fs.readFileSync('../app/'+group+'.js','utf8'))(app);
+ const additions=[...app.mobilityMoves,...app.bodyweightMoves,...app.cardioMoves]
+ assert.equal(additions.length,36);
+ assert.equal(api.catalogue.length+app.extraExercises.length+additions.length,584);
  assert.equal(app.calisDrills.length,16);
- const all=[...api.catalogue,...app.extraExercises,...app.calisDrills];
- assert.equal(new Set(all.map(d=>d.id)).size,564);
+ const all=[...api.catalogue,...app.extraExercises,...app.calisDrills,...additions];
+ assert.equal(new Set(all.map(d=>d.id)).size,600);
  for(const d of all)api.details[d.id]=d;
  for(const {id:ex,family} of all){
   const expected=api.frames(ex);const name=Buffer.from(api.encode(expected));assert.ok(expected.some(f=>!Buffer.from(f).equals(Buffer.from(expected[0]))),ex+' is static');

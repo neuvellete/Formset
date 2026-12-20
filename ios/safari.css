@@ -1,4 +1,4 @@
-/* Formset 1.2.2 · Shared screens in Safari and on the Home Screen. */
+/* Formset 1.3.0 · Shared screens in Safari and on the Home Screen. */
 :root {
   --fs-top: env(safe-area-inset-top, 0px);
   --fs-right: env(safe-area-inset-right, 0px);

@@ -1,6 +1,6 @@
 # Exercise library
 
-All 548 regular exercises include a looping GIF and written cues. The 100 quick guides also appear in multi-exercise routines. The 448 detailed guides include a starting position, movement steps, a form cue, muscles, level and equipment. You can practise an individual movement from its guide or [customize a regular workout](swap.md). A separate set of 16 drills appears only in [Calisthenics](calis.md).
+All 584 regular exercises include a looping GIF and written cues. The 100 quick guides also appear in multi-exercise routines. The 484 detailed guides include a starting position, movement steps, a form cue, muscles, level and equipment. You can practise an individual movement from its guide or [customize a regular workout](swap.md). A separate set of 16 drills appears only in [Calisthenics](calis.md).
 
 GIFs are drawn locally from pose data when you open a guide or practise a movement. Use Pause and Next frame to inspect the motion. With reduced motion enabled, use Play to begin. Library thumbnails are still images to keep browsing responsive. The stylized illustrations simplify equipment, grip and depth. Read the technique cues before training.
 
@@ -10,7 +10,9 @@ The equipment filter groups related items. Gym machines include cables. Barbell 
 
 Exercise identifiers, some names and muscle tags come from [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), a public domain JSON collection adapted from [wrkout](https://github.com/wrkout/exercises.json). See the [Unlicense](../src/free-exercise-license.txt). Formset includes no photos from those databases. The written instructions, training levels, timing and equipment checks are maintained separately in this project. Related movements share technique cues. Variations can change grip, body position, load type or equipment.
 
-Activity intensities for these written guides are rough group estimates in METs. Mobility uses 2.3. Conditioning uses 4, 5.5 or 7 for the three levels. Other exercises use 3, 3.5 or 5. These are broad proxies. Individual activities and effort can differ substantially. See [energy calculations](energy.md).
+The 36 additional home guides include 12 resistance movements, 12 cardio movements and 12 mobility or balance drills. Their intensity estimates are stored with their cues in `app/bodyweight.js`, `app/cardio.js` and `app/mobility.js`.
+
+Activity intensities for the 448 reference guides are rough group estimates in METs. Mobility uses 2.3. Conditioning uses 4, 5.5 or 7 for the three levels. Other exercises use 3, 3.5 or 5. These are broad proxies. Individual activities and effort can differ substantially. See [energy calculations](energy.md).
 
 ## Rebuilding
 

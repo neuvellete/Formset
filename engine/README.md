@@ -13,7 +13,13 @@ node test.cjs
 
 The first build downloads the Zig 0.14.1 toolchain into `tools/` using pip. To use a local copy, set the `ZIG` environment variable to the executable's absolute path. Zig compiles `policy.c` and `dose.cpp` into `build/core.wasm`. Node embeds the module in `program.in.js` and saves the result as `../app/program.js`. Keep the JavaScript fallback in sync when editing either native file. The tests compare complete programs across both paths using the exercise catalogue in `../app/motion.js`.
 
-## Integration
+## Current weekly planner
+
+[planner.js](../app/planner.js) calls `window.trainingPolicy` to set the experience tier, impact and exercise doses. The app calls `weeklyPlan(profile)` with a saved plan seed, a week number and training settings. It supports all seven equipment types, [12 goals](../docs/goals.md), low-impact sessions and durations up to 60 minutes. See [routine design](../docs/sessions.md) and run `node check/planner.cjs` from the repository root to verify the current planner.
+
+## Prior schedules
+
+The app keeps the original scheduling functions for users who have customized or paused an earlier plan. `classicWeek` in [explore.js](../app/explore.js) uses `findSession` for bands, kettlebells, barbells and full-gym plans. The three other equipment types use this interface.
 
 Call `window.makeProgram` with a profile containing age in years, weight in kilograms, height in centimeters, equipment, goal, experience, days per week and minutes per session.
 
@@ -36,8 +42,3 @@ const sessions = window.makeProgram({
 Each session has a title and an ordered list called `moves`. Each movement has a catalogue ID, phase, number of sets, reps or timed seconds per set, an `each` flag for performing both sides, and rest seconds after each set. The schedule estimates three seconds per rep and excludes setup time. The engine never selects a lifting weight.
 
 The planner uses conservative volume for beginners, teenagers and adults aged 65 and older. It also favors lower-impact movements when body weight is higher relative to height. These are broad defaults. A trainer can help adjust a session for individual needs. Space demanding workouts apart and allow adequate recovery.
-
-
-## Additional equipment
-
-The UI calls `weeklyPlan(profile)` in [explore.js](../app/explore.js). It routes the classic three types above to the compiled engine. For bands, kettlebells, a barbell or a full gym, the UI uses [findSession](../app/sessions.js) for each scheduled day. These templates are described in [Routine design](../docs/sessions.md). The optional gender choice rotates comparable workout variants. This is a preference for variety, with no assumption about strength or physiology. The app asks independently for any nutrition reference.

@@ -1,0 +1,63 @@
+/* The same accent marks an attribute in Progress and the workout summary. */
+.xp-strength{--xp:#c3ff54}
+.xp-endurance{--xp:#ff998c}
+.xp-core{--xp:#9ac5ff}
+.xp-mobility{--xp:#78e6cd}
+.xp-balance{--xp:#d2aeff}
+.xp-power{--xp:#ffd475}
+.xpPanel,.xpEarned{border:1px solid #363b34;background:linear-gradient(122deg,#1e231b,#191b19 48%);border-radius:21px;padding:clamp(16px,2.2vw,28px);text-align:left;font-variant-numeric:tabular-nums}
+.xpPanel{margin:0 0 28px}
+.xpHeading,.xpLine,.xpPanel summary,.xpGain{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xpHeading{flex-wrap:wrap}
+.xpHeading b{display:inline-flex;align-items:center;gap:6px;color:var(--green);white-space:nowrap;font-weight:800}
+.xpHeading b svg{width:17px;height:17px}
+.xpPanel p,.xpPanel ul{font-size:14px;color:#bec4ba;line-height:1.55;margin:7px 0 0}
+.xpGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3.5vw,50px);row-gap:21px;margin:22px 0}
+.xpRow{display:flex;align-items:center;gap:12px}
+.xpIcon{display:grid;place-items:center;width:43px;height:43px;flex:none;border-radius:13px;color:var(--xp);background:#2c302b;background:color-mix(in srgb,var(--xp) 11%,transparent)}
+.xpIcon svg{width:22px;height:22px}
+.xpInfo{flex:1;min-width:0}
+.xpLine h3{font-size:16px}
+.xpLine b{font-size:14px;color:var(--xp)}
+.xpLine small{white-space:nowrap;color:#c4c9c1;font-size:12px}
+.xpLine progress{appearance:none;-webkit-appearance:none;display:block;flex:1;min-width:0;width:0;height:7px;overflow:hidden;background:#3c403b;border:0;border-radius:6px;accent-color:var(--xp)}
+.xpLine progress::-webkit-progress-bar{background:#3c403b}
+.xpLine progress::-webkit-progress-value{background:var(--xp);border-radius:6px}
+.xpLine progress::-moz-progress-bar{background:var(--xp);border-radius:6px}
+.xpPanel details{border-top:1px solid #393e37;padding-top:8px;margin-bottom:-8px}
+.xpPanel summary{list-style:none;min-height:44px;cursor:pointer;font-size:14px;font-weight:750;color:var(--green)}
+.xpPanel summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.xpPanel summary::-webkit-details-marker{display:none}
+.xpPanel summary svg{width:18px;height:18px}
+.xpPanel details[open] summary svg{transform:rotate(180deg)}
+.xpPanel details[open]{padding-bottom:10px}
+.xpPanel ul{columns:2;column-gap:26px;padding:0;list-style:none}
+.xpPanel li{break-inside:avoid;margin:0 0 6px}
+.xpPanel li b{color:var(--fg)}
+.xpEarned{max-width:475px;margin:18px auto;padding:18px 22px}
+.xpEarned h2{font-size:19px}
+.xpEarned .xpHeading{margin-bottom:11px}
+.xpGain{justify-content:flex-start;gap:8px;min-height:36px;flex-wrap:wrap;padding-block:4px;font-size:14px}
+.xpGain+.xpGain{border-top:1px solid #ffffff10}
+.xpEarned .xpGain svg,.xpGain strong,.xpUp{color:var(--xp)}
+.xpGain svg{width:17px;height:17px}
+.xpGain strong{margin-left:auto}
+.xpUp{font-size:13px;font-weight:800}
+@media(max-width:960px){
+ .xpGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .xpGrid{grid-template-columns:1fr;gap:14px;margin:16px 0 18px}
+ .xpPanel ul{columns:1}
+ .xpPanel h2{font-size:19px}
+ .xpPanel{margin:-10px 0 22px}
+ .xpIcon{width:40px;height:40px}
+ .xpEarned{padding:16px}
+}
+@media(max-width:370px){
+ .xpPanel,.xpEarned{padding:14px}
+ .xpHeading b{font-size:14px}
+ .xpGain{gap:5px}
+ .xpGain strong{font-size:13px}
+ .xpUp{font-size:12px}
+}

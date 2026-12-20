@@ -98,7 +98,8 @@
       [['oats',60],['banana',100],['peanutButter',20],vegan?['dates',30]:['milk',200]],
       [['upma',240],['peanuts',25],eggs?['egg',50]:vegan?['soybeans',80]:['curd',140],['papaya',150]],
       [['roti',80],['chickpeas',90],['tomato',100],['mango',150]],
-      [['wheatBread',90],eggs?['omelette',130]:['peanutButter',30],['banana',100],vegan?['raisins',20]:['milkLow',150]]
+      [['wheatBread',90],eggs?['omelette',130]:['peanutButter',30],['banana',100],vegan?['raisins',20]:['milkLow',150]],
+      [['porridge',220],['peanuts',25],['guava',120],eggs?['egg',50]:vegan?['dates',25]:['curd',120]]
     ]
     for (const [id,grams] of pick(first,n)) add('breakfast',id,grams)
     if (large) {

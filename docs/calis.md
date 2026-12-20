@@ -15,7 +15,7 @@ Open **Calisthenics** from **My plan** or **Library**. Choose a numbered level a
 | 9 · Wall control | L-shaped holds and partial wall walks | Clear wall, non-slip floor and spotter | — |
 | 10 · Wall handstand | Short wall-supported holds with a controlled walk down | Clear wall, non-slip floor and spotter | — |
 
-Levels 6–10 introduce 16 dedicated drills with GIFs and form tips. Only Calisthenics uses these drills. The regular library and [workout picker](swap.md) have 548 exercises.
+Levels 6–10 introduce 16 dedicated drills with GIFs and form tips. Only Calisthenics uses these drills. The regular library and [workout picker](swap.md) have 584 exercises.
 
 For inverted drills, practise your exit first with a qualified spotter. Never kick up or put weight on your head. At levels 8–10, choose **Use floor alternatives** when you lack a stable support or spotter, or want to keep practising basic skills. Completing this option adds to your floor count and leaves your full-level completion count unchanged.
 

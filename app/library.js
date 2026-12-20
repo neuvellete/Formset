@@ -1,7 +1,9 @@
 const demo=formsetDemos()
 const moves=demo.details, catalog=demo.catalogue
 const eqLabel={home:'Bodyweight',db:'Dumbbells',gym:'Gym machines',bands:'Bands',kb:'Kettlebells',barbell:'Barbell',full:'Full gym'}
-const goalLabel={lean:'Get lean',muscle:'Build muscle',strength:'Get stronger',endurance:'Endurance'}
+const goalLabel={lean:'Get lean',muscle:'Build muscle',strength:'Get stronger',endurance:'Endurance',
+ maintain:'Maintain weight',gain:'Gain weight',recomp:'Body recomposition',mobility:'Flexibility & mobility',
+ athletic:'Athletic performance',abs:'Six-pack abs',fitness:'General fitness',calisthenics:'Calisthenics'}
 const levelLabel={start:'Beginner', regular:'Intermediate', advanced:'Advanced'}
 const extraSupport={chairSquat:'Chair',inclinePush:'Fixed counter',wallPush:'Wall',calfStretch:'Wall',hamCurl:'Wall',wallSit:'Wall',dbOverheadExtension:'Dumbbell + chair'}
 const bySide=new Set('kbRow kbSplit kbCarry bandSideStep forwardLunge sideLegRaise hamCurl donkeyKick heelTap dbOverheadExtension reverseLunge splitSquat dbLunge dbSplit singleHinge singleBridge lateralLunge birdDog deadBug sidePlank pallof calfStretch sideBend'.split(' '))

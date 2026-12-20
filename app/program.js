@@ -204,5 +204,7 @@
       return session(p,variant,i,level,guard);
     });
   }
+  // The adaptive planner reuses the same compiled policy for all equipment types.
+  window.trainingPolicy = policy;
   window.makeProgram = makeProgram;
 })();

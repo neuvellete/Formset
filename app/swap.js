@@ -47,7 +47,10 @@ function customizeWorkout(){
  const levels=['start','regular','advanced']
  const skill=p.age<18||p.age>=65?'start':p.skill
  const level=d=>d.level||(quickAdvanced.has(d.id)?'advanced':quickRegular.has(d.id)?'regular':'start')
- const fits=d=>(d.equipment==='home'||d.equipment===p.type||p.type==='full'&&d.equipment!=='other')&&
+ const impact=/jump|\bhops?\b|skipping|plyo|burpee|bounding|sprint|tuck jump|running/i
+ const quickImpact=new Set('highKnees fastFeet cv_buttKick cv_line cv_pogo cv_seal cv_ski'.split(' '))
+ const excludesImpact=d=>current.lowImpact&&(quickImpact.has(d.id)||impact.test(d.title))
+ const fits=d=>!excludesImpact(d)&&(d.equipment==='home'||d.equipment===p.type||p.type==='full'&&d.equipment!=='other')&&
     levels.indexOf(level(d))<=levels.indexOf(skill)
  const tags=d=>esc(d.gear)+' · '+levelLabel[level(d)]
  const active=state.active?.planIndex===day?'<p class="swapNotice">A workout is in progress. Changes apply next time you start this day.</p>':''
@@ -114,7 +117,7 @@ function customizeWorkout(){
   const details=d?'<h3>'+esc(d.title)+'</h3><p>'+tags(d)+'</p>'+
    '<img src="'+thumbnails[d.id]+'" alt=""><b>'+detail(candidate)+' · '+candidate.rest+'s rest</b>'+
    '<p>'+esc(d.steps?d.steps[0]:d.tip)+'</p>'+
-   (!fits(d)?'<p class="swapNotice">Outside your equipment or experience settings. Check that you have the gear and training for this exercise.</p>':'')+
+   (excludesImpact(d)?'<p class="swapNotice">This exercise may include impact. Choose a different movement to keep the session low impact.</p>':!fits(d)?'<p class="swapNotice">Outside your equipment or experience settings. Check that you have the gear and training for this exercise.</p>':'')+
    '<p>Review the guide before starting. Ask a trainer about unfamiliar movements.'+(p.age<18?' Train with adult supervision.':'')+'</p>':
    '<h3>Reset day '+(day+1)+'?</h3><p>This restores the original exercises and sets for this day.</p>'
   review.innerHTML='<button class="link" id="swapBack">'+icon('arrow-left')+'Back</button>'+

@@ -39,10 +39,15 @@ async function run(b,width){
  if(width===320)assert.match(await p.innerText('#swapPreview'),/adult supervision/)
  await snap('warning');await hit('#swapBack')
  await p.fill('#swapSearch','')
- assert.equal(await p.innerText('#swapCount'),'548 results')
+ assert.equal(await p.innerText('#swapCount'),'584 results')
  await hit('#swapFit')
- await p.fill('#swapSearch','90/90')
- await hit('[data-swap=ref_90_90_Hamstring]')
+ // The new planner can already include the 90/90 stretch in its cool-down.
+ const replacement=await p.evaluate(()=>catalog.find(d=>
+  d.equipment==='home'&&d.level==='start'&&d.timed&&d.each&&!program[0].moves.some(m=>m.id===d.id)))
+ assert.ok(replacement)
+ const swapSelector='[data-swap="'+replacement.id+'"]'
+ await p.fill('#swapSearch',replacement.title)
+ await hit(swapSelector)
  await snap('preview')
  assert.match(await p.innerText('#swapPreview'),/1 × 15 sec \/ side/)
  await hit('#swapConfirm')
@@ -53,13 +58,13 @@ async function run(b,width){
  assert.deepEqual(changed.slice(1),original.slice(1))
  assert.ok(changed[0].customized)
  const m=changed[0].moves[slot]
- assert.deepEqual([m.id,m.sets,m.seconds,m.reps,m.each],['ref_90_90_Hamstring',1,15,0,true])
+ assert.deepEqual([m.id,m.sets,m.seconds,m.reps,m.each],[replacement.id,1,15,0,true])
  assert.equal(changed[0].minutes,await p.evaluate(()=>estimate(program[0])))
- await click('customize');await p.fill('#swapSearch','90/90')
- assert.ok(await p.isDisabled('[data-swap=ref_90_90_Hamstring]'))
+ await click('customize');await p.fill('#swapSearch',replacement.title)
+ assert.ok(await p.isDisabled(swapSelector))
  await hit('#swapReset');await hit('#swapConfirm')
  assert.deepEqual(await p.evaluate(()=>program),original)
- const integrity=await p.evaluate(index=>{
+ const integrity=await p.evaluate(([index,swapId])=>{
   const profile=state.profile,week=weeklyPlan(profile),base=week[0].moves[index]
   const set=(id,at=index)=>{state.swaps={key:swapKey(week,profile),days:{0:{[at]:id}}}}
   // Every regular library movement gets the correct timer and side behavior.
@@ -71,13 +76,13 @@ async function run(b,width){
   const drill=calisSession(10,false).moves.find(m=>!catalog.some(d=>d.id===m.id))
   set(drill.id)
   const excluded=applySwaps(week,profile)[0]===week[0]
-  set('ref_90_90_Hamstring',0)
+  set(swapId,0)
   const warmup=applySwaps(week,profile)[0]===week[0]
-  set('ref_90_90_Hamstring')
+  set(swapId)
   const kept=applySwaps(week,{...profile,diet:'vegetarian'})[0].customized
   const cleared=applySwaps(week,{...profile,type:'gym'})[0]===week[0]&&!state.swaps
   return {bad,excluded,warmup,kept,cleared}
- },slot)
+ },[slot,replacement.id])
  assert.deepEqual(integrity,{bad:[],excluded:true,warmup:true,kept:true,cleared:true})
  assert.deepEqual(errors,[])
  await p.close()

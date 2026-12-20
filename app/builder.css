@@ -124,3 +124,73 @@
  .mbItem{gap:5px}
  .mbItem [data-swap-food]{flex-direction:column;gap:2px;min-width:41px}
 }
+/* Shared weekly controls in the coach and editor. */
+.mwWeek{margin-top:16px;display:flex;align-items:flex-end;gap:22px}
+.mwStrip{width:min(100%,485px)}
+.mwHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.mwHead b{font-size:15px}
+.mwHead small{font-weight:650}
+.mwDays,.mwTools,.mwRange{display:grid;gap:6px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mwTools,.mwRange{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mwTools{flex:0 0 306px;gap:9px}
+.mwWeek button,.mwRange button{
+ min-width:0;min-height:46px;background:var(--panel);border:1px solid #373b35;
+ color:#dde1db;border-radius:12px;font-size:14px;line-height:1.15;padding:7px 2px;gap:6px
+}
+.mwWeek button:hover,.mwRange button:hover{border-color:#879b6f}
+.mwWeek button[aria-pressed=true],.mwRange button[aria-pressed=true]{
+ color:var(--green);border-color:#aedd58;background:#28331e
+}
+.mwDays button{flex-direction:column;gap:6px}
+.mwDays i{height:5px;width:5px;background:#52574f;border-radius:50%}
+.mwDays .mwFilled{background:var(--green)}
+.mwDays .mwHidden{background:#efbd75}
+.mwTools svg{width:17px;color:var(--green)}
+.mwDialog{overflow-wrap:anywhere;min-width:0;margin-top:13px}
+.mwDialog p{margin:9px 0;font-size:14px;line-height:1.45}
+.mwDialog .hint{font-size:13px}
+.mwDialog .link{color:var(--green);min-height:41px}
+.mwDialog .action{margin-top:10px}
+.mwActions{display:flex;gap:8px;flex-wrap:wrap}
+.mwActions .action{flex:1 0 auto;margin-top:5px}
+.mwRange button{background:#111310}
+.mwChoice,.mwProgress{display:flex;align-items:center;gap:10px;min-height:45px}
+.mwChoice{cursor:pointer;font-weight:700}
+.mwDialog input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--green);margin:0;cursor:pointer}
+#mwDecision{color:#d4eeba;background:#242f1c;border-radius:11px;padding:10px 12px;margin-bottom:13px}
+#mwDecision.mwWarning{color:#ffdda1;background:#35291a}
+#mwMenu details,#mwList label{border-top:1px solid #353933}
+#mwMenu details:last-child{border-bottom:1px solid #353933}
+#mwMenu summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:47px;padding:7px 0;list-style:none;font-size:14px;font-weight:750}
+#mwMenu summary::-webkit-details-marker{display:none}
+#mwMenu summary span,#mwMenu summary svg{flex:none}
+#mwMenu summary svg{width:16px;color:var(--green)}
+#mwMenu details[open] summary svg{transform:rotate(180deg)}
+#mwMenu summary small{margin-left:auto;text-align:right;font-weight:600;line-height:1.35}
+#mwMenu details p{margin:0 0 11px}
+#mwMenu details p b{display:block;color:#edf3e9}
+#mwList label{cursor:pointer;display:flex;align-items:center;gap:11px;min-height:53px;padding-block:10px;font-size:14px}
+#mwList label b{margin-left:auto;color:var(--green);white-space:nowrap}
+#mwList input:checked+span{text-decoration:line-through;color:var(--sub)}
+.mbQuick{grid-template-columns:41px repeat(3,minmax(0,1fr)) 41px}
+.mbQuick button[disabled]{opacity:.4}
+.mbQuick button[data-step-grams]{color:var(--green)}
+@media(max-width:825px){
+ .mwWeek{display:grid;gap:10px;margin-top:12px}
+ .mwStrip{width:auto}
+ .mwTools button{min-height:43px}
+}
+@media(max-width:490px){
+ .mwDays,.mbQuick{gap:4px}
+ .mwWeek button,.mwRange button{font-size:13px}
+ .mwDays button{border-radius:10px;padding-inline:0}
+ .mbQuick button{font-size:12px;line-height:1.25;padding-inline:1px}
+ .mbQuick{grid-template-columns:37px repeat(3,minmax(0,1fr)) 37px}
+}
+@media(max-width:365px){
+ .mwDays button{font-size:12px}
+ .mwTools svg{width:15px}
+ .mwTools button{gap:4px;font-size:12px}
+ .mwTools{gap:6px}
+ .mwDialog .action{padding-inline:7px}
+}

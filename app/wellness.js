@@ -90,7 +90,7 @@ function mealsView(t,diet){
  const {meals,foods,plan,active,number,energy,labels,totals}=mealData()
  if(!plan.length)return '<section class="meals">'+sampleMeals(t,diet)+'</section>'
  const hidden=plan.length-active.length
- return '<section class="meals savedMeals"><div class="between"><h2>Your meals</h2>'+mark('check','Saved')+'</div>'+
+ return '<section class="meals savedMeals"><div class="between"><h2>'+mealWeek.dayName()+' meals</h2>'+mark('check','Saved')+'</div>'+
  '<small>Open Edit meals to change portions or swap foods.</small>'+
  (hidden?'<p class="hint">Foods outside your current preference are hidden and excluded from totals.</p>':'')+
  Object.entries(meals).map(([slot,title],i)=>{
@@ -129,10 +129,10 @@ function food(){
  const diet=p.diet,t=nutritionTargets(p)
  shell('<div class="between foodHead"><h1>Food coach<span>.</span></h1><button class="link" type="button" data-a="foodEdit" aria-label="Edit food preferences">'+icon('sliders-horizontal')+'Edit</button></div>'+
  '<p class="under">'+diets[diet]+' meals · '+(t.enabled?'Daily estimates':p.age>=18?'General guidance':'Meal ideas')+'</p>'+
- '<div class="foodShortcuts"><button data-a="autoBudget">'+icon('sparkles')+'Auto budget</button>'+
+ mealWeek.controls()+'<div class="foodShortcuts"><button data-a="autoBudget">'+icon('sparkles')+'Auto budget</button>'+
  '<button data-a="nav:builder">'+icon('cooking-pot')+(state.mealPlan?.length?'Edit meals':'Meal builder')+'</button>'+
  '<button data-a="bodyFat">'+icon('ruler')+'Body fat</button></div>'+
- '<p class="hint autoHint">'+(state.mealPlan?.length?'Your meals are saved. Auto budget previews another day.':'Auto budget fills four meals with lower-cost foods. Swap foods or edit portions anytime.')+'</p>'+
+ '<p class="hint autoHint">'+(state.mealPlan?.length?'Auto budget previews a new menu for '+mealWeek.dayName()+'.':'Auto budget fills '+mealWeek.dayName()+' with four lower-cost meals.')+'</p>'+
  '<div class="foodGrid"><div>'+targetsView(t)+
  '</div>'+mealsView(t,diet)+
  '<section class="coach"><div class="between"><h2>'+icon('sparkles')+'Ask the coach</h2><button class="link" data-a="chatClear" id="clearChat" '+(!conversation.length?'hidden':'')+'>Clear</button></div>'+
@@ -141,6 +141,7 @@ function food(){
  '<div id="chatLog" role="log" aria-live="polite">'+chatHTML()+'</div>'+
  '<form id="askForm"><input name="question" aria-label="Ask a food question" placeholder="What should I eat before training?" maxlength="300" required autocomplete="off"><button type="submit" aria-label="Send question">'+icon('send')+'</button></form></section>'+
  '</div>')
+ mealWeek.bind()
  const sample=$('#viewSample')
  if(sample)sample.onclick=()=>{
    openDialog('Meal ideas','<p class="hint">Browsing samples leaves your saved meals unchanged.</p><div class="meals" id="coachExample"></div>')

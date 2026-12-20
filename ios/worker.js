@@ -1,4 +1,4 @@
-// build.cjs fills the cache key and the exact set of Formset 1.2.2 assets.
+// build.cjs fills the cache key and the exact set of Formset 1.3.0 assets.
 const scope = self.registration.scope
 const prefix = 'formset-offline:' + scope + ':'
 const version = prefix + '__BUILD_ID__'
@@ -11,7 +11,7 @@ async function install() {
     async function download() {
       while(queue.length) {
         const [url,expected] = queue.pop()
-        const response = await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error'})
+        const response = await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error'})
         if(!response.ok)throw Error('Missing app file')
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))
         if([...digest].map(n=>n.toString(16).padStart(2,'0')).join('')!==expected)

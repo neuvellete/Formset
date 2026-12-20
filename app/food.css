@@ -102,3 +102,9 @@
  .foodShortcuts button{font-size:11px}
  .savedMeals .total{padding-inline:12px}
 }
+.foodGrid .savedMeals h2{min-width:0}
+.foodGrid .savedMeals .over{flex:none}
+@media(max-width:825px){
+ .mwWeek+.foodShortcuts{margin-top:8px}
+ .foodGrid .savedMeals h2{font-size:20px}
+}
