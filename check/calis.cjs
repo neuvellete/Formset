@@ -62,7 +62,10 @@ async function run(browser,width){
    const move=n===6?'cal_press':'cal_handstand'
    assert.equal(await p.locator('.calisPreview').getAttribute('data-a'),'guide:'+move)
    assert.equal(await p.locator('#calisRows [data-a="guide:'+move+'"]').count(),1)
-   await hit('.calisPreview');await p.locator('dialog [data-art]').evaluate(img=>img.decode())
+   await hit('.calisPreview')
+   await p.locator('.studio canvas.athlete').first().waitFor()
+   await p.locator('[data-view="gif"]').first().click()
+   await p.locator('dialog [data-art]').evaluate(img=>img.decode())
    assert.equal(await p.locator('dialog [data-a^="fav:"]').count(),0)
    await hit('dialog [data-play]');await hit('dialog [data-step]');await click('close')
   }
@@ -74,7 +77,10 @@ async function run(browser,width){
   }
  }
  await level(1)
- await hit('.calisPreview');await p.locator('dialog [data-art]').evaluate(img=>img.decode());await click('close')
+ await hit('.calisPreview')
+ await p.locator('.studio canvas.athlete').first().waitFor()
+ await p.locator('[data-view="gif"]').first().click()
+ await p.locator('dialog [data-art]').evaluate(img=>img.decode());await click('close')
  await hit('[data-calis-start]');await click('skip');await finish()
  assert.equal(await p.evaluate(()=>!!state.calis?.done?.[1]),false)
  await click('nav:calis')

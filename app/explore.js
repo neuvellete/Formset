@@ -58,6 +58,6 @@ function showCards(){
  host.className=routine?'rgrid':'egrid'
  host.innerHTML=arr.slice(0,maxCards).map(d=>routine?
  '<button class="routineCard" data-a="routine:'+routines.indexOf(d)+'">'+pic(d.photo)+'<div><small>'+eqLabel[d.type]+' · '+levelLabel[d.skill]+'</small><b>'+esc(d.title)+'</b>'+meta("clock-3","~"+d.minutes+" min · "+d.focus)+'</div></button>':
- '<article class="exercise"><button data-a="guide:'+d.id+'"><img loading="lazy" src="'+thumbnails[d.id]+'" alt=""><div><b>'+esc(d.title)+'</b><small>'+esc(d.gear)+(d.steps?' · '+levelLabel[d.level]:'')+' · GIF'+'</small></div></button>'+favorite(d.id)+'</article>').join('')||'<div class="empty">No matches. '+(savedOnly?'Tap a heart to save an exercise.':'Try another search.')+'<br><button class="link" data-a="resetFilter">Clear filters</button></div>'
+ '<article class="exercise"><button data-a="guide:'+d.id+'"><img loading="lazy" src="'+thumbnails[d.id]+'" alt=""><div><b>'+esc(d.title)+'</b><small>'+esc(d.gear)+(d.steps?' · '+levelLabel[d.level]:'')+' · 3D + GIF'+'</small></div></button>'+favorite(d.id)+'</article>').join('')||'<div class="empty">No matches. '+(savedOnly?'Tap a heart to save an exercise.':'Try another search.')+'<br><button class="link" data-a="resetFilter">Clear filters</button></div>'
  $('#pager').innerHTML=maxCards<arr.length?cta('more','Show '+Math.min(60,arr.length-maxCards)+' more','chevron-down','subtle'):''
 }

@@ -1,10 +1,22 @@
-# Formset 1.3.0
+# Formset 1.4.0
 
 ![Formset training guide](release/graphics/feature-graphic.png)
 
 A local workout planner with 584 regular exercises, 16 dedicated Calisthenics drills, 636 standalone routines and weekly plans for two to five training days. The iPhone and iPad Home Screen web app, Android WebView and Windows desktop app share the same HTML, CSS, JavaScript and WebAssembly code. The workout engine includes C and C++ source and a JavaScript fallback.
 
 [Install on iPhone or iPad](https://formset-download.inspiringmarmot8.chatgpt.site/ios/) · [Privacy policy](PRIVACY.md) · [Android build](android/README.md) · [Windows build](windows/BUILD.md) · [Training engine](engine/README.md)
+
+## New in 1.4.0
+
+Open **Library → Exercises**, choose a movement and drag its 3D model to see the technique from another angle. The same controls are available during a workout and in **Calisthenics**.
+
+- Tap a numbered step under **How to do it** to pause at that pose. Select **Side** to see the depth of a squat or **Front** to follow knee alignment. Turn on **Joints** to see both sides of the body.
+- Slow playback to half or quarter speed, drag the timeline or use **Next frame**. The exercise timer runs separately. Switch to **GIF** to see the original illustration.
+- All 584 regular exercises and 16 calisthenics drills run locally. The [guide notes](docs/exercises.md) explain how to use the model and what it leaves out.
+
+| Squat depth | Push-up alignment | Supported handstand |
+| --- | --- | --- |
+| ![Three-quarter view of a squat](docs/screens/3d-squat.jpg) | ![Side view of a push-up with joints visible](docs/screens/3d-pushup.jpg) | ![Wall-supported handstand in the skill guide](docs/screens/3d-cal_handstand.jpg) |
 
 ## New in 1.3.0
 
@@ -51,7 +63,7 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 
 - **Food** asks what you eat. Choose Veg, Non-veg, Mixed or Vegan. Veg excludes eggs, fish and meat. Choose Edit to change the menus and coach responses later.
 - **Profile → Edit details** offers Male, Female and Skip. This optional setting varies exercise selection. Everyone can access all exercises. Experience, age, goal and available time guide training difficulty.
-- **Library** includes 584 exercises. Each has a looping GIF, written guidance, pause and frame controls. Choose Detailed steps to find longer instructions. Try **Practice one set** to see the animation while training.
+- **Library** includes 584 exercises. Each has a 3D demonstration, a looping GIF, written guidance, pause and frame controls. Choose Detailed steps to find longer instructions. Try **Practice one set** to see the animation while training.
 
 | Meal preference | Body fat calculator | Animated exercise |
 | --- | --- | --- |
@@ -81,7 +93,8 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 - [iOS build and offline checks](ios/README.md) cover the Safari web app.
 - android/README.md and windows/BUILD.md document the native packages. The direct builds go to dist. Build the Google Play bundle with `bash android/bundle.sh` after fetching the tools. It goes to release. Never commit private signing material.
 - engine/README.md describes the C and C++ generator and its tests. The compiled module is embedded in app/program.js.
-- src contains the pose code for all 600 illustrated movements, vector poses, GIF encoder, player and asset generation code. After editing, run `npm ci --prefix fonts --ignore-scripts` and `node src/merge.cjs` in this directory to refresh motion.js and icons.js. Icon and font source packages are pinned by fonts/package-lock.json. All required assets are already included.
+- The 3D code is in app. Run `node check/rig.cjs` to check the movement library and `node check/studio.cjs` for browser tests.
+- src contains the GIF pose code for all 600 illustrated movements, vector poses, GIF encoder, player and asset generation code. After editing, run `npm ci --prefix fonts --ignore-scripts` and `node src/merge.cjs` in this directory to refresh motion.js and icons.js. Icon and font source packages are pinned by fonts/package-lock.json. All required assets are already included.
 - Optional tests in check use Node.js 22+, Playwright, Chromium at /usr/bin/chromium and Sharp. Install the test dependencies locally with `npm install --no-save playwright sharp`, then run `node check/decode.cjs`, `node engine/test.cjs` and `node check/app.cjs`. Check weekly plans with `node check/planner.cjs`, `node check/planner-ui.cjs` and `node check/home-sessions.cjs`. After building the APK run `node android/smoke.cjs`. These simulate the UI and do not require personal data.
 - The expanded library and food tests include `node check/sessions.cjs`, `node check/reference.cjs`, `node check/coach.cjs`, `node check/energy.cjs` and `node check/nutrition.cjs`. Use `node check/body.cjs`, `node check/diet.cjs`, `node check/upgrade.cjs`, `node check/intervals.cjs`, `node check/timer.cjs` and `node check/privacy.cjs` to verify the interface and local data handling.
 - Use `node check/mobile.cjs`, `node check/pantry.cjs`, `node check/builder.cjs`, `node check/height.cjs` and `node check/calis.cjs` for the shortcuts, pantry data, custom meals, height comparison and level progression. Run `node check/budget.cjs`, `node check/auto-menu.cjs` and `node check/swap.cjs` to verify automatic menus, portion edits, food swaps and workout customization.

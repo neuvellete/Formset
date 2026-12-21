@@ -1,4 +1,4 @@
-# Formset 1.3.0 for iPhone and iPad
+# Formset 1.4.0 for iPhone and iPad
 
 [Open Formset in Safari](https://formset-download.inspiringmarmot8.chatgpt.site/ios/)
 

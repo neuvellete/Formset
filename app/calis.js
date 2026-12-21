@@ -136,7 +136,7 @@ function calisthenics(){
   '<p>'+esc(stage.cue)+'</p><p>Leave a rest day between strength sessions. Repeat until all sets feel smooth and pain-free on two separate days.</p>'+
   (selected<levels&&count?'<button class="link" data-calis-next>Preview level '+(selected+1)+icon('arrow-right')+'</button>':'')+'</section>'
  shell('<div class="calis">'+intro+'<div class="twoCol"><div>'+stageCard+check+'</div>'+
-  '<div class="calisList"><h2>Session guide</h2><p>Tap any exercise for the GIF and form tips.</p><div id="calisRows"></div></div></div></div>')
+  '<div class="calisList"><h2>Session guide</h2><p>Tap an exercise for 3D steps, form tips and a GIF.</p><div id="calisRows"></div></div></div></div>')
  const picker=level=>{
   const progress=state.calis??={}
   progress.selected=level

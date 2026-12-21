@@ -75,6 +75,9 @@ const files=JSON.parse(execFileSync('python3',['-c',
     assert.equal(await page.evaluate(()=>routines.length),636);
     assert.ok(count>500, 'Expanded exercise collection missing');
     await page.locator('[data-a="guide:wallSit"]').tap();
+    await page.locator(".studio canvas.athlete").first().waitFor();
+    await page.locator(".studio .bones").click();
+    await page.locator('[data-view="gif"]').first().click();
     const art=page.locator('img[data-art]').first();
     await art.waitFor();
     await art.evaluate(img=>img.decode());
@@ -106,6 +109,8 @@ const files=JSON.parse(execFileSync('python3',['-c',
     await page.locator('[data-a="nav:library"]').tap();
     await page.selectOption('#format','steps');
     await page.locator('article.exercise button').first().tap();
+    await page.locator('.studio canvas.athlete').first().waitFor()
+    await page.locator('[data-view="gif"]').first().click()
     await page.locator('dialog [data-art]').evaluate(img=>img.decode());
     assert.equal(await page.locator('[data-status]').innerText(),'Looping GIF');
     await page.locator('[data-a="close"]').tap();
@@ -143,6 +148,8 @@ const files=JSON.parse(execFileSync('python3',['-c',
     assert.equal(await page.locator('[data-calis-level]').count(),10);
     await page.locator('[data-calis-level="10"]').tap();
     await page.locator('.calisPreview').tap();
+    await page.locator('.studio canvas.athlete').first().waitFor()
+    await page.locator('[data-view="gif"]').first().click()
     await page.locator('dialog [data-art]').evaluate(img=>img.decode());
     assert.match(await page.locator('dialog').innerText(),/wall-supported handstand/i);
     await page.locator('[data-a=close]').tap();

@@ -581,6 +581,8 @@ group('core','a','Circle the bell slowly around your head, keeping it clear of y
 group('core','w','Lift one knee and drive the opposite arm forward.|Keep the rhythm smooth as you change sides.','Start with short, controlled steps and keep the trunk steady.',`
 24st =other,supervised_pool Stand in waist-deep water near a rail with the pool floor under your feet.|Shallow-water jogging
 271t - On a flat surface, step and hop lightly off one foot before setting the other down.|Rhythmic skipping
+`)
+group('core','w','Keep both palms pressed into the wall and lift one knee toward your chest.|Keep the rhythm smooth as you change sides.','Start with short, controlled steps and keep the trunk steady.',`
 430t w Lean forward into a solid wall with arms straight and heels lifted.|Wall march drill
 `)
 group('core','w','Step back slowly, pushing through each forefoot to pull the sled.|Come to a full stop before turning to reset.','Keep the handles clear of your legs. Walk only on a clear lane.',`

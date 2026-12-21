@@ -50,6 +50,8 @@ async function test(browser,base){
     [...document.querySelectorAll('dialog[open]')].every(d=>d.scrollWidth<=d.clientWidth)),name+' overflow at '+p.viewportSize().width)
  }
  const gif=async()=>{
+  await p.locator('.studio canvas.athlete').first().waitFor()
+  await p.locator('[data-view="gif"]').first().click()
   const source=await p.locator('dialog [data-art]').evaluate(async img=>{await img.decode();return img.src.slice(0,25)})
   assert.match(source,/^data:image\/gif;base64,/)
   await fit('Exercise guide')
@@ -146,6 +148,8 @@ async function test(browser,base){
  await tap('[data-calis-level="10"]')
  await fit('Level 10');await tap('.calisPreview');await gif()
  await tap('[data-calis-floor]');await tap('[data-calis-start]')
+ await p.locator('.studio canvas.athlete').first().waitFor()
+ await p.locator('[data-view="gif"]').first().click()
  await p.locator('[data-art]').evaluate(img=>img.decode())
  await fit('Workout')
  await p.setViewportSize({width:844,height:390});await fit('Landscape workout')

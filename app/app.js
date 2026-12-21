@@ -152,13 +152,14 @@ function privacyPolicy(){
  openDialog('Privacy policy',privacySections.map(([heading,body])=>'<h3 class="policyHead">'+heading+'</h3><p class="policyText">'+body+'</p>').join('')+'<button type="button" data-a="erase" class="link danger">Clear my data</button>')
 }
 function help(){
- openDialog('About Formset','<p>Formset 1.3.0 runs offline. Choose one of 12 goals and train for up to 60 minutes. Try New week for a fresh exercise mix. Progress tracks practice points earned from completed sets. Use Customize workout in My plan to swap exercises from the 584-move library. Calisthenics has its own skill drills in levels 6–10. Open any exercise to play, pause or step through its GIF. Read the directions for details such as grip and equipment setup. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>In Food, tap Auto budget to build an editable day of meals from budget ingredients. Prices and availability vary locally. My plan includes calisthenics levels, a meal builder and a body fat estimate that uses a separate method for teens. Adults can opt into daily calorie estimates. Set up daily estimates separately on each device. Use a tape measure for body fat. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
+ openDialog('About Formset','<p>Formset 1.4.0 runs offline. Choose one of 12 goals and train for up to 60 minutes. Try New week for a fresh exercise mix. Progress tracks practice points earned from completed sets. Use Customize workout in My plan to swap exercises from the 584-move library. Calisthenics has its own skill drills in levels 6–10. Look for 3D in the library. Drag to rotate the model, slow the movement down or turn on Joints to check alignment. Tap a highlighted step to study the pose where available. Use GIF for the original drawing. Models and equipment are simplified. Read the directions for details such as grip and equipment setup. Follow the prescribed repetitions or time at your own pace.</p><p>Start with a comfortable load. Use stable supports, stop if you feel pain and ask a qualified trainer to check unfamiliar equipment. Under 18? Train with qualified adult supervision. Formset provides general fitness guidance. It is not a medical device and does not diagnose, treat, cure or prevent medical conditions. Consult a qualified healthcare professional for medical advice.</p><p>In Food, tap Auto budget to build an editable day of meals from budget ingredients. Prices and availability vary locally. My plan includes calisthenics levels, a meal builder and a body fat estimate that uses a separate method for teens. Adults can opt into daily calorie estimates. Set up daily estimates separately on each device. Use a tape measure for body fat. Workout calories are rough estimates of energy above rest. Individual results will vary.</p><p>Profile and history stay on this device. Removing app data will erase them.</p><small>Photos from Unsplash · Manrope and Barlow Condensed · Lucide icons. Licenses included with the app.</small>'+cta("privacy","Privacy policy","shield-check","subtle"))
 }
 function player(){
  return '<div class="media"><img data-art width="384" height="304" alt=""><div class="mediaBar"><button data-play>Pause</button><button data-step>Next frame</button><a data-save download '+(/Android/i.test(navigator.userAgent)?'hidden':'')+'>'+icon('download')+'GIF</a><small data-status></small></div></div>'
 }
 function cues(d){
- const steps=d.steps?'<ol>'+d.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>':'<p>'+esc(d.tip)+'</p>'
+ const lines=d.steps||d.tip.replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split("\n")
+ const steps='<ol>'+lines.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'
  return '<div class="instructions"><h3>How to do it</h3>'+steps+'<div class="cue">'+icon("target")+'<div><b>Form check</b><p>'+esc(d.steps?d.tip:d.cue)+'</p></div></div></div>'
 }
 function guide(id){
@@ -167,7 +168,7 @@ function guide(id){
  (d.steps?'<div class="referenceMeta">'+esc(d.muscles)+' · '+levelLabel[d.level]+'</div>':'')+player()+cues(d)+
  (standalone?cta('practice:'+id,'Practice one set','play'):'')+
  (standalone?'<small>Warm up first. Use a comfortable effort. Ask a trainer to check unfamiliar movements.</small>':''),id)
- motionPlayer(demo,$('dialog'),id)
+ playGuide(demo,$('dialog'),id)
 }
 let pendingPractice=null,pendingCalis=null
 function startCalis(session){
@@ -299,7 +300,7 @@ function workout(){
  '</div><div class="timer"><div><small>'+(rest||m.seconds?'Time left':w.estimated?'Est. active time':'Active time')+'</small><b id="clock">00:00</b></div><button id="timerBtn" class="link" data-a="timer"></button></div>'+
  cta(rest?"skipRest":"done",rest?'Skip rest':m.each&&!w.side?'Change sides':'Finish set',rest?'skip-forward':'check')+
  (!rest?'<button class="link skip" data-a="skip">Skip exercise '+icon("skip-forward")+'</button>':'<p>Take more time if needed. Start the next set when you’re ready.</p>')+'</section><section class="trainDemo">'+(rest?'<div class="restArt">'+icon('wind')+'</div>':player())+'</section>'+(!rest?cues(d):'')+'</div></main>'
- if(!rest)motionPlayer(demo,root,d.id)
+ if(!rest)playGuide(demo,root,d.id)
  paintClock()
 }
 function finish(){

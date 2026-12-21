@@ -24,7 +24,7 @@ A Play App Signing **upload key** authenticates what you send to Google. The **a
 bash bundle.sh
 ```
 
-The output goes to `../release/Formset-1.3.0.aab`, using the version name from AndroidManifest.xml. The script reuses the direct build in a temporary build directory, converts Android resources to protobuf, and packages a base module. It signs the bundle using the JDK, performs strict signature verification and runs bundletool validation. It also generates and checks a signed universal APK in the printed build directory. This checks the local build and signing identity. Play approval, package name availability and on-device performance require separate checks.
+The output goes to `../release/Formset-1.4.0.aab`, using the version name from AndroidManifest.xml. The script reuses the direct build in a temporary build directory, converts Android resources to protobuf, and packages a base module. It signs the bundle using the JDK, performs strict signature verification and runs bundletool validation. It also generates and checks a signed universal APK in the printed build directory. This checks the local build and signing identity. Play approval, package name availability and on-device performance require separate checks.
 
 Upload the signed `.aab` to an appropriate Play Console test track. Install the test build from Play on real Android devices. Check the offline exercises, Back gesture, keyboard, timers, saved progress and updates. Increase `android:versionCode` in AndroidManifest.xml for each subsequent Play upload and set the new version name.
 
