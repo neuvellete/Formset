@@ -1,32 +1,48 @@
 # Calisthenics
 
-Open **Calisthenics** from **My plan** or **Library**. Choose a numbered level and tap an exercise to watch its GIF. Each session includes a warm-up, five main exercises and a cool-down. The session guide lists repetitions or timed holds, sets, sides and rest intervals. **Start level** opens the usual workout player. Saving an unfinished workout also saves its level and exercise choices.
+Open **My plan → Calisthenics** or **Library → Calisthenics**. If you are new to strength training, start with level 1. You can preview any level and return to an easier one at any time.
 
-| Level | Main skill | What to have ready | Optional pull exercise |
+## Plan your week
+
+Choose **A · Technique** to practise a new skill and **B · Strength** to develop the strength and control it needs. Alternate the two sessions at the same level, leaving at least one rest day between them. For example, try A on Monday and B on Wednesday. Repeat the level until both sessions feel comfortable and you can meet its form check without pain.
+
+Tap the **3D** preview or an exercise in **Session guide**. Drag to rotate the model and tap a numbered step under **How to do it** to pause at a key position. Check the setup, work through the movement and practise the return. Select **GIF** for the original illustration. The [coaching guide](coaching.md) includes exercise variations, written sources and optional YouTube demonstrations.
+
+Choose **Start day A** or **Start day B** when ready. Each session includes a warm-up, skill practice, strength work and a cool-down. Follow the sets, repetitions, holds and rest times in the guide. Keep a few repetitions in reserve and rest longer when needed. Stop for pain or dizziness. Anyone under 18 should train with qualified adult supervision.
+
+## The ten levels
+
+The table shows each day's main drill. Check the session guide for the other movements and equipment.
+
+| Level | A · Technique | B · Strength | What to check |
 | --- | --- | --- | --- |
-| 1 · Wall basics | Wall push-ups and supported squats | Wall and a stable chair | — |
-| 2 · Incline strength | Incline push-ups and free squats | Fixed counter | — |
-| 3 · Floor control | Knee push-ups, split squats and planks | Clear floor | Inverted rows with a fixed low bar |
-| 4 · Full push-up | Standard push-ups and single-leg bridges | Clear floor | Scapular pull-ups |
-| 5 · Close grip | Close-grip push-ups and side planks | Clear floor | Band-assisted pull-ups |
-| 6 · Push-up control | Paused full push-ups, shoulder blade control and hollow holds | Non-slip floor | Overhand pull-ups |
-| 7 · Pike balance | Pike weight shifts, shoulder shrugs and supported single-leg work | Non-slip floor and a stable chair against a wall | — |
-| 8 · Box pike | Short pike holds and shallow presses | Low fixed training box and spotter | — |
-| 9 · Wall control | L-shaped holds and partial wall walks | Clear wall, non-slip floor and spotter | — |
-| 10 · Wall handstand | Short wall-supported holds with a controlled walk down | Clear wall, non-slip floor and spotter | — |
+| 1 · Wall foundations | Wall push-up | Chair squat | Keep your body straight during presses. Stand without pushing off with your hands. |
+| 2 · Incline press | Incline push-up | Forearm knee plank | Use a fixed counter. Lower for two counts and keep your hips level. |
+| 3 · Floor strength | Knee push-up | Plank | Keep a straight line from knees to head on presses and avoid sagging during the plank. |
+| 4 · First full reps | Full push-up | Incline push-up | Aim for three sets of three full reps at a steady speed. |
+| 5 · Stable shoulders | Close-grip push-up | High plank shoulder tap | Keep your hips level as you transfer weight to one arm. |
+| 6 · Pause and brace | Paused push-up | Scapular push-up | Pause just above the floor. Keep the elbows straight when moving the shoulder blades. |
+| 7 · Pike balance | Pike shoulder shift | Pike shoulder shrug | Shift toward your wrists with straight elbows and return under control. |
+| 8 · Box pike | Box pike hold | Shallow box pike press | Hold for 10 seconds and step down smoothly before trying a shallow press. |
+| 9 · Wall control | Wall L hold | Partial wall walk | Move one hand or foot at a time. Keep three points of contact as you climb and descend. |
+| 10 · Wall handstand | Wall-supported handstand | Partial wall walk | Stop at an angle you can control, hold for up to five seconds and walk down before fatigue. |
 
-Levels 6–10 introduce 16 dedicated drills with GIFs and form tips. Only Calisthenics uses these drills. The regular library and [workout picker](swap.md) have 584 exercises.
+Levels 6–10 include 16 dedicated drills. These stay separate from the 584 exercises in the regular library and [workout picker](swap.md).
 
-For inverted drills, practise your exit first with a qualified spotter. Never kick up or put weight on your head. At levels 8–10, choose **Use floor alternatives** when you lack a stable support or spotter, or want to keep practising basic skills. Completing this option adds to your floor count and leaves your full-level completion count unchanged.
+## Choose a safe setup
 
-**Include bar work** swaps one upper-back movement for a pulling exercise. Choose this only with a secure, load-rated bar and appropriate coaching. Read the setup instructions at each level. The option starts off whenever you open a level, so it is safe to revisit when training elsewhere.
+- **Chair and counter work.** Brace a firm chair against a wall. Use a fixed counter with a dry surface for incline presses. Return to wall presses if you lose control.
+- **Optional bar work at levels 3–6.** Turn on **Include bar work** to replace an upper-back movement with an inverted row, scapular pull-up, band-assisted pull-up or overhand pull-up, depending on the level. Check the setup instructions and use a secure, load-rated bar. Ask a coach to check the band and anchor before assisted reps. Choose full pull-ups only if you can already do several controlled reps.
+- **Supported practice at levels 8–10.** Use a non-slip floor, a clear wall and a qualified spotter. Level 8 also needs a low fixed training box. Practise the exit first. Never kick up or put weight on your head. Choose **Use floor alternatives** for either day if you lack equipment or a spotter, or want to build strength with your feet on the floor.
 
-## Moving between levels
+## How progress works
 
-- Begin with level 1 if unsure. You can preview any level and return to a simpler variation at any time.
-- Keep a few repetitions in reserve. Take extra rest if needed. Stop if anything hurts. Under 18, train with qualified adult supervision.
-- Aim to complete each level comfortably with good control on two separate days before trying the next one. Leave at least one rest day between strength sessions.
-- Finishing every set on both sides marks a level complete and adds to its local count. Skipping a rest is fine. Skipping an exercise leaves the level incomplete for that session. A check mark records a finished session and does not certify readiness for harder movements.
-- These sessions leave your weekly plan day unchanged. Formset remembers the selected level and completion counts on this device. **Clear my data** deletes those records with your other data.
+- Complete every set on both sides where indicated. You can skip a rest. Skipping an exercise prevents the session from earning completion credit. Save an unfinished session to resume with its original movements.
+- A level check mark means you finished at least one full session. The app displays the latest local date for A and B separately. The spacing reminder recognises an A/B pair with at least one calendar day between them. Use the form check to decide whether to move up. Formset cannot assess your technique.
+- Floor sessions have a separate count. They leave the full session count and A/B dates unchanged. A full session with the optional bar exercise counts toward the selected day.
+- Older completions stay in your totals. Workouts saved before the introduction of A/B days have no day label and do not fill the new dates.
+- Calisthenics sessions leave your weekly plan day unchanged. Your selected level, dates and counts stay on this device. **Profile → Clear my data** removes these records with the rest of your local data.
 
-Run `node check/calis.cjs` from the project root to check the level sessions, GIF controls, floor and bar substitutions, navigation, resume and local progress.
+## Developer checks
+
+Run `node check/calis.cjs` and `node check/levels.cjs` from the repository root. They cover both days across all ten levels, equipment and floor options, 3D previews, GIF controls, navigation, resuming a workout and progress tracking.

@@ -51,7 +51,7 @@ async function run(browser,width){
  for(const s of sessions)assert.ok(s.minutes>=8&&s.minutes<=40&&s.checks.every(Boolean),s.name)
  assert.equal(sessions.filter(s=>s.floor).length,3)
  assert.deepEqual(await p.evaluate(()=>{
-  const ids=new Set(calisLevels.slice(5).flatMap((_,i)=>calisSession(i+6).moves.map(m=>m.id)))
+  const ids=new Set(calisLevels.slice(5).flatMap((_,i)=>['A','B'].flatMap(letter=>calisSession(i+6,false,false,letter).moves.map(m=>m.id))))
   return [catalog.length,calisDrills.length,calisDrills.every(d=>ids.has(d.id)),
    catalog.some(d=>d.calisOnly||d.id.startsWith('cal_')),
    program.some(s=>s.moves.some(m=>m.id.startsWith('cal_')))]

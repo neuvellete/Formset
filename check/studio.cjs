@@ -36,6 +36,18 @@ async function test(b,width){
  assert.match(await get('.liveCue'),/depth/i)
  assert.notDeepEqual(await paint(),portrait)
  const standard=await paint()
+ for(const target of ['upper','lower','hands','feet']){
+  await page.selectOption('.bodyFocus',target)
+  const zoom=await paint()
+  assert.ok(zoom[0]>500)
+  assert.notDeepEqual(zoom,standard)
+ }
+ await page.selectOption('.bodyFocus','full')
+ assert.deepEqual(await paint(),standard)
+ assert.ok(await page.evaluate(()=>{
+  const top=document.querySelector('.athlete').getBoundingClientRect().top
+  return ['.bodyFocus','.bones'].every(s=>document.querySelector(s).getBoundingClientRect().bottom<=top+1)
+ }))
  await click('.bones');assert.notDeepEqual(await paint(),standard)
  await click('.bones');assert.deepEqual(await paint(),standard)
  for(const angle of ['Front','Back','Top','Side','Best']){

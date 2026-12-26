@@ -61,7 +61,7 @@ window.calisDrills = (() => {
   drill('invert',3,'box','Box pike hold',4,box,'Shoulders and core',
    'Start on a low platform secured against a wall. Never use a loose chair.',[
     'With a coach, place both hands on a non-slip floor and feet on a low, stable box.',
-    'Raise your hips toward a position above your hands. Soften your knees as needed.',
+    'Walk your hands toward the box in short steps as your hips rise above your hands. Soften your knees as needed.',
     'Press through straight arms, breathe and hold. Walk your hands out before stepping down.'],'hold'),
   drill('invert',4,'boxPress','Shallow box pike press',4,box,'Shoulders and triceps',
    'Use only after a steady box hold. Keep your head well clear of the floor.',[
@@ -71,18 +71,18 @@ window.calisDrills = (() => {
   drill('invert',5,'wallL','Wall L hold',4,wall,'Shoulders, balance and core',
    'Have a qualified coach spot you and practise stepping down first.',[
     'Start on hands and knees facing away from a clear wall, hands about a leg length away.',
-    'With your coach, place one foot then the other against the wall at about hip height.',
-    'Press tall with hips over hands and legs horizontal. Breathe, then step down one foot at a time.'],'hold'),
-  drill('invert',6,'walk','Partial wall walk',4,wall,'Shoulders and core',
+    'Keep your palms planted. With your coach spotting, lift your knees and step one foot at a time up the wall to about hip height.',
+    'Press tall with hips over hands and legs horizontal. Start the hold once steady. Breathe, then walk your feet down and lower your knees gently.'],'hold'),
+  drill('invert',6,'walk','Partial wall walk',14,wall,'Shoulders and core',
    'Move in small steps with a spotter. Stay below vertical and stop well before fatigue.',[
     'Begin in a high plank with your feet at a clear wall and your coach beside you.',
-    'Walk your feet a little up the wall and take short hand steps toward it.',
+    'Step your feet a little up the wall, then take short hand steps toward it. Keep three points of contact throughout.',
     'Pause at a comfortable angle. Reverse the steps until both feet are back on the floor.']),
   drill('invert',7,'handstand','Wall-supported handstand',5,wall,'Balance, shoulders and core',
    'Use a qualified spotter and a practised exit. Never kick up or put weight on your head.',[
     'Rehearse walking back down with your coach. Clear the wall and surrounding floor.',
     'From a plank with feet at the wall, take small steps up the wall as your hands move closer.',
-    'Stop at the angle you can control with straight arms, light foot contact and steady breathing.',
+    'Stop at an angle you can control. Begin the hold once steady, with straight arms, light foot contact and room to breathe.',
     'Exit early by walking your hands away and your feet down with your spotter.'],'hold'),
   drill('invert',8,'line','Standing handstand line',4,'Clear wall','Shoulders and trunk',
    'Keep your ribs down and reach only through a pain-free range.',[

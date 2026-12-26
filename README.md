@@ -1,10 +1,22 @@
-# Formset 1.4.0
+# Formset 1.5.0
 
 ![Formset training guide](release/graphics/feature-graphic.png)
 
 A local workout planner with 584 regular exercises, 16 dedicated Calisthenics drills, 636 standalone routines and weekly plans for two to five training days. The iPhone and iPad Home Screen web app, Android WebView and Windows desktop app share the same HTML, CSS, JavaScript and WebAssembly code. The workout engine includes C and C++ source and a JavaScript fallback.
 
 [Install on iPhone or iPad](https://formset-download.inspiringmarmot8.chatgpt.site/ios/) · [Privacy policy](PRIVACY.md) · [Android build](android/README.md) · [Windows build](windows/BUILD.md) · [Training engine](engine/README.md)
+
+## New in 1.5.0
+
+Open **My plan → Calisthenics** or **Library → Calisthenics**. Each of the [ten levels](docs/calis.md) now has two workouts. Choose **A · Technique** to learn the skill and **B · Strength** to build control. Leave at least one rest day between sessions.
+
+- **Study the movement in 3D.** All 600 demonstrations use a more detailed human model with shaped shoulders, hands, knees and feet. Open **Full body** to follow the hands, feet, upper body or lower body in close-up. Tap a numbered step to pause at a key position. The revised wall drills show how to place your feet, shift your weight and return to the floor.
+- **Check your progress.** Each level shows the latest completion dates for A and B, a form check and an easier option. Existing completion totals carry over. Levels 8–10 track floor practice separately.
+- **Practise safely.** Use a qualified spotter and rehearse the exit before trying a box or wall inversion. The [coaching guide](docs/coaching.md) includes written references and optional YouTube demonstrations. The built-in 3D guides work offline.
+
+| Choose a training day | Check squat form | Study wall support |
+| --- | --- | --- |
+| ![Calisthenics level with A and B sessions](docs/screens/150-levels.jpg) | ![Squat with the updated 3D model](docs/screens/150-squat.jpg) | ![Supported wall drill in the 3D viewer](docs/screens/150-wall.jpg) |
 
 ## New in 1.4.0
 
@@ -37,7 +49,7 @@ Open **Library → Exercises**, choose a movement and drag its 3D model to see t
 Open **My plan** for shortcuts to the tools on your phone or PC. Each device keeps its own profile, food settings and progress.
 
 - **Food → Auto budget** fills breakfast, lunch, dinner and a snack with common lower-cost foods for your diet. Tap a food to change its portion or choose **Swap** to preview another option. Your totals update as you edit. To try a different day, tap **Auto budget** again. Your current meals stay saved until you confirm **Replace meals**. Prices vary locally.
-- **My plan → Calisthenics** now has 10 levels and 16 exclusive animated drills. Levels 6–10 progress from controlled full push-ups through pike drills and wall walks to a wall-supported handstand. Work with a qualified spotter for inverted exercises. Levels 8–10 offer floor alternatives with separate practice counts.
+- **My plan → Calisthenics** has 10 levels, two sessions per level and 16 exclusive animated drills. Levels 6–10 progress from controlled full push-ups through pike drills and wall walks to a wall-supported handstand. Work with a qualified spotter for inverted exercises. Levels 8–10 offer floor alternatives with separate practice counts.
 - **My plan → Customize workout** lets you replace an exercise in a regular training day. Check suggestions for your gear and level or browse **All 584**. Each new choice starts with a single practice set. Saved workouts already in progress keep their original exercises.
 
 | Budget meals | Ingredient swaps | Calisthenics |
@@ -73,14 +85,14 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 
 - Find 636 routines for bodyweight, dumbbells, machines, bands, kettlebells, barbells and a full gym. Search by exercise, equipment or muscle.
 - **Food → Set up calories** offers daily energy, protein, carbs, fat, fiber, 13 vitamins and 5 minerals for eligible adults. Choose a nutrition reference independently of gender. The app includes general meal suggestions for all ages and a small offline AI that answers short food questions.
-- **Workout summary** shows estimated active calories for adults with a profile. Start the timer to record active seconds. If you mark a set complete without timing it, Formset uses the planned time or three seconds per repetition. The estimate excludes rest. In **Profile**, tap **Workout calorie estimates** to turn this off.
+- **Workout summary** shows estimated active calories for adults with a profile. Start the timer to record active seconds. If you mark a set complete without timing it, Formset uses the planned hold time or an estimated duration per repetition. Some calisthenics drills use a movement-specific estimate. The default is three seconds per repetition. The estimate excludes rest. In **Profile**, tap **Workout calorie estimates** to turn this off.
 - Both food and exercise numbers are approximate. Daily energy estimates include usual workouts. Avoid adding workout calories again. Seek professional advice for personal dietary or medical needs.
 
 [Body fat calculator](docs/body-fat.md) · [Routine design](docs/sessions.md) · [Exercise guides](docs/exercises.md) · [Food coach](docs/coach.md) · [Nutrition formulas](docs/nutrition.md) · [Active calorie calculation](docs/energy.md)
 
 ## Using the apps
 
-- **iPhone or iPad**. Open [Formset in Safari](https://formset-download.inspiringmarmot8.chatgpt.site/ios/). Tap **Share → Add to Home Screen → Add**. Keep **Open as Web App** on if shown. Launch the icon while online and wait for the offline files before leaving Wi-Fi. See the [iOS guide](ios/README.md).
+- **iPhone or iPad**. Open [Formset in Safari](https://formset-download.inspiringmarmot8.chatgpt.site/ios/). Tap **Share → Add to Home Screen → Add**. Keep **Open as Web App** on if shown. Launch the icon while online and wait for the offline files before leaving Wi-Fi. The hosted site can use a different version from the GitHub release. See the [iOS guide](ios/README.md) for hosting instructions.
 - Android 8 and up with a current System WebView. Open the locally signed APK with the Android package installer. Review the install prompt. The app requests no Android permissions.
 - Windows 11 x64. Use Extract All on the ZIP, open the Formset folder, then run Formset.exe. Keep all the extracted files together. This portable executable has no publisher signature.
 - First launch asks for age, height, weight and optional gender, then training preferences. Tap Exercises on the first page to browse without saving a profile. Timed movements use a timer that you start when ready. Finish set advances manually. Each side has its own step for movements marked per side. Rest begins automatically and can be skipped.
@@ -97,7 +109,7 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 - src contains the GIF pose code for all 600 illustrated movements, vector poses, GIF encoder, player and asset generation code. After editing, run `npm ci --prefix fonts --ignore-scripts` and `node src/merge.cjs` in this directory to refresh motion.js and icons.js. Icon and font source packages are pinned by fonts/package-lock.json. All required assets are already included.
 - Optional tests in check use Node.js 22+, Playwright, Chromium at /usr/bin/chromium and Sharp. Install the test dependencies locally with `npm install --no-save playwright sharp`, then run `node check/decode.cjs`, `node engine/test.cjs` and `node check/app.cjs`. Check weekly plans with `node check/planner.cjs`, `node check/planner-ui.cjs` and `node check/home-sessions.cjs`. After building the APK run `node android/smoke.cjs`. These simulate the UI and do not require personal data.
 - The expanded library and food tests include `node check/sessions.cjs`, `node check/reference.cjs`, `node check/coach.cjs`, `node check/energy.cjs` and `node check/nutrition.cjs`. Use `node check/body.cjs`, `node check/diet.cjs`, `node check/upgrade.cjs`, `node check/intervals.cjs`, `node check/timer.cjs` and `node check/privacy.cjs` to verify the interface and local data handling.
-- Use `node check/mobile.cjs`, `node check/pantry.cjs`, `node check/builder.cjs`, `node check/height.cjs` and `node check/calis.cjs` for the shortcuts, pantry data, custom meals, height comparison and level progression. Run `node check/budget.cjs`, `node check/auto-menu.cjs` and `node check/swap.cjs` to verify automatic menus, portion edits, food swaps and workout customization.
+- Use `node check/mobile.cjs`, `node check/pantry.cjs`, `node check/builder.cjs`, `node check/height.cjs`, `node check/calis.cjs` and `node check/levels.cjs` for the shortcuts, pantry data, custom meals, height comparison and level progression. Run `node check/budget.cjs`, `node check/auto-menu.cjs` and `node check/swap.cjs` to verify automatic menus, portion edits, food swaps and workout customization.
 - See app/NOTICES.txt for included fonts, photos, exercise metadata and icon licenses.
 
 

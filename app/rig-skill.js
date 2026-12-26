@@ -12,7 +12,7 @@
  const props=[]
  const box=(x,y,w,h,z,color)=>props.push(['box',[x,y,0],[w,h,z],color])
  const wall=(x,h)=>box(x-2,h/2,4,h,73,'wall')
- let sh,hip,head,shoulderRoot,face,arms,legs,yaw=26,pitch=11
+ let sh,hip,head,shoulderRoot,face,arms,legs,yaw=26,pitch=11,arch=0
  const root=(k)=>add(shoulderRoot||sh,0,0,k*17)
  const socket=k=>add(hip,0,0,k*8)
  const palm=(k,w,bend=.30)=>{
@@ -36,9 +36,9 @@
    // Rotate around both forefeet. Find the shoulder with straight legs and trunk.
    const footAngle=1.13+.48*q
    const a=polar([-65,3,0],16.5,PI-footAngle)
-   const reach=plusOnly?54:span(54,4)
-   const wx=-65-16.5*cos(1.13)+span(130,4.5+reach-3-16.5*sin(1.13))
-   const h=4.5+reach-31*q
+   const reach=plusOnly?54:span(54,Math.hypot(4,5))
+   const wx=-65-(plusOnly?0:5)-16.5*cos(1.13)+span(130,4.5+reach-3-16.5*sin(1.13))
+   const h=4.5+reach-27*q
    sh=[a[0]+span(130,h-a[1]),h,0]
    hip=lerp(sh,a,51/130)
    if(plusOnly){
@@ -50,7 +50,7 @@
     chin(-.08)
    }
    legs=sides(k=>[lerp(socket(k),add(a,0,0,k*8),40/79),add(a,0,0,k*8),foot(k,-65,3)])
-   arms=sides(k=>palm(k,[wx,4.5,k*(plusOnly?17:21)],.56))
+   arms=sides(k=>palm(k,[wx,4.5,k*(plusOnly?17:21)],.73))
    yaw=plusOnly?25:32;pitch=plusOnly?24:15
    break
   }
@@ -60,6 +60,7 @@
    const up=extend?1:hold
    hip=[0,13,0]
    sh=polar(hip,51,PI-(.32-.06*q)*up)
+   arch=(5.45-1.1*q)*up
    chin(.36*up)
    legs=sides(k=>{
     const knee=polar(socket(k),40,PI/2-1.23*q)
@@ -74,7 +75,7 @@
   case 'cal_squat':
   case 'cal_single': {
    const chair=d.id==='cal_single',q=pause(.5,.35)
-   hip=[-(chair?28:29)*q,mix(85,chair?56:45,q),chair?7:0]
+   hip=[-(chair?28:29)*q,mix(chair?85.6:85.45,chair?56:45,q),chair?7:0]
    sh=polar(hip,51,PI/2-.055-(chair?.76:.56)*q)
    const angle=mix(chair?-.55:-1.42,.04,q)
    arms=sides(k=>straight(k,[cos(angle),sin(angle),0]))
@@ -88,10 +89,10 @@
     return leg(k,a,add(a,chair?16:15.65,-4,chair?0:k*3.3),[1,0,chair?-.1:k*.19])
    })
    if(chair){
-    wall(-79,109)
-    box(-51,42,47,6,50,'pad')
-    box(-74,67,5,54,50,'dark')
-    for(const x of [-71,-31])for(const z of [-21,21])props.push(['box',[x,19.5,z],[4,39,4],'steel'])
+    wall(-66,109)
+    box(-38,42,47,6,50,'pad')
+    box(-61,67,5,54,50,'dark')
+    for(const x of [-58,-18])for(const z of [-21,21])props.push(['box',[x,19.5,z],[4,39,4],'steel'])
    }
    yaw=chair?34:39
    break
@@ -124,19 +125,33 @@
   case 'cal_box':
   case 'cal_boxPress': {
    const onBox=d.id.startsWith('cal_box'),press=d.id==='cal_boxPress',shrug=d.id==='cal_shrug'
-   const wx=onBox?22:40,q=onBox?hold:s
-   const toe=[onBox?-39:-49,onBox?51:3,0]
-   const fx=onBox?-5:shrug?-9:mix(-12,-5,q)
+   const wx=onBox?23.4:40
+   const toe=[onBox?-39:-41,onBox?51:3,0]
+   const fx=onBox?-5:shrug?-9:mix(-12,-5,s)
    const a=add(toe,fx,span(16.5,fx))
-   const dx=press?10*s:shrug?-17:onBox?mix(-21,0,q):mix(-27,0,q)
-   sh=[wx+dx,4.5+span(54,dx)-(press?9*s:0),0]
+   const dx=press?9*s:shrug?-17:onBox?0:mix(-27,0,s)
+   sh=[wx+dx,4.5+span(54,dx)-(press?8*s:0),0]
+   if(onBox&&!press){
+    // Enter by walking the palms in. One hand supports the body throughout
+    // each transfer. Reverse the same short steps to unload the shoulders.
+    const phase=4*Math.min(1,Math.min(t,1-t)/.34)
+    const step=Math.min(3,Math.floor(phase)),p=ease(phase-step)
+    const wrists=sides(k=>{
+     const moving=(step%2===0)===(k===1)
+     const at=moving?mix(Math.max(0,step-1),Math.min(3,step+1),p):step
+     return [wx+11*(3-at),4.5+(moving?2.7*sin(PI*p):0),17*k]
+    })
+    const x=(wrists[0][0]+wrists[1][0])/2
+    sh=[x,4.5+span(54,x-wrists[0][0]),0]
+    arms=sides(k=>palm(k,wrists[k===1?1:0]))
+   }
    if(shrug){
     shoulderRoot=sh
     sh=add(sh,0,-2.5*ease(t/.23)+5*ease((t-.23)/.42)-2.5*ease((t-.68)/.32))
    }
-   hip=ik(a,sh,onBox?78.35:78.7,51,[0,1,0])
+   hip=ik(a,sh,onBox?78.90:78.7,51,[0,1,0])
    legs=sides(k=>leg(k,add(a,0,0,8*k),add(toe,0,0,8*k),kneePole(hip,a)))
-   arms=palms(wx)
+   if(!arms)arms=palms(wx)
    chin(-.18)
    if(onBox){
     wall(-72,92)
@@ -149,49 +164,65 @@
   case 'cal_wallL': {
    wall(-55,137)
    sh=[31,58.5,0];arms=palms(31)
+   // Five short foot transfers, with both hands kept on the floor.
    const p=Math.min(1,Math.min(t,1-t)/.425)
    const start=ik(sh,[-12,6.4,0],51,40,[0,1,0])
    const a=Math.atan2(sh[1]-start[1],sh[0]-start[0])+PI
-   const first=ease(3*p),second=ease(3*p-1),last=ease(3*p-2)
-   hip=polar(sh,51,mix(a,PI/2,.30*first+.45*second+.25*last))
-   legs=sides(k=>{
-    const h=k===1?first*.5+last*.5:second
-    const lift=k===1?sin(PI*first)+sin(PI*last):sin(PI*second)
-    const ankle=foot(k,-48+6*lift,mix(3+span(16.5,4),109.5,h))
-    return leg(k,ankle,add(ankle,-4,-span(16.5,4)),kneePole(hip,ankle))
+   const phase=5*p
+   const step=Math.min(4,Math.floor(phase)),f=ease(phase-step)
+   const positions=sides(k=>{
+    const moving=(step%2===0)===(k===1)
+    const h=(moving?mix(Math.max(0,step-1),Math.min(4,step+1),f):step)/4
+    const lift=moving?sin(PI*f):0
+    const tilt=Math.asin(4/16.5)+.20*sin(PI*h)
+    const ankle=foot(k,-52+16.5*sin(tilt)+3*lift,mix(3+span(16.5,4),109.5,h))
+    return {ankle,toe:add(ankle,-16.5*sin(tilt),-16.5*cos(tilt))}
    })
+   const rise=[0,.455,.68,.822,.96,1]
+   const angle=mix(a,PI/2,mix(rise[step],rise[step+1],f))
+   hip=polar(sh,51,angle)
+   legs=positions.map(({ankle,toe},i)=>leg(i*2-1,ankle,toe,kneePole(hip,ankle)))
    chin(-.22)
    yaw=24
    break
   }
   case 'cal_walk':
   case 'cal_handstand': {
-   const full=d.id==='cal_handstand',steps=full?14:7
-   wall(-65,full?202:143)
-   // One diagonal pair advances as the other remains planted. Reverse on exit.
+   const full=d.id==='cal_handstand',steps=full?18:10
+   wall(-65,full?213:174)
+   // Move one limb at a time. A hand steps towards the wall before
+   // the opposite foot advances. Reverse the sequence on the way down.
    const phase=Math.min(1,Math.min(t,1-t)/.42)*(steps+1)
-   const i=Math.min(steps,Math.floor(phase)),f=ease(phase-i)
+   const i=Math.min(steps,Math.floor(phase)),progress=phase-i
    const initial=3+span(16.5,4)-58.5
-   const start=Math.asin(initial/130),end=full?1.46:.79
+   const start=Math.asin(initial/130),end=full?1.455:.79
    const arc=u=>{
     const angle=mix(start,end,u)
     const toeAngle=mix(Math.asin(4/16.5),1.93,ease((angle+.2)/1.57))
-    const length=130-3.5*sin(PI*u)
+    const length=130-1.6*sin(PI*u)
     const ax=-62+16.5*sin(toeAngle)
     return {ax,ay:58.5+length*sin(angle),toeAngle,
      wx:Math.min(-58+span(130,initial),ax+length*cos(angle))}
    }
+   const from=Math.max(0,i-1),to=Math.min(steps,i+1)
+   const wristAt=step=>arc(Math.min(1,(step+1)/steps)).wx
+   const stride=Math.abs(wristAt(from)-wristAt(to))
+   // Allocate time in proportion to stride length. Near vertical
+   // the hands travel further than the feet, so allow them more time.
+   const distance=arc(to/steps).ay-arc(from/steps).ay
+   const transfer=stride?Math.max(.19,Math.min(.62,stride/(stride+distance+3))):0
+   const hand=transfer?ease(progress/transfer):0
+   const footstep=ease((progress-transfer)/(1-transfer))
    const positions=sides(k=>{
     const moving=(i%2===0)===(k===1)
-    const u=(moving?mix(Math.max(0,i-1),Math.min(steps,i+1),f):i)/steps
-    const lift=moving?sin(PI*f):0
+    const u=(moving?mix(from,to,footstep):i)/steps
+    const lift=moving?sin(PI*footstep):0
     const {ax,ay,toeAngle}=arc(u)
     const ankle=foot(k,ax+2.5*lift,ay)
     const toe=add(ankle,-16.5*sin(toeAngle),-16.5*cos(toeAngle))
-    // Hands lead the feet to keep each step within reach.
-    const {wx}=arc(Math.min(1,u+1/steps))
-    const advancing=moving&&arc(Math.min(1,(i+2)/steps)).wx<arc(i/steps).wx
-    return {ankle,toe,wrist:[wx,4.5+(advancing?3.3*lift:0),-17*k]}
+    const wx=moving?mix(wristAt(from),wristAt(to),hand):wristAt(i)
+    const wy=4.5+(moving?3.7*transfer*sin(PI*hand):0)
+    return {ankle,toe,wrist:[wx,wy,-17*k]}
    })
    const x=(positions[0].wrist[0]+positions[1].wrist[0])/2
    sh=[x,Math.min(...positions.map(({wrist:w})=>w[1]+span(54,x-w[0]))),0]
@@ -203,8 +234,8 @@
     const margin=Math.acos(Math.min(1,(r*r+51*51-79*79)/(2*r*51)))
     low=Math.max(low,a-margin);high=Math.min(high,a+margin)
    }
-   const u=(phase-.5)/(steps)
-   const desired=mix(start,end,u)+.21*sin(PI*u)
+   const u=(phase-.5)/steps
+   const desired=mix(start,end,u)+(.09+(full?.51:0)*ease((u-.54)/.29))*sin(PI*u)
    hip=polar(sh,51,PI-Math.max(low,Math.min(high,desired)))
    legs=positions.map(({ankle:a,toe},j)=>leg(2*j-1,a,toe,kneePole(hip,a)))
    arms=sides(k=>palm(k,positions[k===1?0:1].wrist))
@@ -214,7 +245,7 @@
   }
   case 'cal_line': {
    wall(-17,205)
-   hip=[0,85,0];sh=[0,136,0]
+   hip=[0,85.75,0];sh=[0,136.75,0]
    const a=mix(-1.45,1.51,pause(.44,.4))
    arms=sides(k=>straight(k,[cos(a),sin(a),0]))
    legs=sides(k=>leg(k,foot(k,5,7,10),foot(k,21,3,10),[1,0,0]))
@@ -223,5 +254,5 @@
   default:return
  }
  const u=unit(sub(sh,hip))
- return {sh,shoulderRoot,hip,head:head||point(sh,u,20),face:face||cross(u,[0,0,1]),arms,legs,props,yaw,pitch}
+ return {sh,shoulderRoot,hip,arch,head:head||point(sh,u,20),face:face||cross(u,[0,0,1]),arms,legs,props,yaw,pitch}
 })

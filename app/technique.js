@@ -65,20 +65,26 @@
   'Bend your elbows slightly. Guide your head forward, well clear of the floor.',
   'Press back to straight arms. Come down with your coach before you tire.')
  add('cal_wallL',
-  [0, 'Practise the exit with a coach. Start on all fours about a leg length from a clear wall.'],
-  [.2, 'With your coach spotting, step one foot at a time up the wall.'],
-  [.5, 'Press tall with hips over hands and feet at hip height. Keep breathing.'],
-  [.86, 'Step down one foot at a time with your coach.'])
+  [0, 'Rehearse the exit with a coach. Kneel with toes at a clear wall, hands under shoulders.'],
+  [.085, 'Press through both palms. Lift your knees and place one foot low on the wall.'],
+  [.277, 'Take small steps upward, one foot at a time. Keep both hands planted.'],
+  [.5, 'Stop at an L if comfortable. Push tall, hips over hands. Breathe through the hold.'],
+  [.73, 'With your coach spotting, step one foot lower while the other stays on the wall.'],
+  [1, 'Return both feet to the floor and lower your knees gently.'])
  add('cal_walk',
-  [0, 'Start in a plank, feet at a clear wall and your coach beside you.'],
-  [.24, 'Take small steps up the wall as your hands move closer.'],
-  [.5, 'Pause at an angle you can control. Stay below vertical and keep breathing.'],
-  [.84, 'Reverse the steps with your coach while you still feel strong.'])
+  [0, 'Practise walking down with your spotter first. Start in a plank, feet at the wall.'],
+  [.073, 'Step one foot up at a time. Keep your arms straight and press the floor away.'],
+  [.312, 'Take short hand steps toward the wall. Move only one hand or foot at a time.'],
+  [.5, 'Pause below vertical at an angle you control. Breathe and keep your head clear.'],
+  [.73, 'Reverse the steps with your spotter. Move hands away as you step your feet down.'],
+  [1, 'Finish in a stable plank with both feet back on the floor. Rest before repeating.'])
  add('cal_handstand',
-  [0, 'Practise the exit with a qualified spotter first. Start in a plank at a clear wall.'],
-  [.23, 'Walk up in small steps as your hands move closer. Never kick up.'],
-  [.5, 'Stop where you have control. Press through straight arms, head clear and feet light.'],
-  [.77, 'Exit early with your spotter. Walk hands away as feet step down.'])
+  [0, 'Rehearse the exit with a qualified spotter. Begin in a plank, feet at a clear wall.'],
+  [.084, 'Step your feet up the wall one at a time. Never kick up.'],
+  [.294, 'Step one hand closer while both feet and the other hand stay planted.'],
+  [.5, 'Stop where you have control. Press tall, breathe and keep light foot contact.'],
+  [.73, 'Exit early with your spotter. Walk hands out and feet down, moving one limb at a time.'],
+  [1, 'Plant both feet on the floor. Settle in a plank before lowering your knees.'])
  rep('cal_line',
   'Stand tall with your back near a wall and your feet slightly forward.',
   'Reach up alongside your ears without arching your back. Stay in a pain-free range.',

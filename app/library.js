@@ -39,5 +39,5 @@ const routines=[
  return {title,type,photo,skill,moves:rows}
 })
 function estimate(s){
- return Math.round(s.moves.reduce((n,m)=>n+m.sets*((m.seconds||m.reps*3)*(m.each?2:1)+m.rest),0)/60)
+ return Math.round(s.moves.reduce((n,m)=>n+m.sets*((m.seconds||m.reps*(m.repSeconds||3))*(m.each?2:1)+m.rest),0)/60)
 }

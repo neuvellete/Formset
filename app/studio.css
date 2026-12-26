@@ -6,8 +6,9 @@
 .viewMode span{color:var(--sub);font-size:12px;font-weight:650}
 .viewMode button[aria-pressed=true],.transport [data-play],.stage .bones[aria-pressed=true]{background:var(--green);color:var(--black)}
 .media.studio{background:#121514;border:1px solid #383d36}
-.stage{position:relative;height:clamp(212px,36vh,360px);scroll-margin-top:12px;background:radial-gradient(ellipse at 50% 47%,#354342 0%,#202826 55%,#161c1a 100%);overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:relative;height:calc(24px + clamp(234px,39vh,386px));scroll-margin-top:12px;background:radial-gradient(ellipse at 50% 47%,#354342 0%,#202826 55%,#161c1a 100%);overflow:hidden}
+/* Keep the entire model clear of the controls, including inverted poses. */
+.stage canvas{position:absolute;inset:44px 0 0;width:100%;height:calc(100% - 44px)}
 .stage .athlete{cursor:grab;touch-action:none}
 .stage .athlete:active{cursor:grabbing}
 .stage .athlete:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
@@ -35,7 +36,7 @@
 .liveCue b{white-space:nowrap;color:var(--green);font-weight:800}
 .liveCue span{flex:1}
 .trainDemo,.training .instructions{min-width:0}
-@media(max-width:760px){.train .stage{height:clamp(186px,29vh,310px)}}
+@media(max-width:760px){.train .stage{height:calc(34px + clamp(186px,29vh,310px))}}
 @media(max-width:380px){
  .viewMode button{padding:0 15px}
  .studio button,.studio select{font-size:12px}
@@ -45,3 +46,6 @@
  .transport [data-play]{min-width:56px}
  .transport>div{gap:5px}
 }
+
+.stage .bodyFocus{position:absolute;top:8px;left:8px;min-height:36px;background:#121515df;color:#f6faf3;border:1px solid #64716a;border-radius:20px;font-size:12px;padding:4px 6px;max-width:108px}
+.stage .bodyFocus:focus-visible{outline-offset:1px}

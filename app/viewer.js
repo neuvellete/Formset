@@ -33,8 +33,8 @@ function playGuide(api,host,id){
  const {camera,envelope,studio}=window.formStudio
  const extent=envelope(fn),best=[initial.yaw??30,initial.pitch??10]
  const views={Best:best,Front:[90,5],Side:[0,5],Back:[-90,5],Top:[0,87]}
- const duration=({cal_handstand:17000,cal_wallL:11500,cal_walk:13000,ref_Kettlebell_Halo:8500,ref_V_Bar_Pullup:8500,ref_Carioca_Quick_Step:7000,cv_doubleStep:7000,cv_vStep:7000,ref_Inchworm:9300,ref_Burpees:9600})[id]||4600
- let dispose=()=>{},t=0,rate=1,view='Best',[yaw,pitch]=best,joints=false
+ const duration=({cal_handstand:20000,cal_wallL:13000,cal_walk:14000,cal_box:8000,cal_boxPress:6000,cal_single:6000,cal_press:5500,cal_squat:6000,ref_Kettlebell_Halo:8500,ref_V_Bar_Pullup:8500,ref_Carioca_Quick_Step:7000,cv_doubleStep:7000,cv_vStep:7000,ref_Inchworm:9300,ref_Burpees:9600})[id]||4600
+ let dispose=()=>{},t=0,rate=1,focus='full',view='Best',[yaw,pitch]=best,joints=false
  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches
  function change(is3d){
   dispose()
@@ -52,12 +52,13 @@ function playGuide(api,host,id){
    return
   }
   media.innerHTML='<div class="stage"><canvas class="ground" aria-hidden="true"></canvas><canvas class="athlete" role="img" tabindex="0" aria-label="'+esc(d.title)+' in 3D. Drag or use arrow keys to rotate."></canvas>'+
+   '<select class="bodyFocus" aria-label="Zoom to body area"><option value="full">Full body</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="hands">Hands</option><option value="feet">Feet</option></select>'+
    '<button class="bones" aria-pressed="'+joints+'">Joints</button></div>'+
    '<div class="cameraRow" role="group" aria-label="Camera angle">'+Object.keys(views).map(v=>'<button data-angle="'+v+'">'+v+'</button>').join('')+'</div>'+
    '<div class="transport"><input data-scrub type="range" min="0" max="1000" step="1" aria-label="Movement position">'+
    '<div><button data-play></button><button data-step>Next frame</button><select aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1">1×</option></select></div></div>'
   const q=s=>media.querySelector(s)
-  const canvas=q('.athlete'),model=studio(canvas,q('.ground')),range=q('[data-scrub]'),play=q('[data-play]'),speed=q('select')
+  const canvas=q('.athlete'),model=studio(canvas,q('.ground')),range=q('[data-scrub]'),play=q('[data-play]'),speed=q('.transport select')
   const preset=[...media.querySelectorAll('[data-angle]')]
   let cam,frame=0,last=0,start=null,active=-1,visible=true
   const buttons=[]
@@ -87,16 +88,36 @@ function playGuide(api,host,id){
    }
    instructions.querySelector('h3').after(list)
    if(custom){
-   const lines=instructions.querySelector('ol')
-   const details=document.createElement('details')
-   details.className='fullSteps'
-   details.innerHTML='<summary>Full instructions</summary>'
-   lines.replaceWith(details);details.append(lines)
+    const lines=instructions.querySelector('ol')
+    const details=document.createElement('details')
+    details.className='fullSteps'
+    details.innerHTML='<summary>Full instructions</summary>'
+    lines.replaceWith(details);details.append(lines)
    }
   }
+  // Keep a fixed scale through a close-up. Follow the moving body part
+  // rather than cropping to screen coordinates, even when upside down.
+  function region(p){
+   const pair=items=>items.map(item=>item[1])
+   switch(focus){
+    case 'hands':return pair(p.arms)
+    case 'feet':return p.legs.flatMap(leg=>leg.slice(1))
+    case 'upper':return [p.head,p.sh,p.hip,...p.arms.map(arm=>arm[0])]
+    case 'lower':return [p.hip,...p.legs.flat()]
+   }
+  }
+  const crop=points=>camera(points.map(a=>[a,focus==='hands'||focus==='feet'?17:15]),yaw,pitch,canvas.width,canvas.height)
+  let scale=1
   function draw(){
    if(!cam)return
-   model.draw(fn(t),cam,joints)
+   const pose=fn(t)
+   let viewCam=cam
+   if(focus!=='full'){
+    const center=crop(region(pose)),w=canvas.width,h=canvas.height
+    const k=Math.min(scale,center.k)
+    viewCam={...cam,k,cx:w*.5+(center.cx-w*.5)*k/center.k,cy:h*.49+(center.cy-h*.49)*k/center.k}
+   }
+   model.draw(pose,viewCam,joints)
    range.value=Math.round(t*1000)
    if(buttons.length){
     let next=0
@@ -111,6 +132,10 @@ function playGuide(api,host,id){
   function rotate(){
    preset.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.angle===view)))
    cam=camera(extent,yaw,pitch,canvas.width,canvas.height)
+   if(focus!=='full'){
+    scale=cam.k*3.6
+    for(let j=0;j<16;j++)scale=Math.min(scale,crop(region(fn(j/16))).k)
+   }
    draw()
   }
   function resize(){
@@ -137,6 +162,8 @@ function playGuide(api,host,id){
   play.onclick=()=>{running=!running;refresh()}
   q('[data-step]').onclick=()=>seek((Math.floor(t*48+.0001)+1)%48/48)
   range.oninput=()=>seek(+range.value/1000)
+  q('.bodyFocus').value=focus
+  q('.bodyFocus').onchange=e=>{focus=e.target.value;rotate()}
   speed.value=String(rate)
   speed.onchange=()=>{rate=+speed.value}
   q('.bones').onclick=e=>{joints=!joints;e.currentTarget.setAttribute('aria-pressed',String(joints));draw()}

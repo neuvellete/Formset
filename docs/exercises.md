@@ -5,7 +5,7 @@ All 584 regular exercises include a 3D demonstration, a looping GIF and written 
 ## How to study a movement
 
 1. Open an exercise in the library, in an active workout or from a calisthenics level. With reduced motion enabled, tap **Play** to start the demonstration.
-2. Drag horizontally to look around the body and vertically to change elevation. With a keyboard, focus the model and use the arrow keys. **Best** restores the suggested angle. **Joints** draws two lines through the shoulders, hips and limbs. These lines represent the model’s alignment. The app does not use a camera or assess your own form.
+2. Drag horizontally to look around the body and vertically to change elevation. With a keyboard, focus the model and use the arrow keys. **Best** restores the suggested angle. Open **Full body** to follow the upper body, lower body, hands or feet in close-up. **Joints** draws two lines through the shoulders, hips and limbs. These lines represent the model’s alignment. The app does not use a camera or assess your own form.
 3. Choose **½×** or **¼×** to slow the movement, scrub the timeline or use **Next frame**. Tap the cue below the model or a numbered instruction to pause at that point. Some setup, dismount and side-change instructions appear as text because they happen outside the loop.
 4. Check the written directions and form reminders before trying the exercise. The illustrations simplify grips, equipment and surroundings. A drill may demonstrate just one side. Do both sides when directed. The playback speed is for studying form, and the workout timer operates independently.
 5. Choose **GIF** for the original illustration. Formset draws GIFs locally on demand. The thumbnails in the library are still images to keep browsing responsive.

@@ -1,4 +1,4 @@
-// build.cjs fills the cache key and the exact set of Formset 1.4.0 assets.
+// build.cjs fills the cache key and the exact set of Formset 1.5.0 assets.
 const scope = self.registration.scope
 const prefix = 'formset-offline:' + scope + ':'
 const version = prefix + '__BUILD_ID__'
