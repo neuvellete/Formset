@@ -447,5 +447,13 @@
     const source = microSource(micronutrient.name, diet, preferred);
     return source ? source[0].toUpperCase() + source.slice(1) : '';
   }
-  window.foodCoach = Object.freeze({ask, menu, swap, sources});
+  // Keep the same safety checks when a question enters through the meal
+  // planner or the pantry-filtered version of the coach.
+  function caution(question) {
+    const text = normalize(question);
+    if (medical.test(text) || restrictive.test(text)) return ask(question, null);
+    if (youth.test(text)) return 'Growing teens need regular meals and room to grow. A trusted adult and a registered dietitian can help with individual needs. I can suggest general meal ideas without daily targets.';
+    return '';
+  }
+  window.foodCoach = Object.freeze({ask, menu, swap, sources, caution});
 })();

@@ -6,11 +6,11 @@ Formset is a fitness planner for Android, Windows, iPhone and iPad. The iOS web 
 
 ## Workout records
 
-Formset saves the profile, selected day, favorite exercises, unfinished workouts and completed sessions on this device. Records include session titles, dates, active time, sets completed, skips and optional estimates of active calories. It also saves training points for completed sets, a local plan variation, low-impact settings, your exercise swaps, selected calisthenics level and counts of sessions completed at each level. The workout timer uses your starting weight and exercise durations. For untimed sets marked complete, the app estimates time from the prescribed duration or repetitions. These let you resume workouts and review your progress.
+Formset saves the profile, selected day, favorite exercises, unfinished workouts and completed sessions on this device. Records include session titles, dates, active time, sets completed, skips and optional estimates of active calories. It also saves training points for completed sets, a local plan variation, the last workout mix and a snapshot of favorites and exercises from the previous week for the current plan, low-impact settings, your exercise swaps, selected calisthenics level and counts of sessions completed at each level. The workout timer uses your starting weight and exercise durations. For untimed sets marked complete, the app estimates time from the prescribed duration or repetitions. These let you resume workouts and review your progress.
 
 ## Food coach
 
-Your dietary preference and optional adult nutrition settings, including activity and a separate formula reference, stay in your profile on this device. Formset calculates meal suggestions and nutrient estimates locally. The meal builder saves your selected foods, portions, daily menus, meal slots, shopping checklist, budget menu variation and any custom food labels you enter on this device. You can clear the day or delete individual custom foods from the builder. The coach processes short food questions on your device and holds the latest eight exchanges in memory. Use Clear in the coach, clear app data or reload the app to remove those exchanges.
+Your dietary preference and optional adult nutrition settings, including activity and a separate formula reference, stay in your profile on this device. Formset calculates meal suggestions and nutrient estimates locally. The meal builder saves your selected foods, portions, daily menus, meal slots, shopping checklist, budget menu variation and any custom food labels you enter on this device. You can clear the day or delete individual custom foods from the builder. The coach processes short food questions on your device and holds the latest eight exchanges in memory. Plan with chat processes your requests on this device. Its messages and unsaved drafts disappear when you close that dialog. Saving a menu or your food choices stores the selected food identifiers, exclusions, any list of available foods and any nutrient preference on this device. Use Reset in Plan with chat and save to remove these choices. Use Clear in the coach, clear app data or reload the app to remove those exchanges.
 
 ## Body measurements
 
@@ -34,4 +34,4 @@ Google Play and GitHub may process account, download or support information unde
 
 ## Privacy contact
 
-For private inquiries, use the developer email under App support on the Formset Google Play listing when available. General questions can go to the Formset maintainers at [github.com/thanzilbasheer786-ship-it/Formset/issues](https://github.com/thanzilbasheer786-ship-it/Formset/issues). GitHub issues are public.
+For private inquiries, use the developer email under App support on the Formset Google Play listing when available. General questions can go to the Formset maintainers at [github.com/neuvellete/Formset/issues](https://github.com/neuvellete/Formset/issues). GitHub issues are public.

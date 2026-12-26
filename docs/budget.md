@@ -1,5 +1,7 @@
 # Auto budget meals
 
+Use [Plan with chat](meal-chat.md) to include foods you have, exclude ingredients and preview a new day or week. Saved food choices also filter the suggestions below.
+
 Open **Food → Meal builder → Auto budget**. Choose your diet if prompted. You can also reach the builder from **My plan**.
 
 1. An empty day fills with breakfast, lunch, dinner and a snack. For example, breakfast might include idli, sambar, peanuts and a banana.

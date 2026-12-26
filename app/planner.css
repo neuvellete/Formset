@@ -20,3 +20,28 @@
 .weekIntro{font-size:15px}
 .planEquipment{font-size:15px;color:var(--sub);background:var(--panel);padding:13px 16px;border:1px solid var(--line);border-radius:12px}
 @media(max-width:415px){.weekBar span,.weekBar button{font-size:13px;gap:5px}.weekBar{gap:4px}.weekBar span svg{display:none}.weekBar{margin-top:10px}}
+.mixSelect{margin-top:14px;display:grid;gap:6px;font-size:13px;font-weight:700}
+.mixSelect select{background:#101210;color:var(--fg);width:100%;border:1px solid #41453f;border-radius:12px;min-height:44px;padding:0 10px;font-size:15px}
+.mixSummary{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mixSummary span{font-size:13px;color:#cccfca}
+.mixSummary .link{min-height:36px;font-size:13px}
+.mixSummary+.weekPreview{margin-top:4px}
+#quickPicks:not(:empty){border-radius:18px;padding:16px 18px;background:linear-gradient(115deg,#212a1c,#192019);border:1px solid #3e4a35;margin:14px 0}
+#quickPicks h2{display:flex;align-items:center;font-size:17px;gap:8px}
+#quickPicks svg{color:var(--green)}
+#quickPicks>.between{flex-wrap:wrap;gap:4px}
+#quickPicks .link{font-size:13px;padding:5px 0}
+.pickList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.pickList button{background:#111510;border-radius:12px;text-align:left;justify-content:space-between;padding:12px 14px;border:1px solid #343d30}
+.pickList button:hover{border-color:var(--green)}
+.pickList small{display:block;margin-top:3px}
+.pickList span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:800px){
+ .pickList{grid-template-columns:100%;gap:6px}
+ .pickList button{padding:10px 12px;font-size:14px}
+ #quickPicks:not(:empty){padding:13px}
+ #quickPicks h2{font-size:15px;gap:5px}
+ #quickPicks .link{font-size:12px;gap:4px}
+ #quickPicks svg{width:16px}
+ .pickList small{font-size:12px}
+}

@@ -1,0 +1,63 @@
+.mcLaunch{width:100%;margin:14px 0 0;display:flex;gap:14px;padding:14px 18px;text-align:left;align-items:center;border:1px solid #475736;border-radius:18px;background:linear-gradient(114deg,#28351b,#1b2218 68%,#22291c);color:var(--green)}
+.mcLaunch:hover{border-color:var(--green)}
+.mcLaunch>span:nth-child(2){flex:1;min-width:0}
+.mcLaunch b{display:block;font-size:16px}
+.mcLaunch small{display:block;line-height:1.5;color:#d0d7c7;font-weight:550;overflow-wrap:anywhere;max-height:3em;overflow:hidden}
+.mcSpark{display:grid;place-items:center;color:var(--black);background:var(--green);border-radius:14px;height:42px;width:42px;flex:none}
+dialog.mcDialog{padding:0;max-width:570px;display:flex;flex-direction:column;overflow:hidden;max-height:92vh;max-height:92dvh;overflow-wrap:anywhere}
+.mcDialog .modalTop,.mcBottom{flex:none;padding:16px 22px;background:#181a18}
+.mcDialog .modalTop{border-bottom:1px solid var(--line)}
+.mcDialog .modalTop h2{font-size:22px}
+.mcScroll{padding:18px 22px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.mcIntro{font-size:12px;display:flex;align-items:center;gap:7px}
+.mcIntro svg{color:var(--green);width:15px}
+#mcLog{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:15px 0}
+#mcLog>div{border-radius:16px;padding:11px 14px;font-size:14px;line-height:1.55;max-width:94%;white-space:pre-wrap;scroll-margin-top:10px}
+#mcLog .mcMine{align-self:flex-end;background:#374327;color:#ecffd2;border-bottom-right-radius:4px}
+#mcLog .mcReply{background:#292c29;border-bottom-left-radius:4px}
+.mcRules,.mcRange,.mcIdeas,#mcForm,.mcMeals article,#mcReview summary{display:flex;align-items:center;gap:10px}
+.mcRules{font-size:14px;justify-content:space-between;line-height:1.55;font-weight:720;color:var(--green)}
+.mcRules .link{flex:none;white-space:nowrap;color:var(--sub);font-size:13px}
+.mcSaveOnly.link{font-size:13px;margin-top:9px;min-height:32px;text-align:left;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+#mcChoices small,.mcNote,.mcBottom small{display:block;line-height:1.5;font-size:12px;color:#b7bbb5;margin-top:8px}
+.mcRange{margin-top:15px;background:#101210;padding:4px;border-radius:13px;gap:5px}
+.mcRange button{border-radius:10px;flex:1;font-size:14px;min-height:38px;color:var(--sub)}
+.mcRange [aria-pressed=true]{background:#34422b;color:var(--green)}
+.mcPreviewHead{margin:14px 0 5px;flex-wrap:wrap;gap:4px}
+.mcPreviewHead button{font-size:13px}
+.mcMeals article{padding:13px 5px 13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mcMeals article>span{border-radius:10px;padding:7px;color:var(--green);background:#303628}
+.mcMeals article>div{flex:1;min-width:0}
+.mcMeals article .between{flex-wrap:wrap;gap:4px}
+.mcMeals h3,.mcMeals article b{font-size:14px}
+.mcMeals p,.mcTotals{font-size:13px;color:#d1d4ce;margin-top:4px}
+.mcMeals p span{color:#a5aa9f;white-space:nowrap}
+.mcMeals b,.mcTotals b{color:var(--green)}
+.mcTotals{background:#242c20;padding:12px 14px;margin:10px 0;border-radius:12px}
+.mcTotals span{display:block;margin-top:4px}
+.mcNotice{color:#ffce92;font-size:14px;margin-top:12px}
+#mcReview summary{cursor:pointer;list-style:none;border-bottom:1px solid var(--line);padding:12px 0;font-weight:750;font-size:14px}
+#mcReview summary::-webkit-details-marker{display:none}
+#mcReview summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--sub);flex:1;text-align:right}
+#mcReview summary svg{width:16px;color:var(--green)}
+#mcReview details[open]>summary svg{transform:rotate(180deg)}
+#mcReview .action{margin-top:14px;width:100%}
+.mcIdeas{margin:14px 0 4px;flex-wrap:wrap;gap:7px}
+.mcIdeas button{border-radius:24px;border:1px solid #464d42;font-size:13px;padding:8px 12px;color:#eaf3df;min-height:38px}
+.mcIdeas button:hover{border-color:var(--green)}
+.mcBottom{border-top:1px solid var(--line)}
+#mcForm{background:#101210;border:1px solid #474d43;border-radius:15px;padding:5px;gap:4px}
+#mcForm:focus-within{border-color:var(--green)}
+#mcForm input{background:none;color:var(--fg);outline:none;border:0;flex:1;font-size:16px;min-width:0;padding-left:9px}
+#mcForm button{background:var(--green);color:var(--black);border-radius:11px;min-height:42px;min-width:42px}
+@media(max-width:540px){
+ .mcLaunch{gap:10px;padding:12px}
+ .mcLaunch small{font-size:12px}
+ .mcSpark{height:36px;width:36px;border-radius:12px}
+ .mcDialog .modalTop,.mcBottom,.mcScroll{padding:12px 14px}
+ .mcBottom small{font-size:11px}
+ .mcDialog .modalTop h2{font-size:20px}
+ #mcLog>div{max-width:97%;font-size:13px}
+ .mcMeals article>span{padding:4px}
+ .mcMeals article svg{width:16px;height:16px}
+}

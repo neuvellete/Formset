@@ -72,7 +72,7 @@ const files=JSON.parse(execFileSync('python3',['-c',
     await page.locator('[data-a="browse"]').tap();
     const count=await page.evaluate(()=>catalog.length);
     assert.equal(await page.evaluate(()=>illustratedCount),584);
-    assert.equal(await page.evaluate(()=>routines.length),636);
+    assert.equal(await page.evaluate(()=>routines.length),980);
     assert.ok(count>500, 'Expanded exercise collection missing');
     await page.locator('[data-a="guide:wallSit"]').tap();
     await page.locator(".studio canvas.athlete").first().waitFor();

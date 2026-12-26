@@ -74,10 +74,11 @@ function targetsView(t){
  '</div><p class="hint">'+esc(t.explanation)+'</p></section>'+
  '<details class="micros"><summary>'+icon('apple')+'Vitamins & minerals'+icon('chevron-down')+'</summary>'+
  '<p class="hint">Daily reference amounts from the U.S. and Canadian Dietary Reference Intakes. These values describe usual intake over time.</p>'+
- t.micros.map(m=>'<div><b>'+esc(m.name)+'</b><strong>'+rangeText([m.low,m.high])+' '+esc(m.unit)+'</strong><small>'+esc(foodCoach.sources(m,p.diet))+'</small></div>').join('')+'</details>'
+ t.micros.map(m=>'<div><b>'+esc(m.name)+'</b><strong>'+rangeText([m.low,m.high])+' '+esc(m.unit)+'</strong><small>'+esc(currentSources(m,p))+'</small></div>').join('')+'</details>'
 }
 function sampleMeals(t,diet){
- const rows=foodCoach.menu(t,diet,menuSeed)
+ if(mealChat.active(mealChat.prefs()))return mealChat.sample(menuSeed)
+ const rows=foodCoach.menu(t,diet,menuSeed+window.menuEngine.offset(state.profile)*2)
  const sum=k=>fmt(rows.reduce((n,m)=>n+m[k],0))
  return '<div class="between"><h2>Coach sample</h2><button class="link" data-a="nextMenu">'+icon('refresh-ccw')+'New sample</button></div>'+
  '<small>'+diets[diet]+' · Check ingredients for allergens.</small>'+
@@ -107,11 +108,38 @@ function mealsView(t,diet){
 function chatHTML(){
  return conversation.map(([q,a])=>'<div class="question">'+esc(q)+'</div><div class="answer">'+esc(a)+'</div>').join('')
 }
+function currentSources(m,p){
+ if(!mealChat.limited(mealChat.prefs()))return foodCoach.sources(m,p.diet)
+ const key=m.name.replace(/^Vitamin /,'')
+ return mealData().pantry.filter(f=>f.vitamins.includes(key)).slice(0,3).map(f=>f.name).join(' · ')||'Check labels or ask a dietitian about sources that fit your choices.'
+}
+function filteredAdvice(q,p){
+ const prefs=mealChat.prefs(),targets=nutritionTargets(p)
+ if(!mealChat.active(prefs))return foodCoach.ask(q,targets,p.diet||'all')
+ const key=/protein/i.test(q)?'protein':/carb/i.test(q)?'carbs':/fib[er]/i.test(q)?'fiber':/\bfats?\b/i.test(q)?'fat':''
+ const vitamin=q.match(/\b(?:vitamin\s*|(?=b\d))(b(?:12|[1235679])|[acdek])\b/i)
+ if(key||vitamin){
+  const list=mealData().pantry.filter(f=>key?f[key]*f.grams/100>=({protein:5,carbs:15,fiber:2,fat:5})[key]:f.vitamins.includes(vitamin[1].toUpperCase()))
+  const score=f=>(prefs.prefer.includes(f.id)?5:0)+(f.budget?1:0)
+  const foods=list.sort((a,b)=>score(b)-score(a)).slice(0,4)
+  if(!foods.length)return 'I couldn’t find a match in your food list. Check nutrition labels or consult a dietitian.'
+  return (targets.enabled&&key?'Your daily '+key+' estimate is '+rangeText(targets[key])+' g. ':'')+'Options that match your choices include '+foods.map(f=>f.name).join(' · ')+'. Check ingredients before eating.'
+ }
+ if(targets.enabled&&/calori|kcal/i.test(q))return 'Your estimated daily energy is '+rangeText(targets.calories)+' kcal. Usual workouts are included.'
+ const {plan,error}=mealChat.make(menuSeed)
+ if(error)return error
+ const slot=/after|dinner/i.test(q)?'dinner':/lunch/i.test(q)?'lunch':/before|snack/i.test(q)?'snack':'breakfast'
+ return 'For a '+slot+' idea, try '+plan.filter(r=>r.meal===slot).map(r=>window.foodRules.label(r.id)).join(' · ')+'. Use Plan with chat to change ingredients.'
+}
 function askCoach(question){
  const q=question.trim().slice(0,300)
  if(!q)return
  const p=state.profile
- conversation.push([q,foodCoach.ask(q,nutritionTargets(p),p.diet||'all')])
+ const warning=foodCoach.caution(q)
+ if(!warning&&/\b(?:can['’]?t|cannot|can eat|avoid|don['’]?t|no|only|allerg\w*|intoleran\w*|exclude|replace|swap|instead|include|prefer|i (?:like|have|eat)|plan (?:a|my|the|for)|(?:more|extra|high) (?:protein|fiber|fibre)|meal plan|build (?:my|a)|without|remove)\b/i.test(q)){
+  $('#askForm').reset();mealChat.open(q);return
+ }
+ conversation.push([q,warning||mealChat.fact(q,mealChat.prefs())||filteredAdvice(q,p)])
  conversation=conversation.slice(-8)
  const box=$('#chatLog')
  box.innerHTML=chatHTML();box.scrollTop=box.scrollHeight
@@ -129,7 +157,7 @@ function food(){
  const diet=p.diet,t=nutritionTargets(p)
  shell('<div class="between foodHead"><h1>Food coach<span>.</span></h1><button class="link" type="button" data-a="foodEdit" aria-label="Edit food preferences">'+icon('sliders-horizontal')+'Edit</button></div>'+
  '<p class="under">'+diets[diet]+' meals · '+(t.enabled?'Daily estimates':p.age>=18?'General guidance':'Meal ideas')+'</p>'+
- mealWeek.controls()+'<div class="foodShortcuts"><button data-a="autoBudget">'+icon('sparkles')+'Auto budget</button>'+
+ mealChat.entry()+mealWeek.controls()+'<div class="foodShortcuts"><button data-a="autoBudget">'+icon('sparkles')+'Auto budget</button>'+
  '<button data-a="nav:builder">'+icon('cooking-pot')+(state.mealPlan?.length?'Edit meals':'Meal builder')+'</button>'+
  '<button data-a="bodyFat">'+icon('ruler')+'Body fat</button></div>'+
  '<p class="hint autoHint">'+(state.mealPlan?.length?'Auto budget previews a new menu for '+mealWeek.dayName()+'.':'Auto budget fills '+mealWeek.dayName()+' with four lower-cost meals.')+'</p>'+

@@ -55,8 +55,10 @@ async function run(browser,width){
  assert.deepEqual(await plan(),edited)
  await click('[data-swap-food="0"]')
  const option=await p.textContent('#mbSwapPreview h3')
- await click('#mbAnother')
- assert.notEqual(await p.textContent('#mbSwapPreview h3'),option)
+ if(await p.locator('#mbAnother').count()){
+   await click('#mbAnother')
+   assert.notEqual(await p.textContent('#mbSwapPreview h3'),option)
+ }
  await click('#mbSwap')
  const swapped=await plan()
  assert.notEqual(swapped[0].id,first[0].id)

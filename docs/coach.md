@@ -1,5 +1,7 @@
 # Offline food coach
 
+Use [Plan with chat](meal-chat.md) to include foods you have, exclude ingredients and preview a new day or week. Saved food choices also filter the suggestions below.
+
 Open **Food** and pick your preference to see meals and coach tips. To change it later, choose **Edit** beside **Food coach**. Your choice stays on this device. If you used a previous version, your vegetarian or vegan selection carries over. The old Mixed default prompts you to choose once.
 
 | Preference | What to expect |

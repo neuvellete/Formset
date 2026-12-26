@@ -77,7 +77,10 @@ const designWeek=(()=>{
   const [base,title,why,order]=recipes[p.goal]
   const uses=new Map(),days=[],signatures=new Set()
   let retry=0
-  const seed=[planSettings(p),p.planSeed||1,p.rotation||0].join('/')
+  const mix=p.weekMix
+  const prior=new Set(mix?.previous||[]),likes=new Set(mix?.likes||[])
+  const seed=[planSettings(p),p.planSeed||1,p.rotation||0].join('/')+
+    (mix?'/'+mix.mode+'/'+mix.draw:'')
   for(let index=0;index<p.days;index++){
    const light=p.days>=4&&index===2
    const mobility=p.goal==='mobility'
@@ -97,7 +100,11 @@ const designWeek=(()=>{
      const gearBonus=moves[id].equipment!=='home'?1.35:0
      const fit=levelOf(id)===level?.36:0
      const power=role==='agility'&&p.goal==='athletic'&&impact.has(id)?.8:0
-     const score=rand()+gearBonus+fit+power-(uses.get(id)||0)*.86
+     // Choices are snapshotted when the week is accepted. Editing favorites
+     // later must never change an in-progress plan or invalidate saved swaps.
+     const familiarity=prior.has(id)?(mix.mode==='repeat'?.58:-.64):0
+     const favorite=likes.has(id)?(mix.mode==='favorites'?2.1:.22):0
+     const score=rand()+gearBonus+fit+power+familiarity+favorite-(uses.get(id)||0)*.86
      return {id,score}
     })
     scores.sort((a,b)=>b.score-a.score)
@@ -213,19 +220,43 @@ function weekControls(p,s){
  const label=p.keepPlan?'Saved plan':'Week '+((p.rotation||0)+1)
  return '<div class="weekBar"><span>'+icon('calendar-days')+label+(s.lowImpact?' · Low impact':'')+'</span><button class="link" data-a="remix">'+icon('refresh-ccw')+'New week</button></div>'
 }
-function nextProfile(){return {...state.profile,keepPlan:false,rotation:(state.profile.rotation||0)+1}}
+function nextProfile(mode='fresh',draw=0){
+ const previous=[...new Set(program.flatMap(s=>s.moves.filter(m=>m.phase==='Workout').map(m=>m.id)))]
+ return {...state.profile,keepPlan:false,rotation:(state.profile.rotation||0)+1,
+  weekMix:{previous,mode,draw,likes:[...state.saved]}}
+}
 function previewWeek(){
- const next=nextProfile(),week=designWeek(next)
- openDialog('Preview week '+(next.rotation+1),'<p class="weekIntro">Keep your training settings and try a fresh exercise mix. Your history, XP, meals and any workout in progress stay saved.</p>'+
+ openDialog('Preview week '+((state.profile.rotation||0)+2),
+  '<p class="weekIntro">Keep your equipment, level and schedule. Choose which exercises to favor in your next week.</p>'+
+  '<label class="mixSelect">Workout mix<select id="mixSelect">'+
+  '<option value="fresh">More variety</option><option value="repeat">Familiar movements</option>'+
+  '<option value="favorites" '+(state.saved.length?'':'disabled')+'>Favorites first'+(state.saved.length?'':' · Save a move first')+'</option></select></label>'+
+  '<div class="mixSummary"><span role="status" id="mixCount"></span><button type="button" class="link" id="mixAgain">'+icon('refresh-ccw')+'Mix again</button></div>'+
+  '<div class="weekPreview"></div>'+
+  '<p class="hint">Your history, meals and active workout stay saved. Only suitable exercises are considered.</p>'+
   (state.swaps?'<p class="swapNotice">Starting a new week resets your manual exercise swaps.</p>':'')+
-  '<div class="weekPreview">'+week.map((s,i)=>'<details><summary><b>Day '+(i+1)+' · '+esc(s.title)+'</b><span>'+estimate(s)+' min</span></summary><p>'+s.moves.filter(m=>m.phase==='Workout').map(m=>esc(moves[m.id].title)).join(' · ')+'</p></details>').join('')+'</div>'+
   cta('useWeek','Start new week','check')+cta('close','Keep current plan','','subtle'))
+ const dialog=$('#mixSelect').closest('dialog')
+ let draw=0
+ function refresh(){
+  const next=nextProfile($('#mixSelect').value,draw),week=designWeek(next)
+  const ids=[...new Set(week.flatMap(s=>s.moves.filter(m=>m.phase==='Workout').map(m=>m.id)))]
+  const fresh=ids.filter(id=>!next.weekMix.previous.includes(id)).length
+  const liked=ids.filter(id=>next.weekMix.likes.includes(id)).length
+  $('#mixCount').textContent=fresh+' new to this week · '+liked+' favorite'+(liked===1?'':'s')
+  $('.weekPreview').innerHTML=week.map((s,i)=>'<details><summary><b>Day '+(i+1)+' · '+esc(s.title)+'</b><span>'+estimate(s)+' min</span></summary><p>'+s.moves.filter(m=>m.phase==='Workout').map(m=>esc(moves[m.id].title)).join(' · ')+'</p></details>').join('')
+  dialog.preview={next,week}
+ }
+ $('#mixAgain').onclick=()=>{draw++;refresh()}
+ $('#mixSelect').onchange=()=>{draw=0;refresh()}
+ refresh()
 }
 function useWeek(){
- const next=nextProfile(),week=designWeek(next)
+ const preview=$('dialog')?.preview
+ if(!preview)return
+ const {next,week}=preview
  state.profile=next
  delete state.swaps
- // Finishing a session saved under the previous plan must not advance this one.
  if(state.active)state.active.planIndex=null
  day=state.day=0;program=week;save();go('plan')
 }

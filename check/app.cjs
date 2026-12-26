@@ -44,7 +44,7 @@ for(let width of sizes){
  await click('loved');assert(await p.locator('.exercise').count()===1)
  await click('mode:routines');await shot('routines')
  assert.equal(await p.locator('.routineCard').count(),60)
- assert.equal(await p.locator('#count').textContent(),'636 routines')
+ assert.equal(await p.locator('#count').textContent(),'980 routines')
  await click('filter:1')
  assert.equal(await p.locator('#count').textContent(),'12 routines')
  await p.locator('#lengthFilter').selectOption('hour')

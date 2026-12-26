@@ -91,6 +91,14 @@ const mealWeek=(()=>{
    $('[data-plan-week]').onclick=planWeek
    $('[data-shopping-list]').onclick=shopping
  }
+ function saveWeek(proposed,day,week){
+   // Only invalidate checkmarks for the replaced menus.
+   if(state.mealChecked){
+     delete state.mealChecked.week
+     week.forEach((entry,i)=>{if(entry!==proposed[i])delete state.mealChecked[i]})
+   }
+   store(proposed,day)
+ }
  function planWeek(){
    const week=snapshot(),day=selected(),{meals,foods,number}=mealData()
    const saved=week.filter(e=>e.plan.length).length
@@ -107,16 +115,26 @@ const mealWeek=(()=>{
     cta('close','Cancel','','subtle')+'</div></div>')
    let proposed
    function preview(){
-     let seed=next
+     let seed=next,problem=""
+     const notes=new Set()
      proposed=week.map(entry=>{
        if(entry.plan.length&&!replace)return entry
-       const plan=window.budgetMeals.make(state.profile,seed)
+       const {plan,error,warning}=mealChat.make(seed)
+       if(error||!plan.length)problem=error||'Adjust your food choices first.'
+       if(warning)notes.add(warning)
        return {plan,seed:seed++}
      })
+     $('#mwApply').disabled=!!problem
+     if(problem){
+       $('#mwDecision').textContent=problem
+       $('#mwMenu').innerHTML='<button type="button" class="link" data-a="mealChat">Review food choices</button>'
+       return
+     }
      $('#mwDecision').textContent=replace?
       'This will replace every saved day, including portion edits and hidden foods. Custom labels stay saved.':
       partial?'Only empty days will change. Days with saved or hidden foods stay as they are.':'Save seven editable menus from Monday to Sunday.'
-     $('#mwDecision').classList.toggle('mwWarning',replace)
+     if(notes.size)$('#mwDecision').textContent+=' '+[...notes].join(' ')
+     $('#mwDecision').classList.toggle('mwWarning',replace||!!notes.size)
      $('#mwApply').textContent=replace?'Replace all 7 days':partial?'Fill empty days':'Save week'
      $('#mwMenu').innerHTML=proposed.map((entry,i)=>{
        const keep=entry===week[i]
@@ -133,14 +151,7 @@ const mealWeek=(()=>{
    if(partial)$('#mwOverwrite').onchange=e=>{replace=e.target.checked;preview()}
    $('#mwReroll').onclick=()=>{next++;preview()}
    $('#mwApply').onclick=()=>{
-     store(proposed,day)
-     // A regenerated week starts a fresh grocery trip. Keep the checklists
-     // for individual days the user chose to preserve.
-     if(state.mealChecked){
-       delete state.mealChecked.week
-       week.forEach((entry,i)=>{if(entry!==proposed[i])delete state.mealChecked[i]})
-       save()
-     }
+     saveWeek(proposed,day,week)
      closeDialog();go('builder');toast('Saved your meal week')
    }
    preview()
@@ -170,7 +181,7 @@ const mealWeek=(()=>{
      const amounts=quantities(rows.filter(row=>foods.has(row?.id)))
      const checks=state.mealChecked?.[scope]||{}
      const entries=[...amounts].sort(([a],[b])=>foods.get(a).name.localeCompare(foods.get(b).name,'en'))
-     list.innerHTML=(hidden?'<p>Foods hidden by your diet are excluded.</p>':'')+
+     list.innerHTML=(hidden?'<p>Foods hidden by your choices are excluded.</p>':'')+
        (entries.length?entries.map(([id,amount])=>{
          const food=foods.get(id)
          return '<label><input type="checkbox" data-shopping-id="'+esc(id)+'" value="'+amount+'"'+
@@ -192,5 +203,5 @@ const mealWeek=(()=>{
    $('#mwReset').onclick=()=>{delete state.mealChecked[scope];save();show()}
    show()
  }
- return {saveDay,controls,bind,forget,nextSeed,dayName:()=>names[selected()]}
+ return {saveDay,saveWeek,selected,snapshot,names,controls,bind,forget,nextSeed,dayName:()=>names[selected()]}
 })()

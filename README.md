@@ -1,10 +1,20 @@
-# Formset 1.5.0
+# Formset 1.6.0
 
 ![Formset training guide](release/graphics/feature-graphic.png)
 
-A local workout planner with 584 regular exercises, 16 dedicated Calisthenics drills, 636 standalone routines and weekly plans for two to five training days. The iPhone and iPad Home Screen web app, Android WebView and Windows desktop app share the same HTML, CSS, JavaScript and WebAssembly code. The workout engine includes C and C++ source and a JavaScript fallback.
+A local workout planner with 584 regular exercises, 16 dedicated Calisthenics drills, 980 standalone routines and weekly plans for two to five training days. The iPhone and iPad Home Screen web app, Android WebView and Windows desktop app share the same HTML, CSS, JavaScript and WebAssembly code. The workout engine includes C and C++ source and a JavaScript fallback.
 
 [Install on iPhone or iPad](https://formset-download.inspiringmarmot8.chatgpt.site/ios/) · [Privacy policy](PRIVACY.md) · [Android build](android/README.md) · [Windows build](windows/BUILD.md) · [Training engine](engine/README.md)
+
+## New in 1.6.0
+
+- **Food → [Plan with chat](docs/meal-chat.md)** understands “I can’t eat egg, I can eat rotty.” Add “no peanuts”, “more protein” or “plan my week”. Review a day or seven days before saving. You can also ask “protein in 2 rotis?” Food choices stay local. Always check labels and recipes for allergens.
+- **Library → [Routines](docs/sessions.md)** has 980 complete workouts. Each of seven equipment setups has 140 routines, with 47 beginner, 47 intermediate and 46 advanced options. Try **Picked for you** for short suggestions or **Training series** to browse the 344 additions. All 600 movement guides, including the 16 Calisthenics drills, retain 3D and GIF views.
+- **My plan → New week** lets you favor variety, familiar movements or saved favorites. Try **Mix again** to compare a different workout selection. The app keeps the previous week until you accept the preview.
+
+| Meal chat | Workout suggestions | New week |
+| --- | --- | --- |
+| ![Preview a menu with roti and no eggs](docs/screens/160-chat.jpg) | ![Suggested workouts in the routine library](docs/screens/160-picks.jpg) | ![Choose a workout mix](docs/screens/160-week.jpg) |
 
 ## New in 1.5.0
 
@@ -83,7 +93,7 @@ Open **My plan** for shortcuts to the tools on your phone or PC. Each device kee
 
 ## Workouts and nutrition
 
-- Find 636 routines for bodyweight, dumbbells, machines, bands, kettlebells, barbells and a full gym. Search by exercise, equipment or muscle.
+- Find 980 routines for bodyweight, dumbbells, machines, bands, kettlebells, barbells and a full gym. Search by exercise, equipment or muscle.
 - **Food → Set up calories** offers daily energy, protein, carbs, fat, fiber, 13 vitamins and 5 minerals for eligible adults. Choose a nutrition reference independently of gender. The app includes general meal suggestions for all ages and a small offline AI that answers short food questions.
 - **Workout summary** shows estimated active calories for adults with a profile. Start the timer to record active seconds. If you mark a set complete without timing it, Formset uses the planned hold time or an estimated duration per repetition. Some calisthenics drills use a movement-specific estimate. The default is three seconds per repetition. The estimate excludes rest. In **Profile**, tap **Workout calorie estimates** to turn this off.
 - Both food and exercise numbers are approximate. Daily energy estimates include usual workouts. Avoid adding workout calories again. Seek professional advice for personal dietary or medical needs.

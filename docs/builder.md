@@ -1,5 +1,7 @@
 # Meal builder
 
+Use [Plan with chat](meal-chat.md) to include foods you have, exclude ingredients and preview a new day or week. Saved food choices also filter the suggestions below.
+
 Open **Food** and choose a meal preference if asked. You can start with an automatic budget menu or pick each food yourself. You can also open **Meal builder** from **My plan**.
 
 ## Plan a week
